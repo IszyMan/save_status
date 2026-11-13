@@ -29,6 +29,12 @@ class _LanguageSelectionScreenState
       name: 'English',
       flag: '🇬🇧',
     ),
+
+    _LanguageOption(
+      code: 'hi',
+      name: 'हिन्दी',
+      flag: '🇮🇳',
+    ),
     _LanguageOption(
       code: 'es',
       name: 'Español',

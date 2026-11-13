@@ -58,6 +58,11 @@ class MainActivity : FlutterActivity() {
     private var retryDeleteAfterConsent = false
 
 
+    private val installReferrerReader by lazy {
+        PlayInstallReferrerReader(applicationContext)
+    }
+
+
     // =============================================================
     // FLUTTER METHOD CHANNEL
     // =============================================================
@@ -109,6 +114,7 @@ class MainActivity : FlutterActivity() {
                     val supportedLanguages =
                         setOf(
                             "en",
+                            "hi",
                             "es",
                             "fr",
                             "de",
@@ -411,6 +417,12 @@ class MainActivity : FlutterActivity() {
                             e
                         )
                     }
+                }
+
+
+
+                "getPlayInstallReferrer" -> {
+                    installReferrerReader.read(result)
                 }
 
                 // =====================================================
@@ -2939,6 +2951,8 @@ class MainActivity : FlutterActivity() {
                     "instance=${System.identityHashCode(this)} | " +
                     "folderPickerResultExists=${folderPickerResult != null}"
         )
+
+        installReferrerReader.close()
 
         backgroundExecutor.shutdown()
 

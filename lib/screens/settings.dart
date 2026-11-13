@@ -10,6 +10,7 @@ import 'language_selection_screen.dart';
 import 'privacy_policy.dart';
 import 'terms_conditions.dart';
 import 'rewards_screen.dart';
+import 'package:share_plus/share_plus.dart';
 
 class SettingsScreen extends StatelessWidget {
   final StatusService statusService;
@@ -62,6 +63,9 @@ class SettingsScreen extends StatelessWidget {
         preferences.getString('selected_language') ?? 'en';
 
     switch (languageCode) {
+      case 'hi':
+        return 'हिन्दी';
+
       case 'es':
         return 'Español';
 
@@ -99,6 +103,38 @@ class SettingsScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  // SHARE APP
+
+  Future<void> _shareApp(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+
+    const playStoreUrl =
+        'https://play.google.com/store/apps/details'
+        '?id=com.iszyman.statusly';
+
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          title: l10n.shareAppTitle,
+          subject: l10n.shareAppSubject,
+          text: '${l10n.shareAppMessage}\n$playStoreUrl',
+        ),
+      );
+    } catch (error) {
+      debugPrint('Unable to share Statusly: $error');
+
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.shareAppError,
+          ),
+        ),
+      );
+    }
   }
 
   // ==========================================================================
@@ -335,6 +371,38 @@ class SettingsScreen extends StatelessWidget {
               Icons.chevron_right,
             ),
             onTap: onOpenWhatsApp,
+          ),
+        ),
+
+        const SizedBox(height: 16),
+
+
+        // ====================================================================
+        // SHARE APP
+        // ====================================================================
+
+        Card(
+          child: ListTile(
+            leading: const CircleAvatar(
+              backgroundColor: Color(0x14128C7E),
+              child: Icon(
+                Icons.share_rounded,
+                color: AppColors.primaryDark,
+              ),
+            ),
+            title: Text(
+              l10n.shareApp,
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            subtitle: Text(
+              l10n.shareAppSubtitle,
+            ),
+            trailing: const Icon(
+              Icons.chevron_right,
+            ),
+            onTap: () => _shareApp(context),
           ),
         ),
 

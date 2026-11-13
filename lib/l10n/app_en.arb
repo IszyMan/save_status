@@ -428,7 +428,13 @@
               "type": "String"
             }
           }
-        }
+        },
+        "shareApp": "Share app",
+        "shareAppSubtitle": "Let your friends discover Statusly",
+        "shareAppTitle": "Share Statusly",
+        "shareAppSubject": "Try Statusly",
+        "shareAppMessage": "Save, organize and share WhatsApp status photos and videos with Statusly. Supports WhatsApp and WhatsApp Business.\n\nGet it on Google Play:",
+        "shareAppError": "Could not open sharing options. Please try again."
 
 
 

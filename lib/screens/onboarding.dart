@@ -40,6 +40,10 @@ class OnboardingScreen extends StatelessWidget {
 
   String _languageName(String code) {
     switch (code) {
+      case 'en':
+        return 'English';
+      case 'hi':
+        return 'हिन्दी';
       case 'es':
         return 'Español';
       case 'fr':
@@ -49,7 +53,7 @@ class OnboardingScreen extends StatelessWidget {
       case 'pt':
         return 'Português';
       default:
-        return 'English';
+        return code;
     }
   }
 

@@ -357,5 +357,11 @@
   "folderOpenFailed": "Não foi possível abrir este item salvo. Atualize e tente novamente.",
   "folderStatusSaved": "Status salvo",
   "folderAddTo": "Adicionar a uma pasta",
-  "folderMovedSuccess": "{count, plural, =1{Status movido para “{name}” com sucesso.} other{{count} status movidos para “{name}” com sucesso.}}"
+  "folderMovedSuccess": "{count, plural, =1{Status movido para “{name}” com sucesso.} other{{count} status movidos para “{name}” com sucesso.}}",
+    "shareApp": "Compartilhar aplicativo",
+    "shareAppSubtitle": "Ajude seus amigos a descobrir o Statusly",
+    "shareAppTitle": "Compartilhar Statusly",
+    "shareAppSubject": "Experimente o Statusly",
+    "shareAppMessage": "Salve, organize e compartilhe fotos e vídeos dos status do WhatsApp com o Statusly. Compatível com WhatsApp e WhatsApp Business.\n\nBaixe no Google Play:",
+    "shareAppError": "Não foi possível abrir as opções de compartilhamento. Tente novamente."
 }

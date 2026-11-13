@@ -1,10 +1,9 @@
-
 import 'package:flutter/material.dart';
 
 import '../services/rewards_api_service.dart';
 import '../theme/app_theme.dart';
 import 'campaign_progress_screen.dart';
-import 'reward_redemption_screen.dart';
+import 'earned_rewards_screen.dart';
 import 'reward_history_screen.dart';
 
 class RewardsScreen extends StatefulWidget {
@@ -18,14 +17,88 @@ class _RewardsScreenState extends State<RewardsScreen> {
   final RewardsApiService _api = RewardsApiService();
 
   late Future<Map<String, dynamic>> _dataFuture;
-  String? _joiningCampaignCode;
 
+  String? _joiningCampaignCode;
   String? _referralCode;
 
   @override
   void initState() {
     super.initState();
     _dataFuture = _loadData();
+  }
+
+  List<Map<String, dynamic>> _asMapList(dynamic value) {
+    if (value is! List) return [];
+
+    return value
+        .whereType<Map>()
+        .map((item) => Map<String, dynamic>.from(item))
+        .toList();
+  }
+
+  Map<String, dynamic> _asMap(dynamic value) {
+    if (value is Map) {
+      return Map<String, dynamic>.from(value);
+    }
+
+    return {};
+  }
+
+  bool _hasValue(dynamic value) {
+    return value != null && value.toString().trim().isNotEmpty;
+  }
+
+  int _intValue(dynamic value) {
+    if (value is num) return value.toInt();
+
+    return int.tryParse(value?.toString() ?? '') ?? 0;
+  }
+
+  String _errorMessage(Object error) {
+    return error.toString().replaceFirst('Exception: ', '');
+  }
+
+  bool _hasSubmittedRedemption(Map<String, dynamic> reward) {
+    final redemption = _asMap(reward['redemption']);
+
+    return _hasValue(redemption['id']) ||
+        _hasValue(redemption['redemption_id']) ||
+        _hasValue(redemption['submitted_at']) ||
+        _hasValue(redemption['redeemed_at']) ||
+        _hasValue(redemption['created_at']) ||
+        _hasValue(reward['redemption_id']) ||
+        _hasValue(reward['redeemed_at']);
+  }
+
+  int _getRewardCount(
+      List<Map<String, dynamic>> enrolments, {
+        required bool earnedOnly,
+      }) {
+    final ids = <String>{};
+
+    for (final enrolment in enrolments) {
+      for (final progress in _asMapList(enrolment['tasks'])) {
+        for (final reward in _asMapList(progress['rewards'])) {
+          final id = reward['reward_id']?.toString().trim() ?? '';
+
+          if (id.isEmpty) continue;
+
+          final submitted = _hasSubmittedRedemption(reward);
+          final status =
+              reward['status']?.toString().trim().toLowerCase() ?? '';
+
+          if (earnedOnly) {
+            if (status == 'earned' && !submitted) {
+              ids.add(id);
+            }
+          } else if (submitted) {
+            ids.add(id);
+          }
+        }
+      }
+    }
+
+    return ids.length;
   }
 
   Future<Map<String, dynamic>> _loadData() async {
@@ -35,24 +108,21 @@ class _RewardsScreenState extends State<RewardsScreen> {
       _api.getEnrolments(),
     ]);
 
-    final profile = Map<String, dynamic>.from(
-      results[0] as Map? ?? {},
-    );
-
-    final device = Map<String, dynamic>.from(
-      profile['device'] as Map? ?? {},
-    );
+    final profile = _asMap(results[0]);
+    final device = _asMap(profile['device']);
 
     _referralCode = device['referral_code']?.toString();
 
     return {
-      'profile': results[0],
-      'campaigns': results[1],
-      'enrolments': results[2],
+      'profile': profile,
+      'campaigns': _asMap(results[1]),
+      'enrolments': _asMap(results[2]),
     };
   }
 
   Future<void> _refresh() async {
+    if (!mounted) return;
+
     final future = _loadData();
 
     setState(() {
@@ -62,11 +132,58 @@ class _RewardsScreenState extends State<RewardsScreen> {
     try {
       await future;
     } catch (_) {
-      // The FutureBuilder displays the error and retry button.
+      // FutureBuilder displays the error.
+    }
+  }
+
+  Future<void> _openCampaignProgress(
+      Map<String, dynamic> enrolment,
+      ) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => CampaignProgressScreen(
+          enrolment: enrolment,
+          referralCode: _referralCode,
+        ),
+      ),
+    );
+
+    if (mounted) {
+      await _refresh();
+    }
+  }
+
+  Future<void> _openEarnedRewards() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => const EarnedRewardsScreen(),
+      ),
+    );
+
+    if (mounted) {
+      await _refresh();
+    }
+  }
+
+  Future<void> _openRewardHistory(
+      List<Map<String, dynamic>> enrolments,
+      ) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => RewardHistoryScreen(
+          enrolments: enrolments,
+        ),
+      ),
+    );
+
+    if (mounted) {
+      await _refresh();
     }
   }
 
   Future<void> _joinCampaign(String campaignCode) async {
+    if (_joiningCampaignCode != null) return;
+
     setState(() {
       _joiningCampaignCode = campaignCode;
     });
@@ -82,63 +199,43 @@ class _RewardsScreenState extends State<RewardsScreen> {
         _dataFuture = Future.value(refreshedData);
       });
 
-      final profile = Map<String, dynamic>.from(
-        refreshedData['profile'] as Map? ?? {},
-      );
-      final device = Map<String, dynamic>.from(
-        profile['device'] as Map? ?? {},
-      );
-
-      _referralCode = device['referral_code']?.toString();
-
-      final enrolmentsResponse = Map<String, dynamic>.from(
-        refreshedData['enrolments'] as Map? ?? {},
+      final enrolmentsResponse = _asMap(
+        refreshedData['enrolments'],
       );
 
       final enrolments = _asMapList(
         enrolmentsResponse['enrolments'],
       );
 
-      Map<String, dynamic>? enrolment;
+      Map<String, dynamic>? joinedEnrolment;
 
       for (final item in enrolments) {
         if (item['campaign_code']?.toString() == campaignCode) {
-          enrolment = item;
+          joinedEnrolment = item;
           break;
         }
       }
 
-      if (enrolment == null) {
+      if (joinedEnrolment == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-              'Campaign joined, but its progress could not be loaded. '
-                  'Please refresh and try again.',
+                'You joined the reward offer, but your progress could not be loaded. '
+                    'Please refresh and try again.',
             ),
           ),
         );
         return;
       }
 
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => CampaignProgressScreen(
-            enrolment: enrolment!,
-            referralCode: device['referral_code']?.toString(),
-          ),
-        ),
-      );
-
-      if (mounted) {
-        await _refresh();
-      }
+      await _openCampaignProgress(joinedEnrolment);
     } catch (error) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Could not join campaign: ${_errorMessage(error)}',
+            'Could not join reward offer: ${_errorMessage(error)}',
           ),
         ),
       );
@@ -150,293 +247,6 @@ class _RewardsScreenState extends State<RewardsScreen> {
       }
     }
   }
-
-  String _errorMessage(Object error) {
-    return error.toString().replaceFirst('Exception: ', '');
-  }
-
-  List<Map<String, dynamic>> _asMapList(dynamic value) {
-    if (value is! List) return [];
-
-    return value
-        .whereType<Map>()
-        .map((item) => Map<String, dynamic>.from(item))
-        .toList();
-  }
-
-  int _intValue(dynamic value) {
-    if (value is num) return value.toInt();
-    return int.tryParse(value?.toString() ?? '') ?? 0;
-  }
-
-  Future<void> _openRedemption({
-    required Map<String, dynamic> reward,
-    required List<Map<String, dynamic>> bundles,
-  }) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => RewardRedemptionScreen(
-          reward: reward,
-          bundles: bundles,
-        ),
-      ),
-    );
-
-    if (mounted) {
-      await _refresh();
-    }
-  }
-
-  List<Map<String, dynamic>> _getEarnedRewards(
-      List<Map<String, dynamic>> enrolments,
-      ) {
-    final earned = <Map<String, dynamic>>[];
-
-    for (final enrolment in enrolments) {
-      final tasks = _asMapList(enrolment['tasks']);
-
-      for (final progress in tasks) {
-        final rewards = _asMapList(progress['rewards']);
-        final bundles = _asMapList(progress['bundles']);
-        final task = Map<String, dynamic>.from(
-          progress['task'] as Map? ?? {},
-        );
-
-        for (final reward in rewards) {
-          if (reward['status']?.toString() != 'earned') {
-            continue;
-          }
-
-          if ((reward['reward_id']?.toString() ?? '').isEmpty) {
-            continue;
-          }
-
-          earned.add({
-            ...reward,
-            'campaign_name':
-            enrolment['campaign_name']?.toString() ?? 'Rewards campaign',
-            'task_title':
-            task['title']?.toString() ?? 'Completed task',
-            'bundles': bundles,
-          });
-        }
-      }
-    }
-
-    return earned;
-  }
-
-  int _getRewardHistoryCount(
-      List<Map<String, dynamic>> enrolments,
-      ) {
-    int count = 0;
-
-    for (final enrolment in enrolments) {
-      final tasks = _asMapList(enrolment['tasks']);
-
-      for (final task in tasks) {
-        final rewards = _asMapList(task['rewards']);
-
-        count += rewards.where((reward) {
-          return (reward['reward_id']?.toString() ?? '').isNotEmpty;
-        }).length;
-      }
-    }
-
-    return count;
-  }
-
-  Widget _buildRewardHistoryCard(
-      List<Map<String, dynamic>> enrolments,
-      ) {
-    final count = _getRewardHistoryCount(enrolments);
-
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => RewardHistoryScreen(
-                enrolments: enrolments,
-              ),
-            ),
-          );
-        },
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Row(
-            children: [
-              const CircleAvatar(
-                radius: 25,
-                backgroundColor: Color(0xFFE1F5EF),
-                child: Icon(
-                  Icons.history_rounded,
-                  color: Color(0xFF128C7E),
-                  size: 26,
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Reward History',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      '$count ${count == 1 ? 'reward' : 'rewards'}',
-                      style: const TextStyle(
-                        color: Color(0xFF128C7E),
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    const Text(
-                      'View your previous rewards, redemption '
-                          'details and delivery status.',
-                      style: TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 12,
-                        height: 1.4,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'View history',
-                      style: TextStyle(
-                        color: Color(0xFF128C7E),
-                        fontWeight: FontWeight.w800,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.textSecondary,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAllRewards(
-      List<Map<String, dynamic>> enrolments,
-      ) {
-    final rewards = _getEarnedRewards(enrolments);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'All Rewards',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            Text(
-              '${rewards.length}',
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        if (rewards.isEmpty)
-          _buildEmptyCard(
-            icon: Icons.card_giftcard_rounded,
-            title: 'No rewards earned yet',
-            message:
-            'Complete campaign tasks to earn rewards. '
-                'Your available rewards will appear here.',
-          )
-        else
-          ...rewards.map((reward) {
-            final bundles = _asMapList(reward['bundles']);
-
-            return Card(
-              margin: const EdgeInsets.only(bottom: 12),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const CircleAvatar(
-                          backgroundColor: Color(0xFFE1F5EF),
-                          child: Icon(
-                            Icons.card_giftcard_rounded,
-                            color: Color(0xFF128C7E),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        const Expanded(
-                          child: Text(
-                            'Data reward',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      reward['campaign_name']?.toString() ?? '',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      reward['task_title']?.toString() ?? '',
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 13,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton(
-                        onPressed: bundles.isEmpty
-                            ? null
-                            : () => _openRedemption(
-                          reward: reward,
-                          bundles: bundles,
-                        ),
-                        child: const Text('Redeem reward'),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }),
-      ],
-    );
-  }
-
 
   @override
   Widget build(BuildContext context) {
@@ -461,80 +271,59 @@ class _RewardsScreenState extends State<RewardsScreen> {
           }
 
           if (snapshot.hasError) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.cloud_off_rounded,
-                      size: 48,
-                      color: AppColors.textSecondary,
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'Could not load your rewards.',
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      _errorMessage(snapshot.error!),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 12,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    FilledButton(
-                      onPressed: _refresh,
-                      child: const Text('Try again'),
-                    ),
-                  ],
-                ),
-              ),
-            );
+            return _buildErrorState(snapshot.error!);
           }
 
           final data = snapshot.data ?? {};
 
-          final campaignsResponse = Map<String, dynamic>.from(
-            data['campaigns'] as Map? ?? {},
-          );
-          final enrolmentsResponse = Map<String, dynamic>.from(
-            data['enrolments'] as Map? ?? {},
+          final campaignsResponse = _asMap(data['campaigns']);
+          final enrolmentsResponse = _asMap(data['enrolments']);
+
+          final campaigns = _asMapList(
+            campaignsResponse['campaigns'],
           );
 
-          final campaigns = _asMapList(campaignsResponse['campaigns']);
-          final enrolments = _asMapList(enrolmentsResponse['enrolments']);
+          final enrolments = _asMapList(
+            enrolmentsResponse['enrolments'],
+          );
 
           final enrolmentsByCode = <String, Map<String, dynamic>>{};
 
           for (final enrolment in enrolments) {
-            final code = enrolment['campaign_code']?.toString();
-            if (code != null && code.isNotEmpty) {
+            final code =
+                enrolment['campaign_code']?.toString() ?? '';
+
+            if (code.isNotEmpty) {
               enrolmentsByCode[code] = enrolment;
             }
           }
 
+          final earnedCount = _getRewardCount(
+            enrolments,
+            earnedOnly: true,
+          );
+
+          final historyCount = _getRewardCount(
+            enrolments,
+            earnedOnly: false,
+          );
+
           return RefreshIndicator(
             onRefresh: _refresh,
             child: ListView(
-              padding: const EdgeInsets.all(20),
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 48),
               children: [
                 _buildBanner(),
-                const SizedBox(height: 16),
 
-                _buildRewardHistoryCard(enrolments),
+                const SizedBox(height: 26),
 
-                const SizedBox(height: 24),
-
+                // Available campaigns.
                 Row(
                   children: [
                     const Expanded(
                       child: Text(
-                        'Available campaigns',
+                        'Available reward offers',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -550,38 +339,199 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     ),
                   ],
                 ),
+
                 const SizedBox(height: 12),
+
                 if (campaigns.isEmpty)
-                  _buildEmptyCard(
-                    icon: Icons.card_giftcard_rounded,
-                    title: 'No active campaigns yet',
-                    message:
-                    'New rewards campaigns will appear here when '
-                        'they are published and active.',
-                  )
+                  _buildEmptyCard()
                 else
                   ...campaigns.map((campaign) {
                     final code = campaign['code']?.toString() ?? '';
-                    final enrolment = enrolmentsByCode[code];
 
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 14),
                       child: _buildCampaignCard(
                         campaign: campaign,
-                        enrolment: enrolment,
+                        enrolment: enrolmentsByCode[code],
                       ),
                     );
                   }),
 
-                const SizedBox(height: 28),
-
-                _buildAllRewards(enrolments),
-
                 const SizedBox(height: 24),
+
+                // Earned rewards.
+                _buildNavigationCard(
+                  title: 'Earned Rewards',
+                  subtitle: earnedCount == 0
+                      ? 'Complete tasks to earn rewards.'
+                      : '$earnedCount '
+                      '${earnedCount == 1 ? 'reward' : 'rewards'} '
+                      'waiting to be redeemed.',
+                  action: 'View earned rewards',
+                  icon: Icons.card_giftcard_rounded,
+                  accent: const Color(0xFF7B2FF7),
+                  background: const Color(0xFFEDE4FF),
+                  badgeCount: earnedCount,
+                  onTap: _openEarnedRewards,
+                ),
+
+                const SizedBox(height: 12),
+
+                // Reward history.
+                _buildNavigationCard(
+                  title: 'Reward History',
+                  subtitle: '$historyCount '
+                      '${historyCount == 1 ? 'redemption' : 'redemptions'}. '
+                      'View redemption details and delivery status.',
+                  action: 'View history',
+                  icon: Icons.history_rounded,
+                  accent: const Color(0xFF128C7E),
+                  background: const Color(0xFFE1F5EF),
+                  onTap: () => _openRewardHistory(enrolments),
+                ),
               ],
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildErrorState(Object error) {
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.cloud_off_rounded,
+              size: 48,
+              color: AppColors.textSecondary,
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'Could not load your rewards.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              _errorMessage(error),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 12,
+              ),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: _refresh,
+              child: const Text('Try again'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNavigationCard({
+    required String title,
+    required String subtitle,
+    required String action,
+    required IconData icon,
+    required Color accent,
+    required Color background,
+    required VoidCallback onTap,
+    int badgeCount = 0,
+  }) {
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CircleAvatar(
+                radius: 25,
+                backgroundColor: background,
+                child: Icon(
+                  icon,
+                  color: accent,
+                  size: 26,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            title,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        if (badgeCount > 0) ...[
+                          const SizedBox(width: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 9,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: accent,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              '$badgeCount',
+                              semanticsLabel:
+                              '$badgeCount rewards available to redeem',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 7),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 13,
+                        height: 1.45,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      action,
+                      style: TextStyle(
+                        color: accent,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.textSecondary,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -611,7 +561,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
           ),
           SizedBox(height: 16),
           Text(
-            'Save statuses. Refer friends. Earn rewards.',
+            'Refer friends. Save statuses. Earn data.',
             style: TextStyle(
               color: Colors.white,
               fontSize: 23,
@@ -620,8 +570,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
           ),
           SizedBox(height: 8),
           Text(
-            'Join eligible campaigns, complete tasks and '
-                'track your progress right here.',
+            'Complete tasks to earn mobile data and track your progress.',
             style: TextStyle(
               color: Colors.white,
               fontSize: 14,
@@ -633,16 +582,18 @@ class _RewardsScreenState extends State<RewardsScreen> {
     );
   }
 
-
   Widget _buildCampaignCard({
     required Map<String, dynamic> campaign,
     required Map<String, dynamic>? enrolment,
   }) {
-    final name = campaign['name']?.toString() ?? 'Rewards campaign';
-    final description = campaign['description']?.toString() ?? '';
+    final name =
+        campaign['name']?.toString() ?? 'Reward offer';
+
+    final description =
+        campaign['description']?.toString() ?? '';
+
     final code = campaign['code']?.toString() ?? '';
     final tasks = _asMapList(campaign['tasks']);
-    final joined = enrolment != null;
     final isJoining = _joiningCampaignCode == code;
 
     return Card(
@@ -689,13 +640,16 @@ class _RewardsScreenState extends State<RewardsScreen> {
             if (tasks.isNotEmpty) ...[
               const SizedBox(height: 16),
               const Text(
-                'Campaign tasks',
-                style: TextStyle(fontWeight: FontWeight.w700),
+                'Tasks to complete',
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               const SizedBox(height: 8),
               ...tasks.map((task) {
                 final title =
                     task['title']?.toString() ?? 'Complete task';
+
                 final target = _intValue(task['target_count']);
 
                 return Padding(
@@ -709,8 +663,11 @@ class _RewardsScreenState extends State<RewardsScreen> {
                         color: Color(0xFF128C7E),
                       ),
                       const SizedBox(width: 8),
-                      Expanded(child: Text(title)),
-                      if (target > 0)
+                      Expanded(
+                        child: Text(title),
+                      ),
+                      if (target > 0) ...[
+                        const SizedBox(width: 8),
                         Text(
                           'Target: $target',
                           style: const TextStyle(
@@ -718,6 +675,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                             fontSize: 12,
                           ),
                         ),
+                      ],
                     ],
                   ),
                 );
@@ -726,26 +684,14 @@ class _RewardsScreenState extends State<RewardsScreen> {
             const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
-              child: joined
+              child: enrolment != null
                   ? OutlinedButton(
-                onPressed: () async {
-                  await Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => CampaignProgressScreen(
-                        enrolment: enrolment,
-                        referralCode: _referralCode,
-                      ),
-                    ),
-                  );
-
-                  if (mounted) {
-                    await _refresh();
-                  }
-                },
+                onPressed: () => _openCampaignProgress(enrolment),
                 child: const Text('View progress'),
               )
                   : FilledButton(
-                onPressed: code.isEmpty || isJoining
+                onPressed:
+                code.isEmpty || _joiningCampaignCode != null
                     ? null
                     : () => _joinCampaign(code),
                 child: isJoining
@@ -756,7 +702,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     strokeWidth: 2,
                   ),
                 )
-                    : const Text('Join campaign'),
+                    : const Text('Start earning'),
               ),
             ),
           ],
@@ -765,39 +711,35 @@ class _RewardsScreenState extends State<RewardsScreen> {
     );
   }
 
-
-  Widget _buildEmptyCard({
-    required IconData icon,
-    required String title,
-    required String message,
-  }) {
-    return Card(
+  Widget _buildEmptyCard() {
+    return const Card(
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(20),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(
-              icon,
+              Icons.card_giftcard_rounded,
               size: 30,
               color: AppColors.textSecondary,
             ),
-            const SizedBox(width: 14),
+            SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    title,
-                    style: const TextStyle(
+                    'No reward offers available',
+                    style: TextStyle(
                       fontWeight: FontWeight.w800,
                       fontSize: 16,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  SizedBox(height: 6),
                   Text(
-                    message,
-                    style: const TextStyle(height: 1.45),
+                    'New reward offers will appear here '
+                        'when they are published and active.',
+                    style: TextStyle(height: 1.45),
                   ),
                 ],
               ),

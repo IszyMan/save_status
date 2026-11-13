@@ -1102,4 +1102,24 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get shareApp => 'Compartilhar aplicativo';
+
+  @override
+  String get shareAppSubtitle => 'Ajude seus amigos a descobrir o Statusly';
+
+  @override
+  String get shareAppTitle => 'Compartilhar Statusly';
+
+  @override
+  String get shareAppSubject => 'Experimente o Statusly';
+
+  @override
+  String get shareAppMessage =>
+      'Salve, organize e compartilhe fotos e vídeos dos status do WhatsApp com o Statusly. Compatível com WhatsApp e WhatsApp Business.\n\nBaixe no Google Play:';
+
+  @override
+  String get shareAppError =>
+      'Não foi possível abrir as opções de compartilhamento. Tente novamente.';
 }

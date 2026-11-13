@@ -416,5 +416,11 @@
         "folderOpenFailed": "Impossible d’ouvrir cet élément enregistré. Actualisez et réessayez.",
         "folderStatusSaved": "Statut enregistré",
         "folderAddTo": "Ajouter à un dossier",
-        "folderMovedSuccess": "{count, plural, =1{Statut déplacé vers « {name} » avec succès.} other{{count} statuts déplacés vers « {name} » avec succès.}}"
+        "folderMovedSuccess": "{count, plural, =1{Statut déplacé vers « {name} » avec succès.} other{{count} statuts déplacés vers « {name} » avec succès.}}",
+          "shareApp": "Partager l’application",
+          "shareAppSubtitle": "Faites découvrir Statusly à vos amis",
+          "shareAppTitle": "Partager Statusly",
+          "shareAppSubject": "Essayez Statusly",
+          "shareAppMessage": "Enregistrez, organisez et partagez les photos et vidéos des statuts WhatsApp avec Statusly. Compatible avec WhatsApp et WhatsApp Business.\n\nTéléchargez l’application sur Google Play :",
+          "shareAppError": "Impossible d’ouvrir les options de partage. Veuillez réessayer."
 }

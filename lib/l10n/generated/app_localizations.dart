@@ -9,6 +9,7 @@ import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
 import 'app_localizations_pt.dart';
 
 // ignore_for_file: type=lint
@@ -101,6 +102,7 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('es'),
     Locale('fr'),
+    Locale('hi'),
     Locale('pt'),
   ];
 
@@ -1897,6 +1899,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Status moved to “{name}” successfully.} other{{count} statuses moved to “{name}” successfully.}}'**
   String folderMovedSuccess(int count, String name);
+
+  /// No description provided for @shareApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share app'**
+  String get shareApp;
+
+  /// No description provided for @shareAppSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let your friends discover Statusly'**
+  String get shareAppSubtitle;
+
+  /// No description provided for @shareAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Statusly'**
+  String get shareAppTitle;
+
+  /// No description provided for @shareAppSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Statusly'**
+  String get shareAppSubject;
+
+  /// No description provided for @shareAppMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save, organize and share WhatsApp status photos and videos with Statusly. Supports WhatsApp and WhatsApp Business.\n\nGet it on Google Play:'**
+  String get shareAppMessage;
+
+  /// No description provided for @shareAppError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open sharing options. Please try again.'**
+  String get shareAppError;
 }
 
 class _AppLocalizationsDelegate
@@ -1909,8 +1947,14 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['de', 'en', 'es', 'fr', 'pt'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'hi',
+    'pt',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -1927,6 +1971,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEs();
     case 'fr':
       return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
     case 'pt':
       return AppLocalizationsPt();
   }

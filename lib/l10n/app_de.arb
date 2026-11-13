@@ -416,5 +416,11 @@
         "folderOpenFailed": "Dieses gespeicherte Element konnte nicht geöffnet werden. Aktualisiere die Ansicht und versuche es erneut.",
         "folderStatusSaved": "Status gespeichert",
         "folderAddTo": "Zu einem Ordner hinzufügen",
-        "folderMovedSuccess": "{count, plural, =1{Status erfolgreich nach „{name}“ verschoben.} other{{count} Statusmeldungen erfolgreich nach „{name}“ verschoben.}}"
+        "folderMovedSuccess": "{count, plural, =1{Status erfolgreich nach „{name}“ verschoben.} other{{count} Statusmeldungen erfolgreich nach „{name}“ verschoben.}}",
+          "shareApp": "App teilen",
+          "shareAppSubtitle": "Lass deine Freunde Statusly entdecken",
+          "shareAppTitle": "Statusly teilen",
+          "shareAppSubject": "Probiere Statusly aus",
+          "shareAppMessage": "Speichere, organisiere und teile Fotos und Videos aus dem WhatsApp-Status mit Statusly. Unterstützt WhatsApp und WhatsApp Business.\n\nJetzt bei Google Play herunterladen:",
+          "shareAppError": "Die Freigabeoptionen konnten nicht geöffnet werden. Bitte versuche es erneut."
 }

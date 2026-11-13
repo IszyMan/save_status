@@ -1,8 +1,6 @@
-
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
-
 
 class RewardHistoryScreen extends StatelessWidget {
   final List<Map<String, dynamic>> enrolments;
@@ -29,103 +27,209 @@ class RewardHistoryScreen extends StatelessWidget {
     return {};
   }
 
-  List<Map<String, dynamic>> _getRewards() {
-    final Map<String, List<Map<String, dynamic>>> grouped = {};
+  bool _hasValue(dynamic value) {
+    return value != null && value.toString().trim().isNotEmpty;
+  }
+
+  bool _hasSubmittedRedemption(Map<String, dynamic> reward) {
+    final redemption = _asMap(reward['redemption']);
+
+    return _hasValue(redemption['id']) ||
+        _hasValue(redemption['redemption_id']) ||
+        _hasValue(redemption['submitted_at']) ||
+        _hasValue(redemption['redeemed_at']) ||
+        _hasValue(redemption['created_at']) ||
+        _hasValue(reward['redemption_id']) ||
+        _hasValue(reward['redeemed_at']);
+  }
+
+  dynamic _redeemedAt(Map<String, dynamic> reward) {
+    final redemption = _asMap(reward['redemption']);
+
+    for (final value in [
+      redemption['submitted_at'],
+      redemption['redeemed_at'],
+      redemption['created_at'],
+      reward['redeemed_at'],
+    ]) {
+      if (_hasValue(value)) return value;
+    }
+
+    return null;
+  }
+
+  DateTime? _parseApiDate(dynamic value) {
+    if (!_hasValue(value)) return null;
+
+    final normalized =
+    value.toString().trim().replaceFirst(' ', 'T');
+
+    final hasZone = RegExp(
+      r'(Z|[+-]\d{2}:?\d{2})$',
+      caseSensitive: false,
+    ).hasMatch(normalized);
+
+    // Matches the timezone assumption in Campaign Progress.
+    return DateTime.tryParse(
+      hasZone ? normalized : '$normalized+01:00',
+    )?.toLocal();
+  }
+
+  DateTime? _historyDate(Map<String, dynamic> reward) {
+    return _parseApiDate(_redeemedAt(reward)) ??
+        _parseApiDate(reward['earned_at']);
+  }
+
+  int _compareRewards(
+      Map<String, dynamic> a,
+      Map<String, dynamic> b,
+      ) {
+    final aDate = _historyDate(a);
+    final bDate = _historyDate(b);
+
+    if (aDate == null && bDate == null) return 0;
+    if (aDate == null) return 1;
+    if (bDate == null) return -1;
+
+    return bDate.compareTo(aDate);
+  }
+
+  List<Map<String, dynamic>> _getRewardGroups() {
+    final grouped = <String, Map<String, dynamic>>{};
+    final seenIds = <String>{};
 
     for (final enrolment in enrolments) {
-      final tasks = _asMapList(enrolment['tasks']);
+      final campaignName =
+          enrolment['campaign_name']?.toString() ??
+              'Rewards campaign';
 
-      for (final progress in tasks) {
+      final campaignCode =
+          enrolment['campaign_code']?.toString() ??
+              campaignName;
+
+      for (final progress in _asMapList(enrolment['tasks'])) {
         final task = _asMap(progress['task']);
+
         final taskTitle =
             task['title']?.toString() ?? 'Completed task';
 
-        final rewards = _asMapList(progress['rewards']);
+        final taskId =
+            task['id']?.toString() ??
+                progress['task_id']?.toString() ??
+                taskTitle;
 
-        for (final reward in rewards) {
-          final rewardId = reward['reward_id']?.toString() ?? '';
+        final groupKey = '$campaignCode::$taskId';
 
-          if (rewardId.isEmpty) continue;
+        for (final reward in _asMapList(progress['rewards'])) {
+          final rewardId =
+              reward['reward_id']?.toString().trim() ?? '';
 
-          grouped.putIfAbsent(taskTitle, () => []);
+          if (rewardId.isEmpty ||
+              !_hasSubmittedRedemption(reward) ||
+              !seenIds.add(rewardId)) {
+            continue;
+          }
 
-          grouped[taskTitle]!.add({
+          final group = grouped.putIfAbsent(
+            groupKey,
+                () => {
+              'task_title': taskTitle,
+              'campaign_name': campaignName,
+              'rewards': <Map<String, dynamic>>[],
+            },
+          );
+
+          final groupRewards =
+          group['rewards'] as List<Map<String, dynamic>>;
+
+          groupRewards.add({
             ...reward,
             'task_title': taskTitle,
-            'campaign_name':
-            enrolment['campaign_name']?.toString() ??
-                'Rewards campaign',
+            'campaign_name': campaignName,
           });
         }
       }
     }
 
-    return grouped.entries.map((entry) {
-      return {
-        'task_title': entry.key,
-        'rewards': entry.value,
-      };
-    }).toList();
+    final groups = grouped.values.toList();
+
+    for (final group in groups) {
+      final rewards =
+      group['rewards'] as List<Map<String, dynamic>>;
+
+      rewards.sort(_compareRewards);
+    }
+
+    groups.sort((a, b) {
+      final aRewards =
+      a['rewards'] as List<Map<String, dynamic>>;
+
+      final bRewards =
+      b['rewards'] as List<Map<String, dynamic>>;
+
+      return _compareRewards(
+        aRewards.first,
+        bRewards.first,
+      );
+    });
+
+    return groups;
   }
 
+  String _networkName(String network) {
+    final value = network.trim().toLowerCase();
+
+    if (value.isEmpty) return '';
+    if (value == 'mtn') return 'MTN';
+
+    return '${value[0].toUpperCase()}${value.substring(1)}';
+  }
 
   String _rewardName(Map<String, dynamic> reward) {
     final redemption = _asMap(reward['redemption']);
     final bundle = _asMap(redemption['bundle']);
 
-    final network = (
-        redemption['network'] ??
-            bundle['network'] ??
-            ''
-    ).toString().trim().toLowerCase();
+    final network = _networkName(
+      (redemption['network'] ?? bundle['network'] ?? '')
+          .toString(),
+    );
 
     final amount = double.tryParse(
       (bundle['data_amount_mb'] ?? '').toString(),
     );
 
-    String amountText;
+    String name;
 
     if (amount != null && amount > 0) {
       if (amount >= 1000) {
-        final gb = amount / 1000;
-        amountText =
-        '${gb.toStringAsFixed(2).replaceAll(RegExp(r'\.?0+$'), '')} GB';
+        final gb = (amount / 1000)
+            .toStringAsFixed(2)
+            .replaceAll(RegExp(r'\.?0+$'), '');
+
+        name = 'Data $gb GB';
       } else {
-        amountText = '${amount.toStringAsFixed(0)}MB';
+        name = 'Data ${amount.toStringAsFixed(0)}MB';
       }
     } else {
-      amountText = (
+      name = (
           bundle['bundle_name'] ??
               bundle['name'] ??
               bundle['variation_name'] ??
               'Data reward'
       ).toString().trim();
+
+      if (name.isEmpty) {
+        name = 'Data reward';
+      }
     }
 
-    final networkName = network.isEmpty
-        ? ''
-        : network == 'mtn'
-        ? 'MTN'
-        : network[0].toUpperCase() + network.substring(1);
-
-    if (networkName.isNotEmpty) {
-      return '$networkName Data $amountText';
-    }
-
-    return 'Data $amountText';
+    return network.isEmpty ? name : '$network $name';
   }
 
-
   String _formatDate(dynamic value) {
-    if (value == null || value.toString().isEmpty) {
-      return 'Not available';
-    }
-
-    final date = DateTime.tryParse(value.toString());
+    final date = _parseApiDate(value);
 
     if (date == null) return 'Not available';
-
-    final localDate = date.toLocal();
 
     const months = [
       'January',
@@ -142,39 +246,88 @@ class RewardHistoryScreen extends StatelessWidget {
       'December',
     ];
 
-    final day = localDate.day.toString().padLeft(2, '0');
+    final day = date.day.toString().padLeft(2, '0');
+    final hour = date.hour.toString().padLeft(2, '0');
+    final minute = date.minute.toString().padLeft(2, '0');
 
-    return '$day ${months[localDate.month - 1]} ${localDate.year}';
+    return '$day ${months[date.month - 1]} '
+        '${date.year}, $hour:$minute';
   }
 
-  String _formatStatus(dynamic value) {
-    final status = value?.toString().trim() ?? '';
+  String _rawStatus(Map<String, dynamic> reward) {
+    final redemption = _asMap(reward['redemption']);
 
-    if (status.isEmpty) return 'Unknown';
+    final redemptionStatus =
+        redemption['status']?.toString().trim() ?? '';
 
-    return status
-        .split('_')
-        .map((word) => word.isEmpty
-        ? word
-        : '${word[0].toUpperCase()}${word.substring(1)}')
-        .join(' ');
+    if (redemptionStatus.isNotEmpty) {
+      return redemptionStatus.toLowerCase();
+    }
+
+    final rewardStatus =
+        reward['status']?.toString().trim().toLowerCase() ?? '';
+
+    // A submitted redemption should no longer appear as Earned.
+    if (rewardStatus.isEmpty || rewardStatus == 'earned') {
+      return 'pending';
+    }
+
+    return rewardStatus;
+  }
+
+  String _formatStatus(String value) {
+    final status = value.trim().toLowerCase();
+
+    switch (status) {
+      case 'pending':
+        return 'Pending';
+      case 'processing':
+        return 'Processing';
+      case 'review':
+      case 'under_review':
+        return 'Under Review';
+      case 'delivered':
+        return 'Delivered';
+      case 'failed':
+        return 'Failed';
+      case 'rejected':
+        return 'Rejected';
+      default:
+        if (status.isEmpty) return 'Unknown';
+
+        return status
+            .split('_')
+            .map(
+              (word) => word.isEmpty
+              ? word
+              : '${word[0].toUpperCase()}${word.substring(1)}',
+        )
+            .join(' ');
+    }
   }
 
   Color _statusColor(String status) {
-    switch (status.toLowerCase()) {
+    switch (status.trim().toLowerCase()) {
       case 'delivered':
         return const Color(0xFF128C7E);
-      case 'processing':
       case 'pending':
+      case 'processing':
         return const Color(0xFFE69A16);
       case 'review':
+      case 'under_review':
         return const Color(0xFF7B2FF7);
+      case 'failed':
+      case 'rejected':
+        return const Color(0xFFC62828);
       default:
         return AppColors.textSecondary;
     }
   }
 
-  Widget _buildInformationRow(String label, String value) {
+  Widget _buildInformationRow(
+      String label,
+      String value,
+      ) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: SizedBox(
@@ -185,7 +338,6 @@ class RewardHistoryScreen extends StatelessWidget {
           children: [
             Text(
               label,
-              textAlign: TextAlign.left,
               style: const TextStyle(
                 color: AppColors.textSecondary,
                 fontSize: 12,
@@ -195,7 +347,6 @@ class RewardHistoryScreen extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               value,
-              textAlign: TextAlign.left,
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
@@ -207,16 +358,35 @@ class RewardHistoryScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRewardCard(BuildContext context, Map<String, dynamic> reward,) {
+  Widget _buildRewardCard(
+      BuildContext context,
+      Map<String, dynamic> reward,
+      ) {
     final redemption = _asMap(reward['redemption']);
+    final bundle = _asMap(redemption['bundle']);
 
     final rewardName = _rewardName(reward);
-    final status = _formatStatus(reward['status']);
+    final rawStatus = _rawStatus(reward);
+    final status = _formatStatus(rawStatus);
+
+    final redeemedAt = _redeemedAt(reward);
 
     final deliveredAt =
         reward['delivered_at'] ?? redemption['delivered_at'];
 
+    final phoneNumber = (
+        redemption['phone_number'] ??
+            redemption['phone'] ??
+            ''
+    ).toString().trim();
+
+    final network = _networkName(
+      (redemption['network'] ?? bundle['network'] ?? '')
+          .toString(),
+    );
+
     return Card(
+      key: ValueKey(reward['reward_id']),
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       child: Theme(
@@ -245,7 +415,6 @@ class RewardHistoryScreen extends StatelessWidget {
           ),
           title: Text(
             rewardName,
-            textAlign: TextAlign.left,
             style: const TextStyle(
               fontWeight: FontWeight.w800,
               fontSize: 14,
@@ -255,11 +424,8 @@ class RewardHistoryScreen extends StatelessWidget {
             padding: const EdgeInsets.only(top: 5),
             child: Text(
               status,
-              textAlign: TextAlign.left,
               style: TextStyle(
-                color: _statusColor(
-                  reward['status']?.toString() ?? '',
-                ),
+                color: _statusColor(rawStatus),
                 fontWeight: FontWeight.w700,
                 fontSize: 12,
               ),
@@ -271,7 +437,6 @@ class RewardHistoryScreen extends StatelessWidget {
               width: double.infinity,
               child: Text(
                 'Information',
-                textAlign: TextAlign.left,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
@@ -285,6 +450,11 @@ class RewardHistoryScreen extends StatelessWidget {
                   'Rewards campaign',
             ),
             _buildInformationRow(
+              'Task',
+              reward['task_title']?.toString() ??
+                  'Completed task',
+            ),
+            _buildInformationRow(
               'Reward',
               rewardName,
             ),
@@ -294,10 +464,23 @@ class RewardHistoryScreen extends StatelessWidget {
             ),
             _buildInformationRow(
               'Date redeemed',
-              deliveredAt == null
-                  ? 'Not redeemed'
-                  : _formatDate(deliveredAt),
+              _formatDate(redeemedAt),
             ),
+            if (_hasValue(deliveredAt))
+              _buildInformationRow(
+                'Date delivered',
+                _formatDate(deliveredAt),
+              ),
+            if (phoneNumber.isNotEmpty)
+              _buildInformationRow(
+                'Phone number',
+                phoneNumber,
+              ),
+            if (network.isNotEmpty)
+              _buildInformationRow(
+                'Network',
+                network,
+              ),
             _buildInformationRow(
               'Status',
               status,
@@ -308,10 +491,10 @@ class RewardHistoryScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTaskContainer(BuildContext context,Map<String, dynamic> group) {
-    final taskTitle =
-        group['task_title']?.toString() ?? 'Completed task';
-
+  Widget _buildTaskContainer(
+      BuildContext context,
+      Map<String, dynamic> group,
+      ) {
     final rewards = _asMapList(group['rewards']);
 
     return Card(
@@ -323,30 +506,72 @@ class RewardHistoryScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              taskTitle,
-              textAlign: TextAlign.left,
+              group['task_title']?.toString() ?? 'Completed task',
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
               ),
             ),
+            const SizedBox(height: 4),
+            Text(
+              group['campaign_name']?.toString() ??
+                  'Rewards campaign',
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 12,
+              ),
+            ),
             const SizedBox(height: 12),
-
-            ...rewards.map((reward) {
-              return Padding(
+            ...rewards.map(
+                  (reward) => Padding(
                 padding: const EdgeInsets.only(bottom: 10),
-                child: _buildRewardCard(context, reward),
-              );
-            }),
+                child: _buildRewardCard(
+                  context,
+                  reward,
+                ),
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 
+  Widget _buildEmptyState() {
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: 50),
+      child: Column(
+        children: [
+          Icon(
+            Icons.history_rounded,
+            size: 52,
+            color: AppColors.textSecondary,
+          ),
+          SizedBox(height: 14),
+          Text(
+            'No reward history yet',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          SizedBox(height: 8),
+          Text(
+            'Rewards you redeem from campaigns will appear here.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppColors.textSecondary,
+              height: 1.5,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final groups = _getRewards();
+    final groups = _getRewardGroups();
 
     final totalRewards = groups.fold<int>(
       0,
@@ -359,7 +584,7 @@ class RewardHistoryScreen extends StatelessWidget {
         title: const Text('Reward History'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 48),
         children: [
           const Text(
             'Reward History',
@@ -370,47 +595,19 @@ class RewardHistoryScreen extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           const Text(
-            'All your earned rewards and their redemption status.',
+            'Your submitted redemptions and their delivery status.',
             style: TextStyle(
               color: AppColors.textSecondary,
               height: 1.5,
             ),
           ),
           const SizedBox(height: 20),
-
           if (groups.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 50),
-              child: Column(
-                children: [
-                  Icon(
-                    Icons.history_rounded,
-                    size: 52,
-                    color: AppColors.textSecondary,
-                  ),
-                  SizedBox(height: 14),
-                  Text(
-                    'No reward history yet',
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    'Rewards you earn from campaigns will appear here.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                      height: 1.5,
-                    ),
-                  ),
-                ],
-              ),
-            )
+            _buildEmptyState()
           else ...[
             Text(
-              '$totalRewards ${totalRewards == 1 ? 'reward' : 'rewards'}',
+              '$totalRewards '
+                  '${totalRewards == 1 ? 'redemption' : 'redemptions'}',
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
@@ -418,7 +615,12 @@ class RewardHistoryScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            ...groups.map((group) => _buildTaskContainer(context, group)),
+            ...groups.map(
+                  (group) => _buildTaskContainer(
+                context,
+                group,
+              ),
+            ),
           ],
         ],
       ),

@@ -13,6 +13,12 @@ import '../widgets/status_access_setup.dart';
 import 'status_source_setup_screen.dart';
 import 'saved_library_page.dart';
 import '../widgets/saved_folder_picker.dart';
+import 'package:flutter/foundation.dart';
+import 'package:in_app_update/in_app_update.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../services/rewards_api_service.dart';
+import 'rewards_screen.dart';
+import '../widgets/campaign_popup_dialog.dart';
 
 // ============================================================================
 // STATUS HOME PAGE
@@ -27,7 +33,8 @@ class StatusHomePage extends StatefulWidget {
   State<StatusHomePage> createState() => _StatusHomePageState();
 }
 
-class _StatusHomePageState extends State<StatusHomePage> {
+class _StatusHomePageState extends State<StatusHomePage>
+    with WidgetsBindingObserver {
   final StatusService _statusService = StatusService();
 
   // ==========================================================================
@@ -77,6 +84,33 @@ class _StatusHomePageState extends State<StatusHomePage> {
   // Statuses that have already been downloaded/saved.
   final Set<String> _downloadedStatusUris = {};
 
+
+  // Playstore update alert
+  bool _checkingForUpdate = false;
+  bool _installingUpdate = false;
+
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>?
+  _updateSnackBar;
+
+  static const String _updatePromptVersionKey =
+      'update_prompt_version';
+
+  static const String _updatePromptTimeKey =
+      'update_prompt_time';
+
+  static const Duration _updateReminderInterval =
+  Duration(hours: 24);
+
+  // Campaign Popup
+  final RewardsApiService _campaignApi = RewardsApiService();
+
+  bool _campaignPopupBusy = false;
+
+  DateTime? _lastCampaignPopupCheck;
+
+  // Shared across home-screen instances for this app process.
+  static bool _campaignPopupShownThisSession = false;
+
   // ==========================================================================
   // INIT
   // ==========================================================================
@@ -85,15 +119,291 @@ class _StatusHomePageState extends State<StatusHomePage> {
   void initState() {
     super.initState();
 
-    _loadAppState();
+    WidgetsBinding.instance.addObserver(this);
+
     _loadSavedStatuses();
+
+    _loadAppState().whenComplete(() {
+      if (!mounted) return;
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+
+        _checkForAppUpdate();
+      });
+    });
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+
     _pageController.dispose();
+
     super.dispose();
   }
+
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) {
+      _checkForAppUpdate();
+    }
+  }
+
+  bool get _canShowUpdatePrompt {
+    return mounted &&
+        WidgetsBinding.instance.lifecycleState ==
+            AppLifecycleState.resumed &&
+        ModalRoute.of(context)?.isCurrent == true;
+  }
+
+  Future<void> _checkForAppUpdate() async {
+    if (kIsWeb ||
+        defaultTargetPlatform != TargetPlatform.android ||
+        _checkingForUpdate ||
+        _installingUpdate ||
+        _campaignPopupBusy ||
+        !_canShowUpdatePrompt) {
+      return;
+    }
+
+    _checkingForUpdate = true;
+
+    try {
+      final info = await InAppUpdate.checkForUpdate();
+
+      if (!_canShowUpdatePrompt) return;
+
+      // A previous session may already have downloaded the update.
+      if (info.installStatus == InstallStatus.downloaded) {
+        _showUpdateReady();
+        return;
+      }
+
+      if (info.updateAvailability !=
+          UpdateAvailability.updateAvailable ||
+          !info.flexibleUpdateAllowed) {
+        return;
+      }
+
+      // Avoid starting a second download.
+      if (info.installStatus == InstallStatus.downloading ||
+          info.installStatus == InstallStatus.pending ||
+          info.installStatus == InstallStatus.installing) {
+        return;
+      }
+
+      final preferences = await SharedPreferences.getInstance();
+
+      final version = info.availableVersionCode;
+
+      final previousVersion = preferences.getInt(
+        _updatePromptVersionKey,
+      );
+
+      final previousPromptTime = preferences.getInt(
+        _updatePromptTimeKey,
+      );
+
+      if (version != null &&
+          previousVersion == version &&
+          previousPromptTime != null) {
+        final elapsed = DateTime.now().difference(
+          DateTime.fromMillisecondsSinceEpoch(
+            previousPromptTime,
+          ),
+        );
+
+        if (elapsed < _updateReminderInterval) {
+          return;
+        }
+      }
+
+      if (!_canShowUpdatePrompt) return;
+
+      // Record the attempt so dismissing Google's prompt does not
+      // immediately show it again when the app resumes.
+      if (version != null) {
+        await preferences.setInt(
+          _updatePromptVersionKey,
+          version,
+        );
+      }
+
+      await preferences.setInt(
+        _updatePromptTimeKey,
+        DateTime.now().millisecondsSinceEpoch,
+      );
+
+      if (!_canShowUpdatePrompt) return;
+
+      // Google Play displays the update consent UI.
+      // The download continues while the user uses Statusly.
+      final result = await InAppUpdate.startFlexibleUpdate();
+
+      if (!mounted) return;
+
+      if (result == AppUpdateResult.success) {
+        _showUpdateReady();
+      }
+    } catch (error) {
+      // Update availability must not prevent normal app use.
+      // Local USB-installed builds may not support Play updates.
+      debugPrint('Unable to check or download app update: $error');
+    } finally {
+      _checkingForUpdate = false;
+    }
+  }
+
+  void _showUpdateReady() {
+    if (!_canShowUpdatePrompt || _updateSnackBar != null) {
+      return;
+    }
+
+    final controller = ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text(
+          'An update is ready. Restart Statusly to install it.',
+        ),
+        duration: const Duration(seconds: 30),
+        action: SnackBarAction(
+          label: 'Restart app',
+          onPressed: () {
+            _completeAppUpdate();
+          },
+        ),
+      ),
+    );
+
+    _updateSnackBar = controller;
+
+    controller.closed.then((_) {
+      if (identical(_updateSnackBar, controller)) {
+        _updateSnackBar = null;
+      }
+    });
+  }
+
+
+
+  bool get _canShowCampaignPopup {
+    return mounted &&
+        _currentTab == 1 &&
+        !_loadingAppState &&
+        !_checkingForUpdate &&
+        !_installingUpdate &&
+        _updateSnackBar == null &&
+        WidgetsBinding.instance.lifecycleState ==
+            AppLifecycleState.resumed &&
+        ModalRoute.of(context)?.isCurrent == true;
+  }
+
+  Future<void> _checkSavedCampaignPopup() async {
+    if (_campaignPopupBusy ||
+        _campaignPopupShownThisSession ||
+        !_canShowCampaignPopup) {
+      return;
+    }
+
+    final now = DateTime.now();
+    final lastCheck = _lastCampaignPopupCheck;
+
+    // Avoid repeated API requests while moving around Saved.
+    if (lastCheck != null &&
+        now.difference(lastCheck) < const Duration(minutes: 5)) {
+      return;
+    }
+
+    _campaignPopupBusy = true;
+    _lastCampaignPopupCheck = now;
+
+    try {
+      final response = await _campaignApi.getCampaigns();
+
+      if (!mounted) return;
+      if (!_canShowCampaignPopup ||
+          _campaignPopupShownThisSession) {
+        return;
+      }
+
+      final rawAnnouncements = response['saved_announcements'];
+
+      if (rawAnnouncements is! List) return;
+
+      for (final raw in rawAnnouncements) {
+        if (raw is! Map) continue;
+
+        final announcement = Map<String, dynamic>.from(raw);
+
+        final campaignCode =
+            announcement['campaign_code']?.toString().trim() ?? '';
+
+        if (campaignCode.isEmpty) continue;
+
+        if (!mounted) return;
+        if (!_canShowCampaignPopup ||
+            _campaignPopupShownThisSession) {
+          return;
+        }
+
+        // One popup per app session, regardless of dismissal method.
+        _campaignPopupShownThisSession = true;
+
+        final openRewards = await showDialog<bool>(
+          context: context,
+          barrierColor: Colors.black54,
+          builder: (_) => CampaignPopupDialog(
+            announcement: announcement,
+          ),
+        );
+
+        if (!mounted) return;
+
+        if (openRewards == true &&
+            _currentTab == 1 &&
+            ModalRoute.of(context)?.isCurrent == true) {
+          await Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => const RewardsScreen(),
+            ),
+          );
+        }
+
+        return;
+      }
+    } catch (error) {
+      debugPrint('Unable to load campaign announcement: $error');
+    } finally {
+      _campaignPopupBusy = false;
+    }
+  }
+
+  Future<void> _completeAppUpdate() async {
+    if (_installingUpdate) return;
+
+    _installingUpdate = true;
+
+    try {
+      await InAppUpdate.completeFlexibleUpdate();
+    } catch (error) {
+      debugPrint('Unable to install app update: $error');
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Could not install the update. Please try again later.',
+          ),
+        ),
+      );
+    } finally {
+      _installingUpdate = false;
+    }
+  }
+
+
 
   // ==========================================================================
   // LOAD APP STATE
@@ -435,6 +745,8 @@ class _StatusHomePageState extends State<StatusHomePage> {
   void _onSwipePageChanged(int page) {
     if (!mounted) return;
 
+    final wasOnSaved = _currentTab == 1;
+
     SavedLibraryPage.dismissSelection();
 
     setState(() {
@@ -455,6 +767,16 @@ class _StatusHomePageState extends State<StatusHomePage> {
         _currentTab = 2;
       }
     });
+
+    if (!wasOnSaved && _currentTab == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        await Future<void>.delayed(const Duration(seconds: 3));
+
+        if (!mounted || _currentTab != 1) return;
+
+        _checkSavedCampaignPopup();
+      });
+    }
   }
 
   Future<void> _changeTab(int index) async {
