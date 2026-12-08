@@ -169,7 +169,7 @@ abstract class AppLocalizations {
   /// No description provided for @manageWhatsAppStatusSources.
   ///
   /// In en, this message translates to:
-  /// **'Manage your WhatsApp status sources.'**
+  /// **'Manage your app preferences and settings.'**
   String get manageWhatsAppStatusSources;
 
   /// No description provided for @openWhatsApp.
@@ -649,13 +649,13 @@ abstract class AppLocalizations {
   /// No description provided for @lastUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Last updated: September 11, 2026'**
+  /// **'Last updated: November 17, 2026'**
   String get lastUpdated;
 
   /// No description provided for @privacyPolicyIntro.
   ///
   /// In en, this message translates to:
-  /// **'Statusly is designed to help you view and save photos and videos from WhatsApp statuses on your Android device.'**
+  /// **'Statusly helps you view, save, organize and share WhatsApp and WhatsApp Business status photos and videos. Rewards are not available in every app version. The rewards sections below apply only when these features are enabled. Versions with rewards disabled do not perform rewards registration, eligibility checks or qualifying-activity reporting. When rewards are enabled, availability is limited to eligible users in Nigeria, and approximate country is checked using your IP address. Advertising is separate from rewards eligibility: advertising-enabled versions may display ads inside and outside Nigeria. Your selected language does not determine your country or reward eligibility. Features and data processing depend on the installed app version.'**
   String get privacyPolicyIntro;
 
   /// No description provided for @privacySection1.
@@ -667,19 +667,19 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection1Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'This Privacy Policy explains how Statusly handles information when you use the Statusly mobile application (\"Statusly\", \"the App\", or \"our App\").'**
+  /// **'This Privacy Policy explains how Statusly handles information when you use the Statusly mobile application (\"Statusly\" or \"the App\").'**
   String get privacySection1Paragraph1;
 
   /// No description provided for @privacySection1Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'Statusly is designed with a local-first approach. The App does not require you to create an account and the current version does not operate a server that stores your WhatsApp status photos or videos.'**
+  /// **'Statusly processes status photos and videos locally on your device and does not require a username or password for its core saving features. Its rewards features use a server-side device profile to record participation, referrals, qualifying activity and reward claims. Not requiring a conventional login does not mean that no information is collected.'**
   String get privacySection1Paragraph2;
 
   /// No description provided for @privacySection1Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'This Privacy Policy explains what information Statusly accesses, how that information is used, whether it is shared with third parties, and how information is retained or deleted.'**
+  /// **'This policy explains local media processing and information processed by our rewards API, hosting providers and advertising services. Some rewards processing can begin automatically when the App starts in an eligible region, before joining an offer. Advertising-enabled versions use Google AdMob and Google\'s User Messaging Platform to support advertising and manage applicable privacy choices.'**
   String get privacySection1Paragraph3;
 
   /// No description provided for @privacySection2.
@@ -751,79 +751,79 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection3Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'The current version of Statusly processes supported status media locally on your device. Statusly does not need to upload your WhatsApp status photos or videos to a Statusly server to provide these core features.'**
+  /// **'Statusly does not upload your status photos or videos to its rewards server. For rewards qualification, the App may send a content hash and metadata about a successfully saved status. This metadata is separate from the photo or video itself.'**
   String get privacySection3Paragraph2;
 
   /// No description provided for @privacySection4.
   ///
   /// In en, this message translates to:
-  /// **'4. Information We Do Not Collect'**
+  /// **'4. Information Processed for Rewards and Support'**
   String get privacySection4;
 
   /// No description provided for @privacySection4Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'The current version of Statusly does not require you to create an account and does not intentionally collect personal information such as:'**
+  /// **'Depending on the features you use and your eligibility, Statusly processes the following rewards and support information. Advertising-related information is described separately in section 9:'**
   String get privacySection4Paragraph1;
 
   /// No description provided for @privacyBulletName.
   ///
   /// In en, this message translates to:
-  /// **'Your name.'**
+  /// **'Device information: the App sends your Android ID to our API, which derives a hashed device identifier for registration, authentication and fraud prevention. This identifier is pseudonymous, not anonymous.'**
   String get privacyBulletName;
 
   /// No description provided for @privacyBulletPhone.
   ///
   /// In en, this message translates to:
-  /// **'Your phone number.'**
+  /// **'Redemption information: the phone number and mobile network you select, the reward requested, transaction references, processing messages and delivery status. We also retain a phone-number hash, limited number details and its association with your rewards device to prevent the same number being reserved by different devices. Full destination numbers are also processed in redemption records.'**
   String get privacyBulletPhone;
 
   /// No description provided for @privacyBulletEmail.
   ///
   /// In en, this message translates to:
-  /// **'Your email address through the App.'**
+  /// **'Support information: if you contact us by email, we receive your email address and the information you include in your message.'**
   String get privacyBulletEmail;
 
   /// No description provided for @privacyBulletWhatsAppCredentials.
   ///
   /// In en, this message translates to:
-  /// **'Your WhatsApp account credentials.'**
+  /// **'Referral information: your referral code, a referral code associated with your installation when available, the relationship between inviter and invitee, and referral qualification records.'**
   String get privacyBulletWhatsAppCredentials;
 
   /// No description provided for @privacyBulletWhatsAppMessages.
   ///
   /// In en, this message translates to:
-  /// **'Your WhatsApp messages.'**
+  /// **'Qualifying-save information: a content hash, media type, source application category, file size and activity timestamps. We use these records to evaluate task progress and detect duplicate saves.'**
   String get privacyBulletWhatsAppMessages;
 
   /// No description provided for @privacyBulletWhatsAppContacts.
   ///
   /// In en, this message translates to:
-  /// **'Your WhatsApp contacts.'**
+  /// **'Campaign information: offers joined, task progress, earned rewards, recurring eligibility and claim history.'**
   String get privacyBulletWhatsAppContacts;
 
   /// No description provided for @privacyBulletPasswords.
   ///
   /// In en, this message translates to:
-  /// **'Your passwords.'**
+  /// **'Authentication information: rewards device tokens are stored using the App\'s secure-storage mechanism, while token hashes and expiry information are maintained by our API.'**
   String get privacyBulletPasswords;
 
   /// No description provided for @privacyBulletPayment.
   ///
   /// In en, this message translates to:
-  /// **'Your payment information.'**
+  /// **'Connection information: our servers and hosting infrastructure receive your IP address and technical request information when you contact the API. Operational logs may contain request timestamps and error information.'**
   String get privacyBulletPayment;
 
   /// No description provided for @privacyBulletLocation.
   ///
   /// In en, this message translates to:
-  /// **'Your precise location.'**
+  /// **'Approximate country: our API uses your public IP address and a server-side IP-country database to check regional rewards availability. This does not require GPS access and does not establish your nationality or exact location.'**
   String get privacyBulletLocation;
 
   /// No description provided for @privacySection4Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'Statusly also does not require a username or password to use its core functionality.'**
+  /// **'Statusly does not request your WhatsApp password, private chat messages, contacts, bank-card details or GPS location for these features. Providing a phone number is necessary when requesting delivery of a mobile-data reward. A name or email login is not required. Rewards device identification and advertising identifiers serve different purposes.'**
   String get privacySection4Paragraph2;
 
   /// No description provided for @privacySection5.
@@ -835,19 +835,19 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection5Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Statusly may store certain application preferences locally on your device. These may include information such as whether you have completed the onboarding process or which supported status source you last selected.'**
+  /// **'Statusly stores preferences on your device, including your selected language, onboarding status, selected WhatsApp source, folder organization and other feature settings.'**
   String get privacySection5Paragraph1;
 
   /// No description provided for @privacySection5Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'This information is stored locally on your device and is used to make the App function properly and remember your preferences.'**
+  /// **'Rewards authentication tokens are stored using the App\'s secure-storage mechanism. The App may temporarily cache rewards availability and other information in memory to reduce repeated requests.'**
   String get privacySection5Paragraph2;
 
   /// No description provided for @privacySection5Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'This local preference information is not used by Statusly to identify you personally.'**
+  /// **'Google advertising and consent components may store or access information on your device, including identifiers, consent status and privacy preferences, according to their configuration and applicable choices. Rewards authentication and server-side device records are separate from local preferences and can remain after uninstalling the App.'**
   String get privacySection5Paragraph3;
 
   /// No description provided for @privacySection6.
@@ -883,61 +883,61 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection7Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Statusly does not sell, rent, or trade your personal information.'**
+  /// **'Statusly shares information where needed to operate features, deliver rewards, support advertising, manage privacy choices and protect against abuse. Google and applicable advertising partners process advertising and consent information as explained in section 9. Where a consent message is shown, it provides information about relevant purposes and participating partners.'**
   String get privacySection7Paragraph1;
 
   /// No description provided for @privacySection7Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'In the current version of the App, Statusly does not intentionally send your WhatsApp status photos or videos to third-party servers for storage or advertising purposes.'**
+  /// **'Our hosting providers process information needed to operate the API and its storage. When you claim mobile data, relevant details, including the destination phone number, network, selected bundle and transaction reference, are sent to VTpass and relevant fulfilment providers or mobile networks to process delivery and check its status.'**
   String get privacySection7Paragraph2;
 
   /// No description provided for @privacySection7Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'If you choose to use Android\'s sharing, opening, or other third-party functionality, the information or media you choose to share may be handled by the application or service you select. That handling is governed by the privacy policy and terms of the third party involved.'**
+  /// **'If you use Android\'s sharing features, the media, app link or referral link you choose to share is passed to the application or service you select. Referral links contain a referral code. External applications and services handle information under their own policies. Information may also be disclosed where necessary to comply with applicable legal obligations or valid legal requests.'**
   String get privacySection7Paragraph3;
 
   /// No description provided for @privacySection8.
   ///
   /// In en, this message translates to:
-  /// **'8. Third-Party Services and Software'**
+  /// **'8. Third-Party Services and Country Detection'**
   String get privacySection8;
 
   /// No description provided for @privacySection8Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Statusly may use third-party software libraries that are necessary to provide certain technical functions of the App.'**
+  /// **'Statusly uses third-party software and services for Google Play installation attribution, app updates, API hosting, VTpass reward fulfilment, Google AdMob advertising and Google UMP privacy-choice management.'**
   String get privacySection8Paragraph1;
 
   /// No description provided for @privacySection8Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'Third-party software may process information according to its own technical operation and applicable policies.'**
+  /// **'Country detection for rewards uses a DB-IP database stored on our server. This lookup does not send each visitor\'s IP address to a DB-IP lookup API. It is separate from Google\'s advertising-related processing of IP addresses. IP Geolocation by DB-IP: https://db-ip.com. DB-IP Lite data is licensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/. IP-country detection is approximate and does not establish nationality or exact physical location. VPNs, travel and network routing can affect results.'**
   String get privacySection8Paragraph2;
 
   /// No description provided for @privacySection8Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'If future versions of Statusly introduce analytics, advertising, crash reporting, cloud services, or other third-party services that collect or transmit user data, this Privacy Policy will be updated to explain the applicable data practices.'**
+  /// **'Service providers may process information on infrastructure outside your country. Their involvement depends on the feature used, configuration and applicable choices. If additional services change our data practices, we will update this policy and any required disclosures.'**
   String get privacySection8Paragraph3;
 
   /// No description provided for @privacySection9.
   ///
   /// In en, this message translates to:
-  /// **'9. Advertising'**
+  /// **'9. Advertising and Privacy Choices'**
   String get privacySection9;
 
   /// No description provided for @privacySection9Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'The current version of Statusly does not use advertising services as part of its core functionality.'**
+  /// **'Advertising-enabled versions of Statusly display banner ads through Google AdMob to help support the App\'s operation and development. The Google Mobile Ads SDK collects and shares information for advertising, measurement, analytics and fraud prevention. Depending on configuration and available privacy choices, this can include IP addresses used to estimate approximate location; advertising identifiers, app set identifiers and other identifiers described in Google\'s SDK disclosures; app and advertising interactions such as launches, taps, impressions and video views; and diagnostic or performance information concerning the App and advertising SDK. Statusly does not request GPS permission for its current banner-ad implementation. Advertising may be available inside and outside Nigeria, independently of rewards eligibility.'**
   String get privacySection9Paragraph1;
 
   /// No description provided for @privacySection9Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'If advertising services are introduced in a future version, this Privacy Policy will be updated to explain the applicable advertising technology, data practices, and third-party services.'**
+  /// **'Statusly uses Google\'s User Messaging Platform to request and manage privacy choices where applicable, including relevant choices in the EEA, UK and Switzerland. Ads may be personalized, non-personalized or limited, or unavailable, depending on your choices, applicable requirements and Google\'s serving rules. Declining personalized advertising does not necessarily remove all ads or stop all processing needed for permitted advertising, measurement, security or fraud prevention. Where required, a privacy-options entry in Settings lets you reopen the form and change or withdraw applicable choices. Android also provides advertising-ID controls, depending on device and version. See Google\'s Privacy Policy: https://policies.google.com/privacy and information about partner apps: https://policies.google.com/technologies/partner-sites. Advertising controls are also available at https://myadcenter.google.com/. Statusly campaign popups are separate from third-party ads. Current task-based rewards do not require viewing, clicking or interacting with advertisements.'**
   String get privacySection9Paragraph2;
 
   /// No description provided for @privacySection10.
@@ -949,13 +949,13 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection10Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Reasonable measures are taken to protect information handled by Statusly and to limit access to information to what is necessary for the App\'s functionality.'**
+  /// **'We use access controls, device authentication and hashed identifiers to help protect rewards information. Hashed identifiers and phone-number hashes remain subject to privacy protections; hashing does not make them anonymous.'**
   String get privacySection10Paragraph1;
 
   /// No description provided for @privacySection10Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'Because Statusly primarily processes supported status media locally on your Android device, your status media is not normally transmitted to a Statusly server for storage.'**
+  /// **'Status photos and videos are processed locally rather than uploaded to the rewards API. The hosted rewards API uses HTTPS. Google\'s Mobile Ads SDK uses encrypted transport for the data it transmits. Local development and sandbox testing are separate from public production operation.'**
   String get privacySection10Paragraph2;
 
   /// No description provided for @privacySection10Paragraph3.
@@ -967,31 +967,31 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection11.
   ///
   /// In en, this message translates to:
-  /// **'11. Data Retention and Deletion'**
+  /// **'11. Data Retention, Deletion and Your Choices'**
   String get privacySection11;
 
   /// No description provided for @privacySection11Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Statusly does not maintain a server-side account containing your personal information.'**
+  /// **'Although Statusly does not require a username or password, it maintains server-side rewards device profiles and related participation records. These records support task progress, referral qualification, reward delivery, support and fraud prevention.'**
   String get privacySection11Paragraph1;
 
   /// No description provided for @privacySection11Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'Local application preferences remain on your device while they are needed by the App. Depending on your Android device and settings, uninstalling Statusly or clearing the App\'s data can remove locally stored application data.'**
+  /// **'Uninstalling Statusly or clearing its data may remove local preferences and authentication information, depending on Android and backup settings. It does not automatically delete server-side rewards records or make a previously recognized device eligible as a new referral.'**
   String get privacySection11Paragraph2;
 
   /// No description provided for @privacySection11Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'Photos and videos that you save are files stored on your device. You can delete those files using your device\'s gallery, file-management application, or other available deletion functionality.'**
+  /// **'Saved photos and videos remain on your device until deleted using Statusly, your gallery or file-management tools. You can request access to, correction of or deletion of information we hold about your rewards device or transactions by contacting iszifyaws@gmail.com. We consider requests and other applicable privacy rights under the laws that apply to you. We may need limited information to verify that a request concerns your device or transactions. Do not send passwords or authentication tokens.'**
   String get privacySection11Paragraph3;
 
   /// No description provided for @privacySection11Paragraph4.
   ///
   /// In en, this message translates to:
-  /// **'Because Statusly does not require user accounts in the current version, there is no Statusly account that you need to request deletion of.'**
+  /// **'We retain rewards information while needed to administer participation, resolve claims, prevent abuse and meet applicable legal obligations. Limited transaction records, identifiers or phone-number reservations may need to be retained for these purposes; we will explain relevant reasons when responding to a request. Information should not be retained longer than necessary. Google and other providers handle their own records under their policies. A request to Statusly does not automatically delete information held independently by those providers. Use their privacy controls or request procedures where applicable. Changing advertising consent does not automatically delete earlier records.'**
   String get privacySection11Paragraph4;
 
   /// No description provided for @privacySection12.
@@ -1009,7 +1009,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection12Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'We do not knowingly collect personal information from children through the App. If you believe that a child has provided personal information to us, please contact us so that the matter can be reviewed.'**
+  /// **'Depending on the app version and available features, processing may include rewards identifiers, activity information and advertising-related data. If you believe information about a child has been collected inappropriately, contact iszifyaws@gmail.com so we can investigate and take appropriate action.'**
   String get privacySection12Paragraph2;
 
   /// No description provided for @privacySection13.
@@ -1069,13 +1069,13 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection15Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'This Privacy Policy may be updated from time to time to reflect changes to Statusly, changes in applicable laws, or changes in data practices.'**
+  /// **'This Privacy Policy may be updated from time to time to reflect changes to Statusly, applicable requirements, services or data practices.'**
   String get privacySection15Paragraph1;
 
   /// No description provided for @privacySection15Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'When changes are made, the \"Last updated\" date at the top of this page will be updated.'**
+  /// **'When changes are made, the \"Last updated\" date at the top of this page will be updated. Additional notice or consent will be provided where required.'**
   String get privacySection15Paragraph2;
 
   /// No description provided for @privacySection15Paragraph3.
@@ -1093,7 +1093,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection16Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'If you have questions, concerns, or requests regarding this Privacy Policy or Statusly\'s privacy practices, please contact:'**
+  /// **'For questions, concerns or requests about this Privacy Policy or Statusly\'s privacy practices, contact Iszy_Man — Statusly at iszifyaws@gmail.com:'**
   String get privacySection16Paragraph1;
 
   /// No description provided for @privacyCopyright.
@@ -1123,13 +1123,13 @@ abstract class AppLocalizations {
   /// No description provided for @termsConditionsLastUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Last updated: September 11, 2026'**
+  /// **'Last updated: November 21, 2026'**
   String get termsConditionsLastUpdated;
 
   /// No description provided for @termsConditionsIntro.
   ///
   /// In en, this message translates to:
-  /// **'Please read these Terms & Conditions carefully before using Statusly.'**
+  /// **'Please read these Terms & Conditions before using Statusly. They cover status saving, folder organization, sharing, reposting and advertising. The Statusly Rewards Program is not available in every app version. The rewards-related sections apply only when rewards features are enabled and an applicable offer is available. Versions with rewards disabled do not perform rewards registration, eligibility checks or qualifying-activity reporting. Saving or sharing statuses while rewards are disabled does not earn rewards or accumulate progress for future offers. Where rewards are available, each offer has its own requirements, deadlines and reward details displayed in the App. Reward participation is optional.'**
   String get termsConditionsIntro;
 
   /// No description provided for @termsConditionsSection1Title.
@@ -1141,19 +1141,19 @@ abstract class AppLocalizations {
   /// No description provided for @termsConditionsSection1Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'These Terms & Conditions (\"Terms\") govern your use of the Statusly mobile application (\"Statusly\", \"the App\", or \"our App\").'**
+  /// **'These Terms & Conditions (\"Terms\") govern your use of the Statusly mobile application, provided by Iszy_Man (\"Statusly\", \"the App\", \"we\" or \"us\").'**
   String get termsConditionsSection1Paragraph1;
 
   /// No description provided for @termsConditionsSection1Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'By downloading, installing, accessing, or using Statusly, you agree to be bound by these Terms.'**
+  /// **'By using Statusly, you agree to these Terms to the extent permitted by applicable law and subject to any required agreement process. Before joining a reward offer, review its requirements, eligibility rules, deadlines and available reward packages.'**
   String get termsConditionsSection1Paragraph2;
 
   /// No description provided for @termsConditionsSection1Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'If you do not agree with these Terms, you should not use the App.'**
+  /// **'If you do not agree to these Terms, you should not use the App. Participation in reward offers is optional and is not required to use the core status-saving features.'**
   String get termsConditionsSection1Paragraph3;
 
   /// No description provided for @termsConditionsSection2Title.
@@ -1165,85 +1165,85 @@ abstract class AppLocalizations {
   /// No description provided for @termsConditionsSection2Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Statusly is a utility application designed to help users view and save photos and videos from supported WhatsApp status media that they can access on their Android device.'**
+  /// **'Statusly helps you view, save, organize and share supported WhatsApp and WhatsApp Business status photos and videos accessible on your Android device. Eligible users may also earn mobile-data rewards through the Statusly Rewards Program by completing the requirements of available offers.'**
   String get termsConditionsSection2Paragraph1;
 
   /// No description provided for @termsConditionsSection2Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'The App does not provide WhatsApp accounts, WhatsApp messaging services, or WhatsApp account management services.'**
+  /// **'Statusly does not provide WhatsApp accounts, messaging services or account-management services. Installing the App, sharing a referral link or viewing an offer does not automatically earn a reward. Rewards require the applicable conditions to be verified by the rewards service.'**
   String get termsConditionsSection2Paragraph2;
 
   /// No description provided for @termsConditionsSection3Title.
   ///
   /// In en, this message translates to:
-  /// **'Eligibility'**
+  /// **'Eligibility and Regional Availability'**
   String get termsConditionsSection3Title;
 
   /// No description provided for @termsConditionsSection3Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'You are responsible for ensuring that your use of Statusly is permitted under the laws and regulations applicable to you.'**
+  /// **'You are responsible for ensuring that your use of Statusly is permitted by applicable laws. When rewards features are enabled, mobile-data reward offers are limited to eligible users in Nigeria. Rewards-enabled versions use an approximate IP-country check to determine regional availability. Your selected language does not determine your country or eligibility. Advertising is separate from reward eligibility and may be available outside Nigeria.'**
   String get termsConditionsSection3Paragraph1;
 
   /// No description provided for @termsConditionsSection3Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'If you are not legally permitted to use an application of this type in your location, you must not use Statusly.'**
+  /// **'Each offer may have additional audience restrictions, enrollment deadlines, task deadlines, participant limits and funding limits. Availability may change, and seeing an announcement does not guarantee that you can join. IP-country results may be inaccurate or affected by network routing. Contact support if you believe you have been incorrectly excluded. Do not participate where prohibited by applicable law.'**
   String get termsConditionsSection3Paragraph2;
 
   /// No description provided for @termsConditionsSection4Title.
   ///
   /// In en, this message translates to:
-  /// **'Proper Use of Statusly'**
+  /// **'Proper Use and Fraud Prevention'**
   String get termsConditionsSection4Title;
 
   /// No description provided for @termsConditionsSection4Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'You agree to use Statusly only for lawful purposes and in accordance with these Terms.'**
+  /// **'Use Statusly only for lawful purposes and in accordance with these Terms and the requirements of each offer. Use genuine activity and provide accurate redemption information.'**
   String get termsConditionsSection4Paragraph1;
 
   /// No description provided for @termsConditionsSection4Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'You must not use Statusly to:'**
+  /// **'You must not:'**
   String get termsConditionsSection4Paragraph2;
 
   /// No description provided for @termsConditionsSection4Bullet1.
   ///
   /// In en, this message translates to:
-  /// **'Violate any applicable law or regulation.'**
+  /// **'Violate applicable laws or regulations, or use the App to encourage unlawful activity.'**
   String get termsConditionsSection4Bullet1;
 
   /// No description provided for @termsConditionsSection4Bullet2.
   ///
   /// In en, this message translates to:
-  /// **'Infringe the copyright, trademark, privacy, publicity, intellectual property, or other rights of another person.'**
+  /// **'Infringe another person\'s copyright, trademark, privacy, publicity, intellectual property or other rights.'**
   String get termsConditionsSection4Bullet2;
 
   /// No description provided for @termsConditionsSection4Bullet3.
   ///
   /// In en, this message translates to:
-  /// **'Save, copy, distribute, or use content without appropriate authorization where authorization is required.'**
+  /// **'Save, copy, distribute or use content without the necessary permission or authorization.'**
   String get termsConditionsSection4Bullet3;
 
   /// No description provided for @termsConditionsSection4Bullet4.
   ///
   /// In en, this message translates to:
-  /// **'Harass, threaten, impersonate, or harm another person.'**
+  /// **'Harass, threaten, impersonate or harm another person, or submit a phone number you are not authorized to use.'**
   String get termsConditionsSection4Bullet4;
 
   /// No description provided for @termsConditionsSection4Bullet5.
   ///
   /// In en, this message translates to:
-  /// **'Attempt to interfere with, damage, reverse engineer, or disrupt the App or its supporting systems, except where such activity is expressly permitted by applicable law.'**
+  /// **'Interfere with, damage or disrupt the App or its supporting systems, misuse authentication tokens, or attempt to bypass device, campaign or phone-number ownership restrictions. Reverse engineering restrictions apply only to the extent permitted by applicable law.'**
   String get termsConditionsSection4Bullet5;
 
   /// No description provided for @termsConditionsSection4Bullet6.
   ///
   /// In en, this message translates to:
-  /// **'Use the App for fraudulent, abusive, or unlawful activities.'**
+  /// **'Fabricate devices, referrals or save activity; submit manipulated records; claim multiple rewards for the same qualifying action; use self-referrals or other fraudulent methods; or generate artificial advertising impressions or clicks. Rewards do not require ratings or reviews, and you must not offer rewards on our behalf for ratings or reviews. Do not automate ad interactions or encourage others to manipulate advertising revenue.'**
   String get termsConditionsSection4Bullet6;
 
   /// No description provided for @termsConditionsSection5Title.
@@ -1255,25 +1255,25 @@ abstract class AppLocalizations {
   /// No description provided for @termsConditionsSection5Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Statusly does not determine whether you have permission to save, copy, share, publish, or otherwise use a particular photo or video.'**
+  /// **'Statusly does not determine whether you have permission to save, copy, share, publish or otherwise use a particular photo or video.'**
   String get termsConditionsSection5Paragraph1;
 
   /// No description provided for @termsConditionsSection5Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'You are responsible for determining whether you have the necessary rights or permission to use content accessed through Statusly.'**
+  /// **'You are responsible for obtaining the rights or permissions needed to use content accessed through Statusly. The existence of a reward task does not grant permission to use someone else\'s content.'**
   String get termsConditionsSection5Paragraph2;
 
   /// No description provided for @termsConditionsSection5Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'You are also responsible for how you use any content saved using the App.'**
+  /// **'You remain responsible for how you use saved content. Save or share only content that you are authorized to use.'**
   String get termsConditionsSection5Paragraph3;
 
   /// No description provided for @termsConditionsSection5Paragraph4.
   ///
   /// In en, this message translates to:
-  /// **'You should respect the rights and wishes of content creators, owners, and other individuals represented in the content.'**
+  /// **'Respect the privacy, rights and wishes of content creators, owners and people represented in the content.'**
   String get termsConditionsSection5Paragraph4;
 
   /// No description provided for @termsConditionsSection6Title.
@@ -1291,13 +1291,13 @@ abstract class AppLocalizations {
   /// No description provided for @termsConditionsSection6Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'Statusly is not affiliated with, endorsed by, sponsored by, or officially connected with WhatsApp or Meta Platforms, Inc.'**
+  /// **'Statusly and its reward offers are not affiliated with, endorsed by, sponsored by or officially connected with WhatsApp or Meta Platforms, Inc.'**
   String get termsConditionsSection6Paragraph2;
 
   /// No description provided for @termsConditionsSection6Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'WhatsApp, Meta, and their respective names, trademarks, logos, and related intellectual property belong to their respective owners.'**
+  /// **'WhatsApp, Meta and their respective names, trademarks, logos and related intellectual property belong to their respective owners.'**
   String get termsConditionsSection6Paragraph3;
 
   /// No description provided for @termsConditionsSection6Paragraph4.
@@ -1309,43 +1309,43 @@ abstract class AppLocalizations {
   /// No description provided for @termsConditionsSection7Title.
   ///
   /// In en, this message translates to:
-  /// **'Privacy'**
+  /// **'Privacy and Device-Based Records'**
   String get termsConditionsSection7Title;
 
   /// No description provided for @termsConditionsSection7Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Your use of Statusly is also subject to our Privacy Policy.'**
+  /// **'Our Privacy Policy explains local media processing, rewards device identifiers, referral attribution, qualifying-save metadata, IP-country checks, redemption information, advertising information, privacy choices and support correspondence.'**
   String get termsConditionsSection7Paragraph1;
 
   /// No description provided for @termsConditionsSection7Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'The Privacy Policy explains how Statusly handles information and the permissions required for the App\'s functionality.'**
+  /// **'Statusly does not require a conventional username or password. In versions with rewards enabled, rewards use server-side device records, and registration may begin automatically for eligible users before joining an offer. Versions with rewards disabled do not perform rewards registration. If records were created through earlier use of rewards-enabled versions, disabling rewards or uninstalling the App does not automatically delete those records or make a previously recognized device eligible as a new referral. See the Privacy Policy for retention and deletion requests.'**
   String get termsConditionsSection7Paragraph2;
 
   /// No description provided for @termsConditionsSection8Title.
   ///
   /// In en, this message translates to:
-  /// **'App Permissions'**
+  /// **'Permissions and Connectivity'**
   String get termsConditionsSection8Title;
 
   /// No description provided for @termsConditionsSection8Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Statusly may request access to files, folders, photos, videos, or other device resources that are necessary for the App\'s status-saving functionality.'**
+  /// **'Statusly requests the file or folder access needed to display and save supported status media. You control those permissions through Android.'**
   String get termsConditionsSection8Paragraph1;
 
   /// No description provided for @termsConditionsSection8Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'You control whether to grant requested permissions or folder access through the Android operating system.'**
+  /// **'Rewards and advertising require network connectivity. Reward availability, enrollment, qualification and claims require a working connection to the rewards service. Saving a file locally does not prove that a qualifying-save request was received or accepted by the server.'**
   String get termsConditionsSection8Paragraph2;
 
   /// No description provided for @termsConditionsSection8Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'If you do not grant access required for a particular feature, that feature may not function correctly.'**
+  /// **'If required access is denied or a network request fails, the affected feature may not work. Check your task progress after connectivity is restored. Activity that the service did not accept is not guaranteed to be credited retroactively.'**
   String get termsConditionsSection8Paragraph3;
 
   /// No description provided for @termsConditionsSection9Title.
@@ -1357,73 +1357,73 @@ abstract class AppLocalizations {
   /// No description provided for @termsConditionsSection9Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'When you use Statusly to save media, the saved files are stored on your device.'**
+  /// **'Photos and videos saved through Statusly are stored on your device. The rewards service uses qualifying-save metadata rather than storing a copy of your status media.'**
   String get termsConditionsSection9Paragraph1;
 
   /// No description provided for @termsConditionsSection9Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'You are responsible for managing, protecting, backing up, and deleting files saved through the App.'**
+  /// **'You are responsible for managing, protecting, backing up and deleting saved files. Keep your device and access to your rewards information secure.'**
   String get termsConditionsSection9Paragraph2;
 
   /// No description provided for @termsConditionsSection9Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'We are not responsible for files that you delete, move, overwrite, lose, or otherwise make inaccessible on your device.'**
+  /// **'To the extent permitted by applicable law, we are not responsible for files you delete, move, overwrite, lose or otherwise make inaccessible. Deleting a local file does not automatically delete related server-side activity records.'**
   String get termsConditionsSection9Paragraph3;
 
   /// No description provided for @termsConditionsSection10Title.
   ///
   /// In en, this message translates to:
-  /// **'Availability of the App'**
+  /// **'Statusly Rewards Program'**
   String get termsConditionsSection10Title;
 
   /// No description provided for @termsConditionsSection10Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'We aim to keep Statusly available and functional, but we do not guarantee that the App will always operate without interruption, errors, delays, or compatibility problems.'**
+  /// **'The Statusly Rewards Program allows eligible users in Nigeria to earn mobile-data rewards by completing available tasks. Tasks may include saving a specified number of unique statuses or referring new users who complete the displayed qualification requirements. Join the offer where enrollment is required and complete its conditions within the stated period. Required save counts, accepted media types, sources and reward packages depend on the offer. Duplicate content hashes do not count as additional unique saves. A reward is earned only after server verification. Current task-based rewards do not require viewing, clicking or interacting with advertisements. Ordinary banner ads are separate from campaign tasks.'**
   String get termsConditionsSection10Paragraph1;
 
   /// No description provided for @termsConditionsSection10Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'Statusly\'s functionality may be affected by factors outside our control, including Android updates, device configuration, storage limitations, file-system changes, WhatsApp changes, operating-system restrictions, or other third-party changes.'**
+  /// **'For referral tasks, the new invitee must be attributed to the inviter and complete the offer\'s required qualifying activity. Sharing a link or installing the App alone does not complete the task. Accepted attribution cannot be replaced by another inviter, and reinstalling on a previously recognized device does not create another qualifying referral. Recurring tasks become available according to the eligibility information displayed in the App; time passing alone does not award a reward. Only the current eligible cycle\'s target number of qualified referrals can be credited. Excess referrals are not queued or carried into later cycles.'**
   String get termsConditionsSection10Paragraph2;
 
   /// No description provided for @termsConditionsSection11Title.
   ///
   /// In en, this message translates to:
-  /// **'Changes to the App'**
+  /// **'Claiming Data Rewards'**
   String get termsConditionsSection11Title;
 
   /// No description provided for @termsConditionsSection11Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Statusly may be modified, updated, improved, restricted, suspended, or discontinued in whole or in part at any time.'**
+  /// **'Claim an earned reward using a supported mobile network and a phone number you are authorized to use. Review the destination, actual network-specific package and validity before submitting. One device may redeem different rewards to multiple numbers on supported networks, including MTN, Airtel and Glo where the offer supports them. Each reserved number is exclusive to that rewards device and cannot be used by another device, even under a different network. Reusing a reserved number is subject to the system\'s network and destination rules. Once a claim is submitted, that transaction\'s destination is locked. A different earned reward may use another eligible number reserved to the same device.'**
   String get termsConditionsSection11Paragraph1;
 
   /// No description provided for @termsConditionsSection11Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'Updates may change how certain features work or introduce new functionality.'**
+  /// **'Earning a reward, submitting a claim and receiving mobile data are separate stages. Delivery may be pending, processing, under review, delivered or unsuccessful. A timeout does not prove failure. Check the existing transaction or contact support before attempting another claim. Delivery depends on verification, VTpass and the relevant mobile network. No fixed delivery time is promised unless the offer states one. The program provides mobile-data packages, not cash payouts.'**
   String get termsConditionsSection11Paragraph2;
 
   /// No description provided for @termsConditionsSection12Title.
   ///
   /// In en, this message translates to:
-  /// **'Third-Party Services'**
+  /// **'Advertising and Third-Party Services'**
   String get termsConditionsSection12Title;
 
   /// No description provided for @termsConditionsSection12Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Statusly may interact with or rely on functionality provided by third-party applications or services, including Android system functionality.'**
+  /// **'Statusly uses or interacts with Android, Google Play, Google AdMob, Google\'s User Messaging Platform, hosting providers, VTpass and relevant mobile networks. Advertising-enabled versions may display third-party ads inside and outside Nigeria. Advertising data practices and privacy choices are explained in the Privacy Policy. Reward packages may differ by network and may have provider-specific restrictions.'**
   String get termsConditionsSection12Paragraph1;
 
   /// No description provided for @termsConditionsSection12Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'Third-party applications and services are governed by their own terms and policies. Statusly is not responsible for the availability, content, policies, or practices of third-party services.'**
+  /// **'Third-party services and advertiser destinations have their own terms and privacy policies. An ad does not mean Statusly endorses the advertiser or its claims. Review the destination\'s terms before providing information or making a purchase. Third-party outages or restrictions can affect functionality or delivery. Contact Statusly support for unresolved reward claims. Third-party involvement does not remove obligations or consumer rights that cannot lawfully be excluded.'**
   String get termsConditionsSection12Paragraph2;
 
   /// No description provided for @termsConditionsSection13Title.
@@ -1435,37 +1435,37 @@ abstract class AppLocalizations {
   /// No description provided for @termsConditionsSection13Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Unless otherwise stated, the original software, design, branding, interface, graphics, text, and other original materials that make up Statusly are protected by applicable intellectual property laws.'**
+  /// **'Unless otherwise stated, Statusly\'s original software, design, branding, interface, graphics, text and other original materials are protected by applicable intellectual property laws.'**
   String get termsConditionsSection13Paragraph1;
 
   /// No description provided for @termsConditionsSection13Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'You may not reproduce, modify, distribute, sell, sublicense, or commercially exploit the App or its original components except where expressly permitted by applicable law or by the applicable rights holder.'**
+  /// **'You may not reproduce, modify, distribute, sell, sublicense or commercially exploit the App or its original components except as permitted by applicable law or the relevant rights holder. This does not restrict rights you already hold in your own content.'**
   String get termsConditionsSection13Paragraph2;
 
   /// No description provided for @termsConditionsSection14Title.
   ///
   /// In en, this message translates to:
-  /// **'No Warranty'**
+  /// **'Service Availability and Changes'**
   String get termsConditionsSection14Title;
 
   /// No description provided for @termsConditionsSection14Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'To the maximum extent permitted by applicable law, Statusly is provided on an \"as is\" and \"as available\" basis.'**
+  /// **'To the extent permitted by applicable law, Statusly is provided on an \"as is\" and \"as available\" basis. Interruptions, errors, delays and compatibility problems may occur.'**
   String get termsConditionsSection14Paragraph1;
 
   /// No description provided for @termsConditionsSection14Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'We do not guarantee that the App will always be available, error-free, secure, compatible with every Android device, or capable of accessing every type of WhatsApp status media.'**
+  /// **'Android or WhatsApp updates, device settings, storage limitations, connectivity, hosting outages and provider changes can affect functionality. We may modify, pause or discontinue features and future offers for technical, operational, security or legal reasons.'**
   String get termsConditionsSection14Paragraph2;
 
   /// No description provided for @termsConditionsSection14Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'We do not guarantee that every status photo or video will be successfully detected, displayed, previewed, or saved.'**
+  /// **'Material changes affecting existing participants\' obligations or earned rewards should be communicated and handled fairly, subject to applicable law. General availability limitations do not automatically cancel legitimate earned rewards. Contact support about unresolved qualification or delivery issues.'**
   String get termsConditionsSection14Paragraph3;
 
   /// No description provided for @termsConditionsSection15Title.
@@ -1477,37 +1477,37 @@ abstract class AppLocalizations {
   /// No description provided for @termsConditionsSection15Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'To the maximum extent permitted by applicable law, we shall not be responsible for indirect, incidental, special, consequential, or punitive damages arising from or related to your use of Statusly.'**
+  /// **'To the extent permitted by applicable law, we are not liable for indirect, incidental, special or consequential losses arising from use of Statusly.'**
   String get termsConditionsSection15Paragraph1;
 
   /// No description provided for @termsConditionsSection15Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'This may include, where permitted by law, loss of files, loss of data, device issues, loss of profits, interruption of service, or problems caused by third-party applications or services.'**
+  /// **'Where legally permitted, this may include loss of files, loss of data, lost profits or interruptions caused by device problems, connectivity or third-party services. These limitations do not override specific obligations that apply to a legitimate reward claim.'**
   String get termsConditionsSection15Paragraph2;
 
   /// No description provided for @termsConditionsSection15Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'Nothing in these Terms is intended to exclude or limit liability that cannot lawfully be excluded or limited under applicable law.'**
+  /// **'Nothing in these Terms excludes or limits liability, remedies or consumer rights that cannot lawfully be excluded or limited.'**
   String get termsConditionsSection15Paragraph3;
 
   /// No description provided for @termsConditionsSection16Title.
   ///
   /// In en, this message translates to:
-  /// **'Termination'**
+  /// **'Restrictions, Review and Ending Use'**
   String get termsConditionsSection16Title;
 
   /// No description provided for @termsConditionsSection16Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'You may stop using Statusly at any time by uninstalling the App from your device.'**
+  /// **'You may stop using Statusly at any time. Uninstalling does not automatically delete server-side records, cancel a submitted transaction or reset referral eligibility. Contact support about existing claims or data-deletion requests.'**
   String get termsConditionsSection16Paragraph1;
 
   /// No description provided for @termsConditionsSection16Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'Access to the App or particular features may also be restricted or discontinued where necessary for security, legal, technical, or operational reasons.'**
+  /// **'We may restrict participation or hold affected rewards for review where there is evidence of fraud, abuse, security risk or failure to meet an offer\'s conditions. Contact support if you believe a restriction or qualification decision is incorrect. Restrictions must be handled consistently with applicable law.'**
   String get termsConditionsSection16Paragraph2;
 
   /// No description provided for @termsConditionsSection17Title.
@@ -1519,49 +1519,49 @@ abstract class AppLocalizations {
   /// No description provided for @termsConditionsSection17Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'These Terms may be updated from time to time.'**
+  /// **'We may update these Terms when features, reward rules, service arrangements or applicable requirements change.'**
   String get termsConditionsSection17Paragraph1;
 
   /// No description provided for @termsConditionsSection17Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'When changes are made, the \"Last updated\" date at the top of this page will be updated.'**
+  /// **'We will update the date shown above when these Terms change and provide additional notice or obtain agreement where required.'**
   String get termsConditionsSection17Paragraph2;
 
   /// No description provided for @termsConditionsSection17Paragraph3.
   ///
   /// In en, this message translates to:
-  /// **'Your continued use of Statusly after updated Terms become available means that you accept the updated Terms to the extent permitted by applicable law.'**
+  /// **'Changes will apply subject to applicable law and any required notice. They do not automatically remove existing rights or permit unfair retrospective changes to completed reward requirements.'**
   String get termsConditionsSection17Paragraph3;
 
   /// No description provided for @termsConditionsSection18Title.
   ///
   /// In en, this message translates to:
-  /// **'Governing Law'**
+  /// **'Applicable Law and Consumer Rights'**
   String get termsConditionsSection18Title;
 
   /// No description provided for @termsConditionsSection18Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'These Terms shall be governed by and interpreted in accordance with applicable law, without regard to conflict-of-law principles, except where applicable law requires otherwise.'**
+  /// **'These Terms are subject to applicable law, including mandatory laws governing the services and your use of them.'**
   String get termsConditionsSection18Paragraph1;
 
   /// No description provided for @termsConditionsSection18Paragraph2.
   ///
   /// In en, this message translates to:
-  /// **'Nothing in these Terms removes or limits any rights that you may have under mandatory consumer protection laws applicable to you.'**
+  /// **'Nothing in these Terms removes rights or remedies provided by mandatory consumer protection laws or other applicable legal requirements.'**
   String get termsConditionsSection18Paragraph2;
 
   /// No description provided for @termsConditionsSection19Title.
   ///
   /// In en, this message translates to:
-  /// **'Contact'**
+  /// **'Contact and Reward Support'**
   String get termsConditionsSection19Title;
 
   /// No description provided for @termsConditionsSection19Paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'If you have questions about these Terms & Conditions or Statusly, please contact:'**
+  /// **'For questions about these Terms, eligibility, task progress, reward delivery or a review decision, contact us below. Include the relevant offer and reward or transaction reference where available. Do not send passwords or authentication tokens.'**
   String get termsConditionsSection19Paragraph1;
 
   /// No description provided for @termsConditionsContactName.
@@ -1585,7 +1585,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsConditionsFooterDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'Statusly is an independent application and is not affiliated with WhatsApp or Meta Platforms, Inc.'**
+  /// **'Statusly is an independent application. Its services and reward offers are not affiliated with WhatsApp or Meta Platforms, Inc.'**
   String get termsConditionsFooterDisclaimer;
 
   /// No description provided for @status.

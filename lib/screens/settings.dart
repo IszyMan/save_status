@@ -11,6 +11,9 @@ import 'privacy_policy.dart';
 import 'terms_conditions.dart';
 import 'rewards_screen.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../services/rewards_api_service.dart';
+import '../../services/ads_service.dart';
+import '../../config/app_features.dart';
 
 class SettingsScreen extends StatelessWidget {
   final StatusService statusService;
@@ -261,64 +264,56 @@ class SettingsScreen extends StatelessWidget {
 
         const SizedBox(height: 16),
 
+        AnimatedBuilder(
+          animation: AdsService.instance,
+          builder: (context, child) {
+            final ads = AdsService.instance;
+
+            if (!ads.privacyOptionsRequired) {
+              return const SizedBox.shrink();
+            }
+
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: Card(
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.privacy_tip_outlined,
+                    color: AppColors.primaryDark,
+                  ),
+                  title: const Text('Ad privacy options'),
+                  subtitle: const Text(
+                    'Manage your advertising privacy choices',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  enabled: !ads.busy,
+                  onTap: () async {
+                    final success = await ads.showPrivacyOptions();
+
+                    if (!context.mounted || success) return;
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Privacy options could not be opened. '
+                              'Please try again.',
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            );
+          },
+        ),
+
 
         // ====================================================================
         // REWARDS
         // ====================================================================
 
-        Card(
-          child: ListTile(
-            leading: Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [
-                    Color(0xFF7B2FF7),
-                    Color(0xFFF107A3),
-                    Color(0xFFFFB800),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF7B2FF7).withValues(alpha: 0.22),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: const Icon(
-                Icons.card_giftcard_rounded,
-                color: Colors.white,
-                size: 27,
-              ),
-            ),
-            title: const Text(
-              'Rewards',
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            subtitle: const Text(
-              'Complete tasks and earn free gifts',
-            ),
-            trailing: const Icon(
-              Icons.chevron_right,
-            ),
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => const RewardsScreen(),
-                ),
-              );
-            },
-          ),
-        ),
-
-        const SizedBox(height: 16),
+        if (AppFeatures.rewardsEnabled)
+          const _CountryRewardsEntry(),
 
         // ====================================================================
         // WHATSAPP SOURCES
@@ -611,6 +606,124 @@ class SettingsScreen extends StatelessWidget {
       ),
       onTap: () {
         onSelectSource(source);
+      },
+    );
+  }
+}
+
+class _CountryRewardsEntry extends StatefulWidget {
+  const _CountryRewardsEntry();
+
+  @override
+  State<_CountryRewardsEntry> createState() =>
+      _CountryRewardsEntryState();
+}
+
+class _CountryRewardsEntryState
+    extends State<_CountryRewardsEntry>
+    with WidgetsBindingObserver {
+  final RewardsApiService _api = RewardsApiService();
+
+  late Future<String> _entryMode;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _entryMode = _loadEntryMode();
+  }
+
+  Future<String> _loadEntryMode() async {
+    try {
+      return await _api.getRewardsEntryMode();
+    } catch (error) {
+      debugPrint('Unable to check rewards entry: $error');
+      return 'hidden';
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _refresh();
+    }
+  }
+
+  void _refresh() {
+    if (!mounted) return;
+
+    setState(() {
+      _entryMode = _loadEntryMode();
+    });
+  }
+
+  Future<void> _openRewards() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const RewardsScreen(),
+      ),
+    );
+
+    if (!mounted) return;
+
+    _refresh();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<String>(
+      future: _entryMode,
+      builder: (context, snapshot) {
+        final mode = snapshot.data;
+
+        if (mode != 'offers') {
+          return const SizedBox.shrink();
+        }
+
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Card(
+            child: ListTile(
+              leading: Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [
+                      Color(0xFFD4F58F),
+                      Color(0xFFB6E752),
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Icon(
+                  Icons.card_giftcard_rounded,
+                  color: Color(0xFF0B5945),
+                  size: 27,
+                ),
+              ),
+              title: const Text(
+                'Rewards',
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              subtitle: const Text(
+                'Complete eligible tasks and earn mobile data',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: _openRewards,
+            ),
+          ),
+        );
       },
     );
   }

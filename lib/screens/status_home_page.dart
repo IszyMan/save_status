@@ -19,6 +19,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../services/rewards_api_service.dart';
 import 'rewards_screen.dart';
 import '../widgets/campaign_popup_dialog.dart';
+import '../services/ads_service.dart';
+import '../widgets/statusly_ads_banner.dart';
+import '../config/app_features.dart';
 
 // ============================================================================
 // STATUS HOME PAGE
@@ -84,22 +87,17 @@ class _StatusHomePageState extends State<StatusHomePage>
   // Statuses that have already been downloaded/saved.
   final Set<String> _downloadedStatusUris = {};
 
-
   // Playstore update alert
   bool _checkingForUpdate = false;
   bool _installingUpdate = false;
 
-  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>?
-  _updateSnackBar;
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _updateSnackBar;
 
-  static const String _updatePromptVersionKey =
-      'update_prompt_version';
+  static const String _updatePromptVersionKey = 'update_prompt_version';
 
-  static const String _updatePromptTimeKey =
-      'update_prompt_time';
+  static const String _updatePromptTimeKey = 'update_prompt_time';
 
-  static const Duration _updateReminderInterval =
-  Duration(hours: 24);
+  static const Duration _updateReminderInterval = Duration(hours: 24);
 
   // Campaign Popup
   final RewardsApiService _campaignApi = RewardsApiService();
@@ -126,7 +124,11 @@ class _StatusHomePageState extends State<StatusHomePage>
     _loadAppState().whenComplete(() {
       if (!mounted) return;
 
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) return;
+
+        await AdsService.instance.initialize();
+
         if (!mounted) return;
 
         _checkForAppUpdate();
@@ -143,7 +145,6 @@ class _StatusHomePageState extends State<StatusHomePage>
     super.dispose();
   }
 
-
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && mounted) {
@@ -153,8 +154,8 @@ class _StatusHomePageState extends State<StatusHomePage>
 
   bool get _canShowUpdatePrompt {
     return mounted &&
-        WidgetsBinding.instance.lifecycleState ==
-            AppLifecycleState.resumed &&
+        !AdsService.instance.busy &&
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed &&
         ModalRoute.of(context)?.isCurrent == true;
   }
 
@@ -181,8 +182,7 @@ class _StatusHomePageState extends State<StatusHomePage>
         return;
       }
 
-      if (info.updateAvailability !=
-          UpdateAvailability.updateAvailable ||
+      if (info.updateAvailability != UpdateAvailability.updateAvailable ||
           !info.flexibleUpdateAllowed) {
         return;
       }
@@ -198,21 +198,15 @@ class _StatusHomePageState extends State<StatusHomePage>
 
       final version = info.availableVersionCode;
 
-      final previousVersion = preferences.getInt(
-        _updatePromptVersionKey,
-      );
+      final previousVersion = preferences.getInt(_updatePromptVersionKey);
 
-      final previousPromptTime = preferences.getInt(
-        _updatePromptTimeKey,
-      );
+      final previousPromptTime = preferences.getInt(_updatePromptTimeKey);
 
       if (version != null &&
           previousVersion == version &&
           previousPromptTime != null) {
         final elapsed = DateTime.now().difference(
-          DateTime.fromMillisecondsSinceEpoch(
-            previousPromptTime,
-          ),
+          DateTime.fromMillisecondsSinceEpoch(previousPromptTime),
         );
 
         if (elapsed < _updateReminderInterval) {
@@ -225,10 +219,7 @@ class _StatusHomePageState extends State<StatusHomePage>
       // Record the attempt so dismissing Google's prompt does not
       // immediately show it again when the app resumes.
       if (version != null) {
-        await preferences.setInt(
-          _updatePromptVersionKey,
-          version,
-        );
+        await preferences.setInt(_updatePromptVersionKey, version);
       }
 
       await preferences.setInt(
@@ -285,21 +276,22 @@ class _StatusHomePageState extends State<StatusHomePage>
     });
   }
 
-
-
   bool get _canShowCampaignPopup {
-    return mounted &&
+    return AppFeatures.rewardsEnabled &&
+        mounted &&
+        !AdsService.instance.busy &&
         _currentTab == 1 &&
         !_loadingAppState &&
         !_checkingForUpdate &&
         !_installingUpdate &&
         _updateSnackBar == null &&
-        WidgetsBinding.instance.lifecycleState ==
-            AppLifecycleState.resumed &&
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed &&
         ModalRoute.of(context)?.isCurrent == true;
   }
 
   Future<void> _checkSavedCampaignPopup() async {
+    if (!AppFeatures.rewardsEnabled) return;
+
     if (_campaignPopupBusy ||
         _campaignPopupShownThisSession ||
         !_canShowCampaignPopup) {
@@ -319,11 +311,20 @@ class _StatusHomePageState extends State<StatusHomePage>
     _lastCampaignPopupCheck = now;
 
     try {
+      final available = await _campaignApi.isRewardsAvailable();
+
+      if (!mounted) return;
+
+      if (!available ||
+          !_canShowCampaignPopup ||
+          _campaignPopupShownThisSession) {
+        return;
+      }
+
       final response = await _campaignApi.getCampaigns();
 
       if (!mounted) return;
-      if (!_canShowCampaignPopup ||
-          _campaignPopupShownThisSession) {
+      if (!_canShowCampaignPopup || _campaignPopupShownThisSession) {
         return;
       }
 
@@ -342,8 +343,7 @@ class _StatusHomePageState extends State<StatusHomePage>
         if (campaignCode.isEmpty) continue;
 
         if (!mounted) return;
-        if (!_canShowCampaignPopup ||
-            _campaignPopupShownThisSession) {
+        if (!_canShowCampaignPopup || _campaignPopupShownThisSession) {
           return;
         }
 
@@ -353,9 +353,7 @@ class _StatusHomePageState extends State<StatusHomePage>
         final openRewards = await showDialog<bool>(
           context: context,
           barrierColor: Colors.black54,
-          builder: (_) => CampaignPopupDialog(
-            announcement: announcement,
-          ),
+          builder: (_) => CampaignPopupDialog(announcement: announcement),
         );
 
         if (!mounted) return;
@@ -363,11 +361,9 @@ class _StatusHomePageState extends State<StatusHomePage>
         if (openRewards == true &&
             _currentTab == 1 &&
             ModalRoute.of(context)?.isCurrent == true) {
-          await Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => const RewardsScreen(),
-            ),
-          );
+          await Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const RewardsScreen()));
         }
 
         return;
@@ -402,8 +398,6 @@ class _StatusHomePageState extends State<StatusHomePage>
       _installingUpdate = false;
     }
   }
-
-
 
   // ==========================================================================
   // LOAD APP STATE
@@ -483,7 +477,6 @@ class _StatusHomePageState extends State<StatusHomePage>
 
     await _loadStatuses(source);
   }
-
 
   bool _isConfigured(String source) {
     if (source == 'business') {
@@ -680,9 +673,7 @@ class _StatusHomePageState extends State<StatusHomePage>
 
       SavedLibraryPage.refreshMedia();
     } catch (error) {
-      debugPrint(
-        'Unable to load saved statuses: $error',
-      );
+      debugPrint('Unable to load saved statuses: $error');
     }
   }
 
@@ -768,9 +759,11 @@ class _StatusHomePageState extends State<StatusHomePage>
       }
     });
 
-    if (!wasOnSaved && _currentTab == 1) {
+    if (AppFeatures.rewardsEnabled &&
+        !wasOnSaved &&
+        _currentTab == 1) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
-        await Future<void>.delayed(const Duration(seconds: 3));
+        await Future<void>.delayed(const Duration(seconds: 1));
 
         if (!mounted || _currentTab != 1) return;
 
@@ -782,7 +775,11 @@ class _StatusHomePageState extends State<StatusHomePage>
   Future<void> _changeTab(int index) async {
     switch (index) {
       case 0:
-        await _goToPage(_statusFilter == 'videos' ? 1 : 0);
+        // Returning from Saved or Settings preserves the previous filter.
+        // Tapping Statuses while already there returns to Photos.
+        final page = _currentTab == 0 ? 0 : (_statusFilter == 'videos' ? 1 : 0);
+
+        await _goToPage(page);
         break;
 
       case 1:
@@ -1627,6 +1624,8 @@ class _StatusHomePageState extends State<StatusHomePage>
               const SizedBox(height: 4),
             ],
 
+
+
             Expanded(
               child: PageView(
                 controller: _pageController,
@@ -1659,27 +1658,35 @@ class _StatusHomePageState extends State<StatusHomePage>
         // ======================================================================
         // BOTTOM NAVIGATION
         // ======================================================================
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _currentTab,
-          onDestinationSelected: _changeTab,
-          destinations: [
-            NavigationDestination(
-              icon: const StatusIcon(),
-              selectedIcon: const StatusIcon(selected: true),
-              label: l10n.statuses,
-            ),
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
 
-            NavigationDestination(
-              icon: const Icon(Icons.download_outlined, size: 37),
-              selectedIcon: const Icon(Icons.download, size: 37),
-              label: l10n.saved,
-            ),
+            if (_currentTab == 0 || _currentTab == 1 || _currentTab == 2)
+              const StatuslyBanner(),
 
-            NavigationDestination(
-              icon: const Icon(Icons.settings_outlined),
-              selectedIcon: const Icon(Icons.settings),
-              label: l10n.settings,
-            ),
+            NavigationBar(
+              selectedIndex: _currentTab,
+              onDestinationSelected: _changeTab,
+              destinations: [
+                NavigationDestination(
+                  icon: const StatusIcon(),
+                  selectedIcon: const StatusIcon(selected: true),
+                  label: l10n.statuses,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.download_outlined, size: 37),
+                  selectedIcon: const Icon(Icons.download, size: 37),
+                  label: l10n.saved,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.settings_outlined),
+                  selectedIcon: const Icon(Icons.settings),
+                  label: l10n.settings,
+                ),
+              ],
+              ),
+
           ],
         ),
       ),

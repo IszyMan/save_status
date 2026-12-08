@@ -7,6 +7,7 @@ import 'package:video_player/video_player.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/saved_folder_picker.dart';
 import '../services/rewards_api_service.dart';
+import '../config/app_features.dart';
 
 class StatusView extends StatefulWidget {
   final String filePath;
@@ -62,6 +63,9 @@ class _StatusViewState extends State<StatusView> {
 
 
   Future<void> _recordSavedStatus(Map<String, dynamic> data) async {
+    // Disable reward reporting in builds without rewards.
+    if (!AppFeatures.rewardsEnabled) return;
+
     // Saved-library items must not count as new saves.
     if (widget.isSavedItem) return;
 

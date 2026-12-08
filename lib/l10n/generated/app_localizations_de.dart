@@ -40,7 +40,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get manageWhatsAppStatusSources =>
-      'Verwalten Sie Ihre WhatsApp-Statusquellen.';
+      'Verwalte deine Einstellungen und App-Präferenzen.';
 
   @override
   String get openWhatsApp => 'WhatsApp öffnen';
@@ -326,26 +326,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get privacyPolicyHeading => 'Datenschutzerklärung von Statusly';
 
   @override
-  String get lastUpdated => 'Zuletzt aktualisiert: 11. September 2026';
+  String get lastUpdated => 'Zuletzt aktualisiert: 17. November 2026';
 
   @override
   String get privacyPolicyIntro =>
-      'Statusly wurde entwickelt, damit du Fotos und Videos aus WhatsApp-Statusmeldungen auf deinem Android-Gerät ansehen und speichern kannst.';
+      'Statusly hilft dir, Statusfotos und -videos aus WhatsApp und WhatsApp Business anzusehen, zu speichern, zu organisieren und zu teilen. Prämien sind nicht in jeder App-Version verfügbar. Die folgenden Abschnitte zu Prämien gelten nur, wenn diese Funktionen aktiviert sind. Versionen mit deaktivierten Prämien führen keine Prämienregistrierung, keine Berechtigungsprüfungen und keine Übermittlung von Daten zu anrechenbaren Aktivitäten durch. Wenn Prämien aktiviert sind, sind sie nur für berechtigte Nutzer in Nigeria verfügbar. Das ungefähre Land wird anhand deiner IP-Adresse geprüft. Werbung ist von der Prämienberechtigung unabhängig: Versionen mit Werbung können Anzeigen innerhalb und außerhalb Nigerias zeigen. Deine gewählte Sprache bestimmt weder dein Land noch deine Prämienberechtigung. Funktionen und Datenverarbeitung hängen von der installierten App-Version ab.';
 
   @override
   String get privacySection1 => '1. Einleitung';
 
   @override
   String get privacySection1Paragraph1 =>
-      'Diese Datenschutzerklärung erläutert, wie Statusly mit Informationen umgeht, wenn du die mobile Statusly-Anwendung („Statusly“, „die App“ oder „unsere App“) verwendest.';
+      'Diese Datenschutzerklärung erläutert, wie Iszy_Man, der Entwickler von Statusly, Informationen verarbeitet, wenn du die mobile Anwendung Statusly („Statusly“ oder „die App“) verwendest.';
 
   @override
   String get privacySection1Paragraph2 =>
-      'Statusly ist nach einem lokalen Ansatz konzipiert. Die App erfordert keine Erstellung eines Kontos und die aktuelle Version verwendet keinen Server, auf dem deine WhatsApp-Statusfotos oder -videos gespeichert werden.';
+      'Statusly verarbeitet Statusfotos und -videos lokal auf deinem Gerät. Für die grundlegenden Speicherfunktionen sind weder Benutzername noch Passwort erforderlich. Die Belohnungsfunktionen verwenden ein serverseitiges Geräteprofil, um Teilnahme, Empfehlungen, anrechenbare Aktivitäten und die Einlösung von Belohnungen zu erfassen. Dass keine herkömmliche Anmeldung erforderlich ist, bedeutet nicht, dass keine Informationen erhoben werden.';
 
   @override
   String get privacySection1Paragraph3 =>
-      'Diese Datenschutzerklärung erläutert, auf welche Informationen Statusly zugreift, wie diese Informationen verwendet werden, ob sie mit Dritten geteilt werden und wie Informationen gespeichert oder gelöscht werden.';
+      'Diese Erklärung beschreibt die lokale Medienverarbeitung sowie Informationen, die unsere Belohnungs-API, Hosting-Anbieter und Werbedienste verarbeiten. Bestimmte Vorgänge im Zusammenhang mit Belohnungen können automatisch beim Start der App in einer berechtigten Region beginnen, bevor du einem Angebot beitrittst. Versionen mit Werbefunktionen verwenden Google AdMob und die User Messaging Platform von Google, um Werbung bereitzustellen und geltende Datenschutzeinstellungen zu verwalten.';
 
   @override
   String get privacySection2 => '2. Auf welche Informationen Statusly zugreift';
@@ -391,61 +391,69 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacySection3Paragraph2 =>
-      'Die aktuelle Version von Statusly verarbeitet unterstützte Statusmedien lokal auf deinem Gerät. Statusly muss deine WhatsApp-Statusfotos oder -videos nicht auf einen Statusly-Server hochladen, um diese Kernfunktionen bereitzustellen.';
+      'Statusly lädt deine Statusfotos oder -videos nicht auf seinen Belohnungsserver hoch. Zur Prüfung anrechenbarer Aktivitäten kann die App einen Hashwert des Inhalts und Metadaten einer erfolgreich gespeicherten Statusmeldung übertragen. Diese Metadaten sind vom eigentlichen Foto oder Video getrennt.';
 
   @override
-  String get privacySection4 => '4. Informationen, die wir nicht erfassen';
+  String get privacySection4 => '4. Informationen für Belohnungen und Support';
 
   @override
   String get privacySection4Paragraph1 =>
-      'Die aktuelle Version von Statusly erfordert keine Erstellung eines Kontos und erfasst nicht absichtlich personenbezogene Informationen wie:';
+      'Abhängig von den verwendeten Funktionen und deiner Teilnahmeberechtigung verarbeitet Statusly die folgenden Informationen für Belohnungen und Support. Informationen zur Verarbeitung für Werbung findest du gesondert in Abschnitt 9:';
 
   @override
-  String get privacyBulletName => 'Deinen Namen.';
+  String get privacyBulletName =>
+      'Geräteidentifikation: Die App sendet deine Android ID an unsere API. Daraus wird eine gehashte Gerätekennung für Registrierung, Authentifizierung und Betrugsprävention abgeleitet. Diese Kennung ist pseudonym, nicht anonym.';
 
   @override
-  String get privacyBulletPhone => 'Deine Telefonnummer.';
+  String get privacyBulletPhone =>
+      'Einlösungsinformationen: die ausgewählte Telefonnummer und das Mobilfunknetz, die angeforderte Belohnung oder das Datenpaket, Transaktionsreferenzen, Verarbeitungsmeldungen und der Lieferstatus. Wir speichern außerdem einen Hashwert der Telefonnummer, Teile der Nummer und ihre Zuordnung zu einem Gerät, um zu verhindern, dass verschiedene Geräte dieselbe Nummer reservieren. Vollständige Zielrufnummern werden ebenfalls in den Einlösungsdatensätzen verarbeitet.';
 
   @override
-  String get privacyBulletEmail => 'Deine E-Mail-Adresse über die App.';
+  String get privacyBulletEmail =>
+      'Supportkorrespondenz: Wenn du uns per E-Mail kontaktierst, erhalten wir deine E-Mail-Adresse und die Informationen in deiner Nachricht.';
 
   @override
   String get privacyBulletWhatsAppCredentials =>
-      'Deine Zugangsdaten für dein WhatsApp-Konto.';
+      'Empfehlungsinformationen: Empfehlungscodes, soweit verfügbar über Google Play erhaltene Installationszuordnungen, Beziehungen zwischen den Geräten von Einladenden und Eingeladenen sowie Aufzeichnungen über die Erfüllung der Voraussetzungen.';
 
   @override
-  String get privacyBulletWhatsAppMessages => 'Deine WhatsApp-Nachrichten.';
+  String get privacyBulletWhatsAppMessages =>
+      'Informationen über anrechenbare Speichervorgänge: Hashwert des Inhalts, Medientyp, Kategorie der Quell-App, Dateigröße und Zeitstempel der Aktivität. Diese Angaben werden verwendet, um den Aufgabenfortschritt zu berechnen und doppelte Speichervorgänge zu erkennen.';
 
   @override
-  String get privacyBulletWhatsAppContacts => 'Deine WhatsApp-Kontakte.';
+  String get privacyBulletWhatsAppContacts =>
+      'Kampagnen- und Belohnungsinformationen: beigetretene Angebote, Aufgabenfortschritt, verdiente Belohnungen, Berechtigung für wiederkehrende Zyklen und Einlösungsverlauf.';
 
   @override
-  String get privacyBulletPasswords => 'Deine Passwörter.';
+  String get privacyBulletPasswords =>
+      'Authentifizierungsinformationen: Geräte-Authentifizierungstoken für Belohnungen werden mit dem sicheren Speichermechanismus der App aufbewahrt. Die API speichert Hashwerte der Token und Informationen zu ihrer Gültigkeitsdauer.';
 
   @override
-  String get privacyBulletPayment => 'Deine Zahlungsinformationen.';
+  String get privacyBulletPayment =>
+      'Verbindungsinformationen: Unsere Server und die Hosting-Infrastruktur erhalten deine IP-Adresse und technische Anfrageinformationen. Betriebsprotokolle können Zeitstempel und Fehlerinformationen enthalten.';
 
   @override
-  String get privacyBulletLocation => 'Deinen genauen Standort.';
+  String get privacyBulletLocation =>
+      'Ungefähres Land: Unsere API verwendet deine öffentliche IP-Adresse und eine serverseitige IP-Länderdatenbank, um die regionale Verfügbarkeit von Belohnungen zu prüfen. Dafür ist kein GPS-Zugriff erforderlich. Die Prüfung bestimmt weder deine Staatsangehörigkeit noch deinen genauen Standort. VPNs, Reisen und Netzwerkrouting können das Ergebnis beeinflussen.';
 
   @override
   String get privacySection4Paragraph2 =>
-      'Statusly benötigt für seine Kernfunktionen außerdem keinen Benutzernamen und kein Passwort.';
+      'Für diese Funktionen fragt Statusly weder dein WhatsApp-Passwort noch private Chatnachrichten, Kontakte, Bankkartendaten oder deinen GPS-Standort ab. Zur Anforderung einer Belohnung in Form von mobilem Datenvolumen ist eine Telefonnummer erforderlich. Eine Anmeldung mit Namen oder E-Mail-Adresse ist nicht erforderlich. Gerätekennungen für Belohnungen und Werbekennungen erfüllen unterschiedliche Zwecke.';
 
   @override
   String get privacySection5 => '5. Lokaler Speicher und App-Einstellungen';
 
   @override
   String get privacySection5Paragraph1 =>
-      'Statusly kann bestimmte App-Einstellungen lokal auf deinem Gerät speichern. Dazu können Informationen darüber gehören, ob du die Einrichtung abgeschlossen hast oder welche unterstützte Statusquelle du zuletzt ausgewählt hast.';
+      'Statusly speichert Einstellungen wie deine ausgewählte Sprache, den Status der Ersteinrichtung, die ausgewählte WhatsApp-Quelle, die Ordnerorganisation und weitere Einstellungen auf deinem Gerät.';
 
   @override
   String get privacySection5Paragraph2 =>
-      'Diese Informationen werden lokal auf deinem Gerät gespeichert und verwendet, damit die App ordnungsgemäß funktioniert und deine Einstellungen gespeichert werden.';
+      'Authentifizierungstoken für Belohnungen werden mit dem sicheren Speichermechanismus der App aufbewahrt. Verfügbarkeitsergebnisse und andere Informationen können vorübergehend im Arbeitsspeicher zwischengespeichert werden, um wiederholte Anfragen zu reduzieren.';
 
   @override
   String get privacySection5Paragraph3 =>
-      'Diese lokal gespeicherten Einstellungsinformationen werden von Statusly nicht verwendet, um dich persönlich zu identifizieren.';
+      'Die Werbe- und Einwilligungskomponenten von Google können entsprechend ihrer Konfiguration und den geltenden Auswahlmöglichkeiten Informationen auf deinem Gerät speichern oder darauf zugreifen. Dazu gehören Kennungen, Einwilligungsstatus und Datenschutzeinstellungen. Die Authentifizierung für Belohnungen und serverseitige Gerätedatensätze sind von lokalen Einstellungen getrennt und können nach der Deinstallation bestehen bleiben.';
 
   @override
   String get privacySection6 => '6. Gespeicherte Fotos und Videos';
@@ -467,75 +475,76 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacySection7Paragraph1 =>
-      'Statusly verkauft, vermietet oder handelt nicht mit deinen personenbezogenen Informationen.';
+      'Statusly gibt Informationen weiter, soweit dies für den Betrieb der Funktionen, die Bereitstellung von Belohnungen, Werbung, die Verwaltung von Datenschutzeinstellungen und den Schutz vor Missbrauch erforderlich ist. Google und die jeweils beteiligten Werbepartner verarbeiten Werbe- und Einwilligungsinformationen wie in Abschnitt 9 beschrieben. Wenn eine Einwilligungsnachricht angezeigt wird, enthält sie Informationen zu den relevanten Zwecken und beteiligten Partnern.';
 
   @override
   String get privacySection7Paragraph2 =>
-      'In der aktuellen Version der App sendet Statusly deine WhatsApp-Statusfotos oder -videos nicht absichtlich zur Speicherung oder zu Werbezwecken an Server von Drittanbietern.';
+      'Hosting- und Infrastrukturdienstleister verarbeiten Informationen, die zum Betrieb der API und zur Speicherung ihrer Datensätze erforderlich sind. Wenn du mobiles Datenvolumen anforderst, werden relevante Angaben wie Zielrufnummer, Mobilfunknetz, ausgewähltes Paket und Transaktionsreferenz an VTpass und die beteiligten Erfüllungsdienstleister oder Mobilfunkanbieter übermittelt, um die Lieferung auszuführen und ihren Status zu prüfen. Informationen können außerdem offengelegt werden, soweit dies zur Erfüllung geltender gesetzlicher Pflichten oder gültiger rechtlicher Anfragen erforderlich ist.';
 
   @override
   String get privacySection7Paragraph3 =>
-      'Wenn du die Android-Funktionen zum Teilen, Öffnen oder andere Funktionen von Drittanbietern verwendest, können die von dir ausgewählten Informationen oder Medien von der ausgewählten Anwendung oder dem ausgewählten Dienst verarbeitet werden. Diese Verarbeitung unterliegt der Datenschutzerklärung und den Nutzungsbedingungen des jeweiligen Drittanbieters.';
+      'Wenn du die Teilen-Funktionen von Android verwendest, werden die ausgewählten Medien, App-Links oder Empfehlungslinks an die von dir gewählte App oder den Dienst übergeben. Empfehlungslinks enthalten einen Empfehlungscode. Externe Apps und Dienste verarbeiten Informationen nach ihren eigenen Richtlinien.';
 
   @override
-  String get privacySection8 => '8. Dienste und Software von Drittanbietern';
+  String get privacySection8 => '8. Drittanbieterdienste und Ländererkennung';
 
   @override
   String get privacySection8Paragraph1 =>
-      'Statusly kann Softwarebibliotheken von Drittanbietern verwenden, die für bestimmte technische Funktionen der App erforderlich sind.';
+      'Statusly verwendet Software und Dienste von Drittanbietern für Installationszuordnung und App-Updates über Google Play, API-Hosting, die Bereitstellung von Belohnungen über VTpass, Werbung über Google AdMob sowie die Verwaltung von Datenschutzeinstellungen über Google UMP.';
 
   @override
   String get privacySection8Paragraph2 =>
-      'Software von Drittanbietern kann Informationen entsprechend ihrer eigenen technischen Funktionsweise und den geltenden Richtlinien verarbeiten.';
+      'Die Ländererkennung für Belohnungen verwendet eine auf unserem Server gespeicherte DB-IP-Datenbank. Dabei wird nicht die IP-Adresse jedes Besuchers an eine externe DB-IP-Abfrage-API gesendet. Diese Prüfung ist von der Verarbeitung von IP-Adressen durch Google für Werbung getrennt. IP-Geolokalisierung durch DB-IP: https://db-ip.com. Die DB-IP-Lite-Daten stehen unter der Lizenz Creative Commons Namensnennung 4.0 International: https://creativecommons.org/licenses/by/4.0/. Die IP-Ländererkennung ist nur eine Schätzung und bestimmt weder Staatsangehörigkeit noch genauen Standort. VPNs, Reisen und Netzwerkrouting können das Ergebnis beeinflussen.';
 
   @override
   String get privacySection8Paragraph3 =>
-      'Wenn zukünftige Versionen von Statusly Analysefunktionen, Werbung, Absturzberichte, Cloud-Dienste oder andere Dienste von Drittanbietern einführen, die Nutzerdaten erfassen oder übertragen, wird diese Datenschutzerklärung aktualisiert, um die entsprechenden Datenpraktiken zu erläutern.';
+      'Dienstleister können Informationen auf Infrastruktur außerhalb deines Landes verarbeiten. Ihre Beteiligung hängt von der verwendeten Funktion, der Konfiguration und den geltenden Auswahlmöglichkeiten ab. Wenn zusätzliche Dienste unsere Datenverarbeitung ändern, aktualisieren wir diese Erklärung und die erforderlichen Hinweise.';
 
   @override
-  String get privacySection9 => '9. Werbung';
+  String get privacySection9 => '9. Werbung und Datenschutzeinstellungen';
 
   @override
   String get privacySection9Paragraph1 =>
-      'Die aktuelle Version von Statusly verwendet keine Werbedienste als Teil ihrer Kernfunktionen.';
+      'Versionen von Statusly mit Werbefunktionen zeigen Bannerwerbung über Google AdMob an, um Betrieb und Weiterentwicklung der App zu unterstützen. Das Google Mobile Ads SDK erhebt und übermittelt Informationen für Werbung, Messung, Analysen und Betrugsprävention. Abhängig von Konfiguration und verfügbaren Datenschutzeinstellungen können dazu IP-Adressen zur Schätzung des ungefähren Standorts, Werbekennungen, App-Set-Kennungen und weitere in Googles SDK-Hinweisen beschriebene Kennungen gehören. Verarbeitet werden können außerdem App- und Werbeinteraktionen wie App-Starts, Tippen, Anzeigenimpressionen und Videoaufrufe sowie Diagnose- und Leistungsinformationen zur App und zum Werbe-SDK. Für die aktuelle Bannerwerbung fordert Statusly keine GPS-Berechtigung an. Werbung kann unabhängig von der Teilnahmeberechtigung für Belohnungen innerhalb und außerhalb Nigerias verfügbar sein.';
 
   @override
   String get privacySection9Paragraph2 =>
-      'Wenn in einer zukünftigen Version Werbedienste eingeführt werden, wird diese Datenschutzerklärung aktualisiert, um die entsprechende Werbetechnologie, Datenpraktiken und Dienste von Drittanbietern zu erläutern.';
+      'Statusly verwendet die User Messaging Platform von Google, um Datenschutzeinstellungen abzufragen und zu verwalten, soweit dies erforderlich ist. Dazu gehören relevante Auswahlmöglichkeiten für Nutzer im EWR, im Vereinigten Königreich und in der Schweiz. Abhängig von deinen Entscheidungen, geltenden Anforderungen und Googles Regeln können personalisierte, nicht personalisierte oder eingeschränkte Anzeigen oder keine Anzeigen ausgeliefert werden. Die Ablehnung personalisierter Werbung entfernt nicht unbedingt sämtliche Anzeigen und beendet nicht jede Verarbeitung, die für zulässige Werbung, Messung, Sicherheit oder Betrugsprävention benötigt wird. Soweit erforderlich, kannst du über einen Eintrag für Datenschutzoptionen in den Einstellungen das Formular erneut öffnen und geltende Entscheidungen ändern oder Einwilligungen widerrufen. Android bietet außerdem je nach Gerät und Version Einstellungen zur Werbe-ID. Weitere Informationen findest du in Googles Datenschutzerklärung unter https://policies.google.com/privacy und zu Partner-Apps unter https://policies.google.com/technologies/partner-sites. Zusätzliche Werbeeinstellungen findest du unter https://myadcenter.google.com/. Statusly-Kampagnen-Pop-ups sind von Drittanbieterwerbung getrennt. Die aktuellen aufgabenbasierten Belohnungen setzen weder das Ansehen noch das Anklicken oder sonstige Interaktionen mit Werbung voraus.';
 
   @override
   String get privacySection10 => '10. Datensicherheit';
 
   @override
   String get privacySection10Paragraph1 =>
-      'Es werden angemessene Maßnahmen getroffen, um die von Statusly verarbeiteten Informationen zu schützen und den Zugriff auf die für die Funktion der App erforderlichen Informationen zu beschränken.';
+      'Wir verwenden Zugriffskontrollen, Geräteauthentifizierung und gehashte Kennungen, um Belohnungsinformationen zu schützen. Gerätekennungen und Hashwerte von Telefonnummern unterliegen weiterhin dem Datenschutz; durch Hashing werden sie nicht anonym.';
 
   @override
   String get privacySection10Paragraph2 =>
-      'Da Statusly unterstützte Statusmedien hauptsächlich lokal auf deinem Android-Gerät verarbeitet, werden deine Statusmedien normalerweise nicht zur Speicherung an einen Statusly-Server übertragen.';
+      'Statusfotos und -videos werden lokal verarbeitet und nicht auf die Belohnungs-API hochgeladen. Die gehostete Belohnungs-API verwendet HTTPS. Das Google Mobile Ads SDK überträgt seine Daten verschlüsselt. Lokale Entwicklung und Sandbox-Tests sind vom öffentlichen Produktivbetrieb getrennt.';
 
   @override
   String get privacySection10Paragraph3 =>
       'Allerdings kann kein elektronisches Speichersystem und keine Übertragungsmethode als vollständig sicher garantiert werden. Du solltest außerdem die Sicherheitsfunktionen deines Android-Geräts verwenden, um deine Dateien und Informationen zu schützen.';
 
   @override
-  String get privacySection11 => '11. Aufbewahrung und Löschung von Daten';
+  String get privacySection11 =>
+      '11. Aufbewahrung, Löschung und deine Wahlmöglichkeiten';
 
   @override
   String get privacySection11Paragraph1 =>
-      'Statusly führt kein serverseitiges Konto, das deine personenbezogenen Informationen enthält.';
+      'Obwohl Statusly weder Benutzernamen noch Passwort erfordert, werden Geräteprofile für Belohnungen und Teilnahmedatensätze auf dem Server geführt. Diese unterstützen Aufgabenfortschritt, Empfehlungsprüfung, Bereitstellung von Belohnungen, Support und Betrugsprävention und werden aufbewahrt, solange sie für diese Zwecke erforderlich sind.';
 
   @override
   String get privacySection11Paragraph2 =>
-      'Lokale App-Einstellungen bleiben auf deinem Gerät gespeichert, solange sie von der App benötigt werden. Je nach Android-Gerät und Einstellungen können durch die Deinstallation von Statusly oder das Löschen der App-Daten lokal gespeicherte App-Daten entfernt werden.';
+      'Die Deinstallation von Statusly oder das Löschen der App-Daten kann je nach Android- und Sicherungseinstellungen lokale Einstellungen und Authentifizierungsinformationen entfernen. Dadurch werden serverseitige Belohnungsdatensätze nicht automatisch gelöscht, und ein bereits erkanntes Gerät wird nicht erneut als neue Empfehlung teilnahmeberechtigt.';
 
   @override
   String get privacySection11Paragraph3 =>
-      'Fotos und Videos, die du speicherst, sind Dateien auf deinem Gerät. Du kannst diese Dateien über die Galerie deines Geräts, den Dateimanager oder eine andere verfügbare Löschfunktion entfernen.';
+      'Gespeicherte Fotos und Videos bleiben auf deinem Gerät, bis du sie mit Statusly, deiner Galerie oder einem Dateimanager löschst. Unter iszifyaws@gmail.com kannst du Auskunft über sowie Berichtigung oder Löschung von Informationen anfordern, die wir zu deinem Belohnungsgerät oder deinen Transaktionen speichern. Wir bearbeiten Anfragen und andere geltende Datenschutzrechte nach den für dich anwendbaren Gesetzen. Möglicherweise benötigen wir begrenzte Informationen, um zu prüfen, ob die Anfrage dein Gerät oder deine Transaktionen betrifft. Sende keine Passwörter oder Authentifizierungstoken.';
 
   @override
   String get privacySection11Paragraph4 =>
-      'Da Statusly in der aktuellen Version keine Benutzerkonten erfordert, gibt es kein Statusly-Konto, dessen Löschung du beantragen musst.';
+      'Wir bewahren Belohnungsinformationen auf, solange sie zur Verwaltung der Teilnahme, Klärung von Ansprüchen, Missbrauchsprävention oder Erfüllung gesetzlicher Pflichten erforderlich sind. Bestimmte Transaktionsdatensätze, Kennungen oder Telefonnummernreservierungen müssen dafür möglicherweise aufbewahrt werden; relevante Gründe erläutern wir bei der Beantwortung einer Anfrage. Informationen sollen nicht länger als erforderlich gespeichert werden. Google und andere Anbieter verwalten ihre eigenen Datensätze nach ihren Richtlinien. Eine Anfrage an Statusly löscht nicht automatisch Informationen, die diese Anbieter eigenständig speichern. Nutze gegebenenfalls deren Datenschutzeinstellungen oder Anfrageverfahren. Eine Änderung der Werbeeinwilligung löscht frühere Datensätze nicht automatisch.';
 
   @override
   String get privacySection12 => '12. Datenschutz für Kinder';
@@ -546,7 +555,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacySection12Paragraph2 =>
-      'Wir erfassen über die App nicht wissentlich personenbezogene Informationen von Kindern. Wenn du glaubst, dass ein Kind uns personenbezogene Informationen zur Verfügung gestellt hat, kontaktiere uns bitte, damit der Fall geprüft werden kann.';
+      'Abhängig von App-Version und verfügbaren Funktionen kann die Verarbeitung Gerätekennungen für Belohnungen, Aktivitätsinformationen und werbebezogene Daten umfassen. Wenn du glaubst, dass Informationen über ein Kind unzulässig erhoben wurden, kontaktiere iszifyaws@gmail.com, damit wir den Sachverhalt prüfen und geeignete Maßnahmen ergreifen können.';
 
   @override
   String get privacySection13 => '13. Haftungsausschluss zu WhatsApp und Meta';
@@ -584,22 +593,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacySection15Paragraph1 =>
-      'Diese Datenschutzerklärung kann von Zeit zu Zeit aktualisiert werden, um Änderungen an Statusly, Änderungen geltender Gesetze oder Änderungen der Datenpraktiken widerzuspiegeln.';
+      'Diese Erklärung kann aktualisiert werden, um Änderungen an Statusly, seinen Diensten, der Datenverarbeitung oder geltenden Anforderungen widerzuspiegeln.';
 
   @override
   String get privacySection15Paragraph2 =>
-      'Wenn Änderungen vorgenommen werden, wird das Datum „Zuletzt aktualisiert“ oben auf dieser Seite aktualisiert.';
+      'Bei Änderungen wird das Aktualisierungsdatum oben auf dieser Seite angepasst.';
 
   @override
   String get privacySection15Paragraph3 =>
-      'Wir empfehlen dir, diese Datenschutzerklärung regelmäßig zu lesen, um darüber informiert zu bleiben, wie Statusly mit Informationen umgeht.';
+      'Wir empfehlen dir, diese Erklärung regelmäßig zu lesen. Zusätzliche Hinweise innerhalb der App und Einwilligungen werden bereitgestellt beziehungsweise eingeholt, soweit dies erforderlich ist.';
 
   @override
   String get privacySection16 => '16. Kontakt';
 
   @override
   String get privacySection16Paragraph1 =>
-      'Wenn du Fragen, Bedenken oder Anfragen zu dieser Datenschutzerklärung oder den Datenschutzpraktiken von Statusly hast, kontaktiere bitte:';
+      'Bei Fragen, Bedenken oder Anfragen zu dieser Erklärung oder den Datenschutzpraktiken von Statusly kontaktiere Iszy_Man — Statusly unter iszifyaws@gmail.com:';
 
   @override
   String get privacyCopyright => '© 2026 Iszy_Man. Alle Rechte vorbehalten.';
@@ -609,286 +618,296 @@ class AppLocalizationsDe extends AppLocalizations {
       'Statusly ist eine unabhängige Anwendung und steht nicht mit WhatsApp oder Meta Platforms, Inc. in Verbindung.';
 
   @override
-  String get termsConditionsTitle => 'Terms & Conditions';
+  String get termsConditionsTitle => 'Allgemeine Geschäftsbedingungen';
 
   @override
-  String get termsConditionsDocumentTitle => 'Statusly Terms & Conditions';
+  String get termsConditionsDocumentTitle =>
+      'Allgemeine Geschäftsbedingungen von Statusly';
 
   @override
-  String get termsConditionsLastUpdated => 'Last updated: September 11, 2026';
+  String get termsConditionsLastUpdated =>
+      'Zuletzt aktualisiert: 21. November 2026';
 
   @override
   String get termsConditionsIntro =>
-      'Please read these Terms & Conditions carefully before using Statusly.';
+      'Bitte lies diese Allgemeinen Geschäftsbedingungen, bevor du Statusly verwendest. Sie betreffen das Speichern von Statusmedien, die Organisation in Ordnern, das Teilen, das erneute Veröffentlichen und Werbung. Das Statusly-Prämienprogramm ist nicht in jeder App-Version verfügbar. Die prämienbezogenen Abschnitte gelten nur, wenn diese Funktionen aktiviert sind und ein entsprechendes Angebot verfügbar ist. Versionen mit deaktivierten Prämien führen keine Prämienregistrierung, keine Berechtigungsprüfungen und keine Übermittlung von Daten zu anrechenbaren Aktivitäten durch. Das Speichern oder Teilen von Statusmedien bei deaktivierten Prämien führt weder zu Prämien noch zu angesammeltem Fortschritt für zukünftige Angebote. Wenn Prämien verfügbar sind, gelten für jedes Angebot eigene Anforderungen, Fristen und Prämiendetails, die in der App angezeigt werden. Die Teilnahme am Prämienprogramm ist freiwillig.';
 
   @override
-  String get termsConditionsSection1Title => 'Acceptance of These Terms';
+  String get termsConditionsSection1Title => 'Annahme dieser Bedingungen';
 
   @override
   String get termsConditionsSection1Paragraph1 =>
-      'These Terms & Conditions (\"Terms\") govern your use of the Statusly mobile application (\"Statusly\", \"the App\", or \"our App\").';
+      'Diese Allgemeinen Geschäftsbedingungen („Bedingungen“) regeln deine Nutzung der von Iszy_Man bereitgestellten mobilen Anwendung Statusly („Statusly“, „die App“ oder „wir“).';
 
   @override
   String get termsConditionsSection1Paragraph2 =>
-      'By downloading, installing, accessing, or using Statusly, you agree to be bound by these Terms.';
+      'Durch die Nutzung von Statusly stimmst du diesen Bedingungen im gesetzlich zulässigen Umfang und vorbehaltlich eines erforderlichen Zustimmungsverfahrens zu. Prüfe vor dem Beitritt zu einem Belohnungsangebot dessen Anforderungen, Teilnahmevoraussetzungen, Fristen und verfügbare Datenpakete.';
 
   @override
   String get termsConditionsSection1Paragraph3 =>
-      'If you do not agree with these Terms, you should not use the App.';
+      'Wenn du diesen Bedingungen nicht zustimmst, solltest du die App nicht verwenden. Die Teilnahme an Belohnungsangeboten ist freiwillig und für die grundlegenden Funktionen zum Speichern von Statusmeldungen nicht erforderlich.';
 
   @override
-  String get termsConditionsSection2Title => 'Description of the App';
+  String get termsConditionsSection2Title => 'Beschreibung der App';
 
   @override
   String get termsConditionsSection2Paragraph1 =>
-      'Statusly is a utility application designed to help users view and save photos and videos from supported WhatsApp status media that they can access on their Android device.';
+      'Statusly hilft dir, unterstützte Statusfotos und -videos von WhatsApp und WhatsApp Business, auf die du auf deinem Android-Gerät zugreifen kannst, anzusehen, zu speichern, zu organisieren und zu teilen. Teilnahmeberechtigte Nutzer können außerdem durch das Statusly-Belohnungsprogramm mobiles Datenvolumen verdienen, indem sie die Anforderungen verfügbarer Angebote erfüllen.';
 
   @override
   String get termsConditionsSection2Paragraph2 =>
-      'The App does not provide WhatsApp accounts, WhatsApp messaging services, or WhatsApp account management services.';
+      'Statusly stellt keine WhatsApp-Konten, Nachrichtendienste oder Kontoverwaltungsdienste bereit. Die Installation der App, das Teilen eines Empfehlungslinks oder das Anzeigen eines Angebots führt nicht automatisch zu einer Belohnung. Der Belohnungsdienst muss die Erfüllung der jeweiligen Bedingungen bestätigen.';
 
   @override
-  String get termsConditionsSection3Title => 'Eligibility';
+  String get termsConditionsSection3Title =>
+      'Teilnahmeberechtigung und regionale Verfügbarkeit';
 
   @override
   String get termsConditionsSection3Paragraph1 =>
-      'You are responsible for ensuring that your use of Statusly is permitted under the laws and regulations applicable to you.';
+      'Du bist dafür verantwortlich sicherzustellen, dass deine Nutzung von Statusly nach geltendem Recht zulässig ist. Wenn die Prämienfunktionen aktiviert sind, sind Angebote für mobile Datenprämien auf berechtigte Nutzer in Nigeria beschränkt. Versionen mit aktivierten Prämien prüfen das ungefähre Land anhand der IP-Adresse, um die regionale Verfügbarkeit festzustellen. Deine gewählte Sprache bestimmt weder dein Land noch deine Berechtigung. Werbung ist von der Prämienberechtigung unabhängig und kann auch außerhalb Nigerias verfügbar sein.';
 
   @override
   String get termsConditionsSection3Paragraph2 =>
-      'If you are not legally permitted to use an application of this type in your location, you must not use Statusly.';
+      'Für einzelne Angebote können zusätzliche Zielgruppenbeschränkungen, Anmelde- und Abschlussfristen sowie Teilnehmer- und Finanzierungsgrenzen gelten. Die Verfügbarkeit kann sich ändern. Eine angezeigte Ankündigung garantiert nicht, dass du beitreten kannst. Die IP-Ländererkennung kann ungenau sein oder durch Netzwerkrouting beeinflusst werden. Kontaktiere den Support, wenn du dich irrtümlich ausgeschlossen fühlst. Nimm nicht teil, wenn dies nach geltendem Recht verboten ist.';
 
   @override
-  String get termsConditionsSection4Title => 'Proper Use of Statusly';
+  String get termsConditionsSection4Title =>
+      'Ordnungsgemäße Nutzung und Betrugsprävention';
 
   @override
   String get termsConditionsSection4Paragraph1 =>
-      'You agree to use Statusly only for lawful purposes and in accordance with these Terms.';
+      'Verwende Statusly nur für rechtmäßige Zwecke und entsprechend diesen Bedingungen sowie den Anforderungen des jeweiligen Angebots. Führe echte Aktivitäten aus und gib korrekte Informationen zur Einlösung an.';
 
   @override
-  String get termsConditionsSection4Paragraph2 =>
-      'You must not use Statusly to:';
+  String get termsConditionsSection4Paragraph2 => 'Du darfst nicht:';
 
   @override
   String get termsConditionsSection4Bullet1 =>
-      'Violate any applicable law or regulation.';
+      'Geltende Gesetze oder Vorschriften verletzen oder die App zur Förderung rechtswidriger Aktivitäten verwenden.';
 
   @override
   String get termsConditionsSection4Bullet2 =>
-      'Infringe the copyright, trademark, privacy, publicity, intellectual property, or other rights of another person.';
+      'Urheberrechte, Markenrechte, Datenschutzrechte, Persönlichkeitsrechte, geistige Eigentumsrechte oder andere Rechte einer Person verletzen.';
 
   @override
   String get termsConditionsSection4Bullet3 =>
-      'Save, copy, distribute, or use content without appropriate authorization where authorization is required.';
+      'Inhalte ohne die erforderlichen Rechte oder Genehmigungen speichern, kopieren, verbreiten oder verwenden.';
 
   @override
   String get termsConditionsSection4Bullet4 =>
-      'Harass, threaten, impersonate, or harm another person.';
+      'Personen belästigen, bedrohen, ihre Identität missbrauchen oder ihnen schaden oder eine Telefonnummer angeben, zu deren Nutzung du nicht berechtigt bist.';
 
   @override
   String get termsConditionsSection4Bullet5 =>
-      'Attempt to interfere with, damage, reverse engineer, or disrupt the App or its supporting systems, except where such activity is expressly permitted by applicable law.';
+      'Die App oder ihre Systeme beeinträchtigen, beschädigen oder unterbrechen, Authentifizierungstoken missbrauchen oder versuchen, Geräte-, Kampagnen- oder Telefonnummernbeschränkungen zu umgehen. Beschränkungen der Rückentwicklung gelten nur im gesetzlich zulässigen Umfang.';
 
   @override
   String get termsConditionsSection4Bullet6 =>
-      'Use the App for fraudulent, abusive, or unlawful activities.';
+      'Geräte, Empfehlungen oder Speicheraktivitäten erfinden, manipulierte Datensätze übermitteln, mehrere Belohnungen für dieselbe anrechenbare Handlung beanspruchen, Selbstempfehlungen oder andere betrügerische Methoden verwenden oder künstliche Anzeigenimpressionen oder Klicks erzeugen. Für Belohnungen sind keine Bewertungen oder Rezensionen erforderlich. Du darfst in unserem Namen keine Belohnungen dafür anbieten. Automatisiere keine Werbeinteraktionen und fordere andere nicht dazu auf, Werbeeinnahmen zu manipulieren.';
 
   @override
-  String get termsConditionsSection5Title => 'Responsibility for Saved Content';
+  String get termsConditionsSection5Title =>
+      'Verantwortung für gespeicherte Inhalte';
 
   @override
   String get termsConditionsSection5Paragraph1 =>
-      'Statusly does not determine whether you have permission to save, copy, share, publish, or otherwise use a particular photo or video.';
+      'Statusly stellt nicht fest, ob du ein bestimmtes Foto oder Video speichern, kopieren, teilen, veröffentlichen oder anderweitig verwenden darfst.';
 
   @override
   String get termsConditionsSection5Paragraph2 =>
-      'You are responsible for determining whether you have the necessary rights or permission to use content accessed through Statusly.';
+      'Du bist dafür verantwortlich, die erforderlichen Rechte oder Genehmigungen für die Nutzung der über Statusly zugänglichen Inhalte einzuholen. Eine Belohnungsaufgabe erteilt keine Erlaubnis zur Nutzung fremder Inhalte.';
 
   @override
   String get termsConditionsSection5Paragraph3 =>
-      'You are also responsible for how you use any content saved using the App.';
+      'Du bleibst für die Verwendung gespeicherter Inhalte verantwortlich. Speichere oder teile nur Inhalte, zu deren Nutzung du berechtigt bist.';
 
   @override
   String get termsConditionsSection5Paragraph4 =>
-      'You should respect the rights and wishes of content creators, owners, and other individuals represented in the content.';
+      'Respektiere die Privatsphäre, Rechte und Wünsche der Ersteller, Eigentümer und der in den Inhalten dargestellten Personen.';
 
   @override
-  String get termsConditionsSection6Title => 'WhatsApp and Meta Disclaimer';
+  String get termsConditionsSection6Title => 'Hinweis zu WhatsApp und Meta';
 
   @override
   String get termsConditionsSection6Paragraph1 =>
-      'Statusly is an independent third-party application.';
+      'Statusly ist eine unabhängige Anwendung eines Drittanbieters.';
 
   @override
   String get termsConditionsSection6Paragraph2 =>
-      'Statusly is not affiliated with, endorsed by, sponsored by, or officially connected with WhatsApp or Meta Platforms, Inc.';
+      'Statusly und seine Belohnungsangebote sind weder mit WhatsApp oder Meta Platforms, Inc. verbunden noch von diesen Unternehmen unterstützt, gesponsert oder offiziell anerkannt.';
 
   @override
   String get termsConditionsSection6Paragraph3 =>
-      'WhatsApp, Meta, and their respective names, trademarks, logos, and related intellectual property belong to their respective owners.';
+      'WhatsApp, Meta sowie ihre jeweiligen Namen, Marken, Logos und damit verbundenen geistigen Eigentumsrechte gehören den jeweiligen Rechteinhabern.';
 
   @override
   String get termsConditionsSection6Paragraph4 =>
-      'Statusly does not claim ownership of WhatsApp or Meta\'s trademarks or intellectual property.';
+      'Statusly erhebt keinen Eigentumsanspruch an den Marken oder dem geistigen Eigentum von WhatsApp oder Meta.';
 
   @override
-  String get termsConditionsSection7Title => 'Privacy';
+  String get termsConditionsSection7Title =>
+      'Datenschutz und gerätebezogene Datensätze';
 
   @override
   String get termsConditionsSection7Paragraph1 =>
-      'Your use of Statusly is also subject to our Privacy Policy.';
+      'Unsere Datenschutzerklärung erläutert die Verarbeitung lokaler Medien, Gerätekennungen für Belohnungen, Empfehlungszuordnungen, Metadaten anrechenbarer Speichervorgänge, IP-Länderprüfungen, Einlösungsinformationen, Werbeinformationen, Datenschutzeinstellungen und Supportkorrespondenz.';
 
   @override
   String get termsConditionsSection7Paragraph2 =>
-      'The Privacy Policy explains how Statusly handles information and the permissions required for the App\'s functionality.';
+      'Statusly benötigt keinen herkömmlichen Benutzernamen und kein Passwort. In Versionen mit aktivierten Prämien werden serverseitige Gerätedatensätze für das Prämienprogramm verwendet. Die Registrierung kann für berechtigte Nutzer automatisch beginnen, bevor sie einem Angebot beitreten. Versionen mit deaktivierten Prämien führen keine Prämienregistrierung durch. Falls bei einer früheren Nutzung von Versionen mit aktivierten Prämien Datensätze angelegt wurden, werden diese durch das Deaktivieren von Prämien oder das Deinstallieren der App nicht automatisch gelöscht. Ein bereits erkanntes Gerät wird dadurch auch nicht als neue geworbene Installation berechtigt. Informationen zur Aufbewahrung und zu Löschanfragen findest du in der Datenschutzerklärung.';
 
   @override
-  String get termsConditionsSection8Title => 'App Permissions';
+  String get termsConditionsSection8Title => 'Berechtigungen und Verbindung';
 
   @override
   String get termsConditionsSection8Paragraph1 =>
-      'Statusly may request access to files, folders, photos, videos, or other device resources that are necessary for the App\'s status-saving functionality.';
+      'Statusly fordert den Datei- oder Ordnerzugriff an, der zum Anzeigen und Speichern unterstützter Statusmedien erforderlich ist. Du verwaltest diese Berechtigungen über Android.';
 
   @override
   String get termsConditionsSection8Paragraph2 =>
-      'You control whether to grant requested permissions or folder access through the Android operating system.';
+      'Belohnungen und Werbung erfordern eine Netzwerkverbindung. Verfügbarkeitsprüfungen, Anmeldung, Qualifizierung und Einlösung von Belohnungen erfordern eine funktionierende Verbindung zum Belohnungsdienst. Eine lokal gespeicherte Datei beweist nicht, dass der Server eine entsprechende anrechenbare Aktivität erhalten oder akzeptiert hat.';
 
   @override
   String get termsConditionsSection8Paragraph3 =>
-      'If you do not grant access required for a particular feature, that feature may not function correctly.';
+      'Wenn erforderlicher Zugriff verweigert wird oder eine Netzwerkanfrage fehlschlägt, funktioniert die betreffende Funktion möglicherweise nicht. Prüfe deinen Aufgabenfortschritt, sobald die Verbindung wiederhergestellt ist. Eine nachträgliche Gutschrift von Aktivitäten, die der Dienst nicht akzeptiert hat, ist nicht garantiert.';
 
   @override
-  String get termsConditionsSection9Title => 'Saved Files';
+  String get termsConditionsSection9Title => 'Gespeicherte Dateien';
 
   @override
   String get termsConditionsSection9Paragraph1 =>
-      'When you use Statusly to save media, the saved files are stored on your device.';
+      'Mit Statusly gespeicherte Fotos und Videos werden auf deinem Gerät abgelegt. Der Belohnungsdienst verwendet Metadaten anrechenbarer Speichervorgänge, statt eine Kopie deiner Statusmedien zu speichern.';
 
   @override
   String get termsConditionsSection9Paragraph2 =>
-      'You are responsible for managing, protecting, backing up, and deleting files saved through the App.';
+      'Du bist für die Verwaltung, den Schutz, die Sicherung und die Löschung gespeicherter Dateien verantwortlich. Schütze dein Gerät und den Zugriff auf deine Belohnungsinformationen.';
 
   @override
   String get termsConditionsSection9Paragraph3 =>
-      'We are not responsible for files that you delete, move, overwrite, lose, or otherwise make inaccessible on your device.';
+      'Soweit gesetzlich zulässig, sind wir nicht für Dateien verantwortlich, die du löschst, verschiebst, überschreibst, verlierst oder unzugänglich machst. Das Löschen einer lokalen Datei entfernt nicht automatisch die zugehörigen serverseitigen Aktivitätsdatensätze.';
 
   @override
-  String get termsConditionsSection10Title => 'Availability of the App';
+  String get termsConditionsSection10Title => 'Statusly-Belohnungsprogramm';
 
   @override
   String get termsConditionsSection10Paragraph1 =>
-      'We aim to keep Statusly available and functional, but we do not guarantee that the App will always operate without interruption, errors, delays, or compatibility problems.';
+      'Das Statusly-Belohnungsprogramm ermöglicht teilnahmeberechtigten Nutzern in Nigeria, durch das Erfüllen verfügbarer Aufgaben mobiles Datenvolumen zu verdienen. Aufgaben können darin bestehen, eine bestimmte Anzahl eindeutiger Statusmeldungen zu speichern oder neue Nutzer einzuladen, die die angezeigten Qualifizierungsanforderungen erfüllen. Tritt dem Angebot bei, wenn eine Anmeldung erforderlich ist, und erfülle seine Bedingungen innerhalb der angegebenen Frist. Die erforderliche Anzahl an Speichervorgängen, akzeptierte Medientypen, Quellen und Belohnungspakete hängen vom jeweiligen Angebot ab. Identische Inhaltshashes zählen nicht als zusätzliche eindeutige Speichervorgänge. Eine Belohnung wird erst nach Prüfung durch den Server verdient. Die aktuellen aufgabenbasierten Belohnungen setzen weder das Ansehen noch das Anklicken oder sonstige Interaktionen mit Werbung voraus. Gewöhnliche Bannerwerbung ist von Kampagnenaufgaben getrennt.';
 
   @override
   String get termsConditionsSection10Paragraph2 =>
-      'Statusly\'s functionality may be affected by factors outside our control, including Android updates, device configuration, storage limitations, file-system changes, WhatsApp changes, operating-system restrictions, or other third-party changes.';
+      'Bei Empfehlungsaufgaben muss der neue Eingeladene der einladenden Person zugeordnet sein und die vom Angebot verlangte anrechenbare Aktivität abschließen. Das Teilen eines Links oder die Installation der App allein schließt die Aufgabe nicht ab. Eine akzeptierte Zuordnung kann nicht durch eine andere einladende Person ersetzt werden. Eine Neuinstallation auf einem bereits erkannten Gerät erzeugt keine weitere qualifizierende Empfehlung. Wiederkehrende Aufgaben werden entsprechend den in der App angezeigten Teilnahmeinformationen erneut verfügbar; allein durch Zeitablauf entsteht keine Belohnung. Nur die Zielanzahl qualifizierter Empfehlungen des aktuellen berechtigten Zyklus wird angerechnet. Überschüssige Empfehlungen werden weder vorgemerkt noch in spätere Zyklen übertragen.';
 
   @override
-  String get termsConditionsSection11Title => 'Changes to the App';
+  String get termsConditionsSection11Title =>
+      'Einlösung von Belohnungen und Telefonnummernreservierung';
 
   @override
   String get termsConditionsSection11Paragraph1 =>
-      'Statusly may be modified, updated, improved, restricted, suspended, or discontinued in whole or in part at any time.';
+      'Löse eine verdiente Belohnung mit einem unterstützten Mobilfunknetz und einer Telefonnummer ein, zu deren Nutzung du berechtigt bist. Prüfe vor dem Absenden die Zielrufnummer, das tatsächliche netzspezifische Paket und seine Gültigkeitsdauer. Ein Gerät kann verschiedene Belohnungen für mehrere Nummern unterstützter Netze einlösen, darunter MTN, Airtel und Glo, soweit das Angebot diese unterstützt. Jede reservierte Nummer ist ausschließlich diesem Belohnungsgerät zugeordnet und kann nicht von einem anderen Gerät verwendet werden, auch nicht unter einem anderen Mobilfunknetz. Die erneute Verwendung einer reservierten Nummer unterliegt den Netz- und Zielregeln des Systems. Nach dem Absenden ist das Ziel dieser Transaktion gesperrt. Eine andere verdiente Belohnung kann für eine andere berechtigte Nummer desselben Geräts eingelöst werden.';
 
   @override
   String get termsConditionsSection11Paragraph2 =>
-      'Updates may change how certain features work or introduce new functionality.';
+      'Eine verdiente Belohnung, eine abgesendete Einlösung und eine bestätigte Lieferung sind unterschiedliche Schritte. Die Lieferung kann ausstehend, in Bearbeitung, in Prüfung, abgeschlossen oder fehlgeschlagen sein. Eine Zeitüberschreitung beweist keinen Fehlschlag. Prüfe die bestehende Transaktion oder kontaktiere den Support, bevor du eine weitere Einlösung versuchst. Die Lieferung hängt von Prüfungen, VTpass und dem jeweiligen Mobilfunknetz ab. Eine feste Lieferfrist wird nur zugesagt, wenn sie im Angebot genannt ist. Das Programm bietet mobile Datenpakete, keine Barauszahlungen.';
 
   @override
-  String get termsConditionsSection12Title => 'Third-Party Services';
+  String get termsConditionsSection12Title =>
+      'Werbung und Dienste von Drittanbietern';
 
   @override
   String get termsConditionsSection12Paragraph1 =>
-      'Statusly may interact with or rely on functionality provided by third-party applications or services, including Android system functionality.';
+      'Statusly verwendet oder interagiert mit Android, Google Play, Google AdMob, der User Messaging Platform von Google, Hosting-Anbietern, VTpass und den beteiligten Mobilfunknetzen. Versionen mit Werbefunktionen können innerhalb und außerhalb Nigerias Drittanbieterwerbung anzeigen. Informationen zur Verarbeitung für Werbung und zu Datenschutzeinstellungen findest du in der Datenschutzerklärung. Belohnungspakete können je nach Netz unterschiedlich sein und anbieterspezifischen Beschränkungen unterliegen.';
 
   @override
   String get termsConditionsSection12Paragraph2 =>
-      'Third-party applications and services are governed by their own terms and policies. Statusly is not responsible for the availability, content, policies, or practices of third-party services.';
+      'Drittanbieterdienste und über Werbung aufgerufene Angebote haben eigene Bedingungen und Datenschutzrichtlinien. Eine Anzeige bedeutet nicht, dass Statusly den Werbetreibenden oder seine Aussagen unterstützt. Prüfe die Bedingungen des Zielangebots, bevor du Informationen bereitstellst oder etwas kaufst. Ausfälle oder Beschränkungen von Drittanbietern können Funktionen oder Lieferungen beeinträchtigen. Wende dich bei ungelösten Belohnungsanfragen an den Statusly-Support. Die Beteiligung Dritter beseitigt keine Pflichten oder Verbraucherrechte, die gesetzlich nicht ausgeschlossen werden dürfen.';
 
   @override
-  String get termsConditionsSection13Title => 'Intellectual Property';
+  String get termsConditionsSection13Title => 'Geistiges Eigentum';
 
   @override
   String get termsConditionsSection13Paragraph1 =>
-      'Unless otherwise stated, the original software, design, branding, interface, graphics, text, and other original materials that make up Statusly are protected by applicable intellectual property laws.';
+      'Sofern nicht anders angegeben, sind die ursprüngliche Software, das Design, die Marken, die Benutzeroberfläche, Grafiken, Texte und sonstigen Originalmaterialien von Statusly durch das geltende Recht zum geistigen Eigentum geschützt.';
 
   @override
   String get termsConditionsSection13Paragraph2 =>
-      'You may not reproduce, modify, distribute, sell, sublicense, or commercially exploit the App or its original components except where expressly permitted by applicable law or by the applicable rights holder.';
+      'Du darfst die App oder ihre ursprünglichen Bestandteile nicht vervielfältigen, ändern, verbreiten, verkaufen, unterlizenzieren oder kommerziell verwerten, außer soweit geltendes Recht oder der jeweilige Rechteinhaber dies erlaubt. Bereits bestehende Rechte an deinen eigenen Inhalten werden dadurch nicht eingeschränkt.';
 
   @override
-  String get termsConditionsSection14Title => 'No Warranty';
+  String get termsConditionsSection14Title =>
+      'Verfügbarkeit und Änderungen des Dienstes';
 
   @override
   String get termsConditionsSection14Paragraph1 =>
-      'To the maximum extent permitted by applicable law, Statusly is provided on an \"as is\" and \"as available\" basis.';
+      'Soweit gesetzlich zulässig, wird Statusly „wie besehen“ und „wie verfügbar“ bereitgestellt. Unterbrechungen, Fehler, Verzögerungen oder Kompatibilitätsprobleme können auftreten.';
 
   @override
   String get termsConditionsSection14Paragraph2 =>
-      'We do not guarantee that the App will always be available, error-free, secure, compatible with every Android device, or capable of accessing every type of WhatsApp status media.';
+      'Android- oder WhatsApp-Updates, Geräteeinstellungen, Speichergrenzen, Verbindungen, Hosting-Ausfälle und Anbieteränderungen können die Funktion beeinträchtigen. Wir können Funktionen und zukünftige Angebote aus technischen, betrieblichen, sicherheitsbezogenen oder rechtlichen Gründen ändern, pausieren oder einstellen.';
 
   @override
   String get termsConditionsSection14Paragraph3 =>
-      'We do not guarantee that every status photo or video will be successfully detected, displayed, previewed, or saved.';
+      'Wesentliche Änderungen, die Pflichten bestehender Teilnehmer oder verdiente Belohnungen betreffen, sollen mitgeteilt und nach geltendem Recht fair behandelt werden. Allgemeine Verfügbarkeitsbeschränkungen heben rechtmäßig verdiente Belohnungen nicht automatisch auf. Kontaktiere den Support bei ungelösten Qualifizierungs- oder Lieferproblemen.';
 
   @override
-  String get termsConditionsSection15Title => 'Limitation of Liability';
+  String get termsConditionsSection15Title => 'Haftungsbeschränkung';
 
   @override
   String get termsConditionsSection15Paragraph1 =>
-      'To the maximum extent permitted by applicable law, we shall not be responsible for indirect, incidental, special, consequential, or punitive damages arising from or related to your use of Statusly.';
+      'Soweit gesetzlich zulässig, haften wir nicht für indirekte, beiläufig entstandene oder besondere Verluste sowie Folgeschäden aus der Nutzung von Statusly.';
 
   @override
   String get termsConditionsSection15Paragraph2 =>
-      'This may include, where permitted by law, loss of files, loss of data, device issues, loss of profits, interruption of service, or problems caused by third-party applications or services.';
+      'Dies kann, soweit rechtlich zulässig, Datei- und Datenverlust, entgangenen Gewinn oder Unterbrechungen durch Geräteprobleme, Verbindungen oder Drittanbieterdienste umfassen. Diese Beschränkungen setzen keine besonderen Pflichten außer Kraft, die für eine berechtigte Belohnungsanfrage gelten.';
 
   @override
   String get termsConditionsSection15Paragraph3 =>
-      'Nothing in these Terms is intended to exclude or limit liability that cannot lawfully be excluded or limited under applicable law.';
+      'Keine Bestimmung dieser Bedingungen schließt Haftung, Rechtsbehelfe oder Verbraucherrechte aus oder beschränkt sie, soweit dies gesetzlich unzulässig ist.';
 
   @override
-  String get termsConditionsSection16Title => 'Termination';
+  String get termsConditionsSection16Title =>
+      'Beschränkungen, Prüfung und Beendigung der Nutzung';
 
   @override
   String get termsConditionsSection16Paragraph1 =>
-      'You may stop using Statusly at any time by uninstalling the App from your device.';
+      'Du kannst Statusly jederzeit nicht mehr verwenden. Eine Deinstallation löscht nicht automatisch Serverdatensätze, storniert keine abgesendete Transaktion und setzt die Empfehlungsberechtigung nicht zurück. Kontaktiere den Support zu bestehenden Anfragen oder zur Datenlöschung.';
 
   @override
   String get termsConditionsSection16Paragraph2 =>
-      'Access to the App or particular features may also be restricted or discontinued where necessary for security, legal, technical, or operational reasons.';
+      'Wir können die Teilnahme beschränken oder betroffene Belohnungen zur Prüfung zurückhalten, wenn Hinweise auf Betrug, Missbrauch, Sicherheitsrisiken oder die Nichterfüllung von Angebotsbedingungen vorliegen. Kontaktiere den Support, wenn du eine Beschränkung oder Qualifizierungsentscheidung für falsch hältst. Beschränkungen müssen nach geltendem Recht behandelt werden.';
 
   @override
-  String get termsConditionsSection17Title => 'Changes to These Terms';
+  String get termsConditionsSection17Title => 'Änderungen dieser Bedingungen';
 
   @override
   String get termsConditionsSection17Paragraph1 =>
-      'These Terms may be updated from time to time.';
+      'Wir können diese Bedingungen aktualisieren, wenn sich Funktionen, Belohnungsregeln, Dienstleistungsvereinbarungen oder geltende Anforderungen ändern.';
 
   @override
   String get termsConditionsSection17Paragraph2 =>
-      'When changes are made, the \"Last updated\" date at the top of this page will be updated.';
+      'Bei Änderungen aktualisieren wir das oben angegebene Datum und stellen zusätzliche Hinweise bereit oder holen deine Zustimmung ein, soweit erforderlich.';
 
   @override
   String get termsConditionsSection17Paragraph3 =>
-      'Your continued use of Statusly after updated Terms become available means that you accept the updated Terms to the extent permitted by applicable law.';
+      'Änderungen gelten nach Maßgabe des anwendbaren Rechts und erforderlicher Mitteilungen. Sie beseitigen bestehende Rechte nicht automatisch und erlauben keine unfairen rückwirkenden Änderungen bereits erfüllter Belohnungsanforderungen.';
 
   @override
-  String get termsConditionsSection18Title => 'Governing Law';
+  String get termsConditionsSection18Title =>
+      'Anwendbares Recht und Verbraucherrechte';
 
   @override
   String get termsConditionsSection18Paragraph1 =>
-      'These Terms shall be governed by and interpreted in accordance with applicable law, without regard to conflict-of-law principles, except where applicable law requires otherwise.';
+      'Diese Bedingungen unterliegen dem anwendbaren Recht, einschließlich zwingender Vorschriften über die Dienste und deren Nutzung.';
 
   @override
   String get termsConditionsSection18Paragraph2 =>
-      'Nothing in these Terms removes or limits any rights that you may have under mandatory consumer protection laws applicable to you.';
+      'Keine Bestimmung dieser Bedingungen hebt Rechte oder Rechtsbehelfe auf, die sich aus zwingenden Verbraucherschutzgesetzen oder anderen geltenden gesetzlichen Anforderungen ergeben.';
 
   @override
-  String get termsConditionsSection19Title => 'Contact';
+  String get termsConditionsSection19Title => 'Kontakt und Belohnungssupport';
 
   @override
   String get termsConditionsSection19Paragraph1 =>
-      'If you have questions about these Terms & Conditions or Statusly, please contact:';
+      'Bei Fragen zu diesen Bedingungen, zur Teilnahmeberechtigung, zum Aufgabenfortschritt, zur Lieferung von Belohnungen oder zu einer Prüfentscheidung kontaktiere uns über die folgenden Angaben. Nenne das betreffende Angebot und, soweit vorhanden, die Belohnungs- oder Transaktionsreferenz. Sende keine Passwörter oder Authentifizierungstoken.';
 
   @override
   String get termsConditionsContactName => 'Iszy_Man';
@@ -898,11 +917,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get termsConditionsCopyright =>
-      '© 2026 Iszy_Man. All rights reserved.';
+      '© 2026 Iszy_Man. Alle Rechte vorbehalten.';
 
   @override
   String get termsConditionsFooterDisclaimer =>
-      'Statusly is an independent application and is not affiliated with WhatsApp or Meta Platforms, Inc.';
+      'Statusly ist eine unabhängige Anwendung. Seine Dienste und Belohnungsangebote sind nicht mit WhatsApp oder Meta Platforms, Inc. verbunden.';
 
   @override
   String get status => 'Status';

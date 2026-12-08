@@ -40,7 +40,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get manageWhatsAppStatusSources =>
-      'अपने WhatsApp स्टेटस के स्रोतों को प्रबंधित करें।';
+      'अपनी ऐप प्राथमिकताएँ और सेटिंग्स प्रबंधित करें।';
 
   @override
   String get openWhatsApp => 'WhatsApp खोलें';
@@ -320,26 +320,26 @@ class AppLocalizationsHi extends AppLocalizations {
   String get privacyPolicyHeading => 'Statusly की गोपनीयता नीति';
 
   @override
-  String get lastUpdated => 'अंतिम अपडेट: 11 सितंबर 2026';
+  String get lastUpdated => 'अंतिम अपडेट: 17 नवंबर 2026';
 
   @override
   String get privacyPolicyIntro =>
-      'Statusly को आपके Android डिवाइस पर WhatsApp स्टेटस की फ़ोटो और वीडियो देखने और सेव करने में सहायता के लिए बनाया गया है।';
+      'Statusly आपको WhatsApp और WhatsApp Business के स्टेटस फ़ोटो और वीडियो देखने, सहेजने, व्यवस्थित करने और साझा करने में मदद करता है। रिवॉर्ड हर ऐप संस्करण में उपलब्ध नहीं हैं। नीचे दिए गए रिवॉर्ड संबंधी अनुभाग केवल तभी लागू होते हैं जब ये सुविधाएँ सक्षम हों। जिन संस्करणों में रिवॉर्ड अक्षम हैं, वे रिवॉर्ड पंजीकरण, पात्रता जाँच या पात्र गतिविधियों की रिपोर्टिंग नहीं करते हैं। रिवॉर्ड सक्षम होने पर, उनकी उपलब्धता नाइजीरिया के पात्र उपयोगकर्ताओं तक सीमित है और आपके IP पते से अनुमानित देश की जाँच की जाती है। विज्ञापन, रिवॉर्ड पात्रता से अलग हैं: विज्ञापन-सक्षम संस्करण नाइजीरिया के अंदर और बाहर विज्ञापन दिखा सकते हैं। आपकी चुनी हुई भाषा आपका देश या रिवॉर्ड पात्रता निर्धारित नहीं करती है। सुविधाएँ और डेटा प्रोसेसिंग इंस्टॉल किए गए ऐप संस्करण पर निर्भर करती हैं।';
 
   @override
   String get privacySection1 => '1. परिचय';
 
   @override
   String get privacySection1Paragraph1 =>
-      'यह गोपनीयता नीति बताती है कि जब आप Statusly मोबाइल एप्लिकेशन (“Statusly”, “ऐप” या “हमारा ऐप”) का उपयोग करते हैं, तो Statusly जानकारी को कैसे संभालता है।';
+      'यह गोपनीयता नीति बताती है कि Iszy_Man द्वारा प्रदान किए गए Statusly मोबाइल ऐप का उपयोग करते समय आपकी जानकारी कैसे संभाली जाती है।';
 
   @override
   String get privacySection1Paragraph2 =>
-      'Statusly को इस तरह बनाया गया है कि इसकी सुविधाएँ मुख्य रूप से आपके डिवाइस पर काम करें। ऐप में खाता बनाना आवश्यक नहीं है और वर्तमान संस्करण आपकी WhatsApp स्टेटस फ़ोटो या वीडियो को संग्रहित करने के लिए किसी सर्वर का उपयोग नहीं करता।';
+      'Statusly स्टेटस की फ़ोटो और वीडियो आपके डिवाइस पर ही प्रोसेस करता है और मुख्य सुविधाओं के लिए उपयोगकर्ता नाम या पासवर्ड आवश्यक नहीं है। रिवॉर्ड सुविधाएँ भागीदारी, रेफ़रल, पात्र गतिविधियों और रिवॉर्ड के दावों का रिकॉर्ड रखने के लिए सर्वर पर डिवाइस प्रोफ़ाइल का उपयोग करती हैं। सामान्य लॉगिन की आवश्यकता न होने का अर्थ यह नहीं है कि कोई जानकारी एकत्र नहीं की जाती।';
 
   @override
   String get privacySection1Paragraph3 =>
-      'यह गोपनीयता नीति बताती है कि Statusly किन जानकारियों का ऐक्सेस लेता है, उनका उपयोग कैसे किया जाता है, क्या उन्हें तीसरे पक्षों के साथ साझा किया जाता है और जानकारी को कैसे संग्रहित या हटाया जाता है।';
+      'यह नीति डिवाइस पर मीडिया प्रोसेसिंग और हमारी रिवॉर्ड API, होस्टिंग व्यवस्था, विज्ञापन तथा सहमति प्रबंधन सेवाओं द्वारा प्रोसेस की जाने वाली जानकारी बताती है। पात्र क्षेत्र में ऐप शुरू होने पर कुछ रिवॉर्ड संबंधी प्रोसेसिंग किसी ऑफ़र में शामिल होने से पहले अपने-आप शुरू हो सकती है। Statusly विज्ञापनों के लिए Google AdMob और लागू गोपनीयता संदेशों तथा सहमति विकल्पों के लिए Google User Messaging Platform (UMP) का उपयोग करता है।';
 
   @override
   String get privacySection2 => '2. Statusly किन जानकारियों का ऐक्सेस लेता है';
@@ -386,46 +386,55 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacySection3Paragraph2 =>
-      'Statusly का वर्तमान संस्करण समर्थित स्टेटस मीडिया को आपके डिवाइस पर ही प्रोसेस करता है। इन मुख्य सुविधाओं को उपलब्ध कराने के लिए Statusly को आपकी WhatsApp स्टेटस फ़ोटो या वीडियो किसी Statusly सर्वर पर अपलोड करने की आवश्यकता नहीं होती।';
+      'Statusly आपकी स्टेटस फ़ोटो या वीडियो को अपने रिवॉर्ड सर्वर पर अपलोड नहीं करता। रिवॉर्ड की शर्तें पूरी होने की जाँच के लिए ऐप सफलतापूर्वक सेव किए गए स्टेटस का कंटेंट हैश और मेटाडेटा भेज सकता है। यह मेटाडेटा वास्तविक फ़ोटो या वीडियो से अलग होता है।';
 
   @override
-  String get privacySection4 => '4. वे जानकारियाँ जिन्हें हम एकत्र नहीं करते';
+  String get privacySection4 =>
+      '4. रिवॉर्ड और सहायता के लिए प्रोसेस की जाने वाली जानकारी';
 
   @override
   String get privacySection4Paragraph1 =>
-      'Statusly के वर्तमान संस्करण में खाता बनाना आवश्यक नहीं है और यह जानबूझकर निम्न व्यक्तिगत जानकारियाँ एकत्र नहीं करता:';
+      'आपकी पात्रता, इंस्टॉल किए गए संस्करण और उपयोग की गई सुविधाओं के आधार पर, Statusly रिवॉर्ड और सहायता के लिए निम्न जानकारी प्रोसेस करता है। विज्ञापन संबंधी जानकारी अलग से अनुभाग 9 में बताई गई है।';
 
   @override
-  String get privacyBulletName => 'आपका नाम।';
+  String get privacyBulletName =>
+      'डिवाइस की पहचान: ऐप आपका Android ID हमारी API को भेजता है। API इससे हैश किया गया डिवाइस पहचानकर्ता बनाती है, जिसका उपयोग पंजीकरण, प्रमाणीकरण और धोखाधड़ी की रोकथाम के लिए होता है। यह एक छद्मनामित पहचानकर्ता है; हैश करने से जानकारी पूरी तरह अनाम नहीं हो जाती।';
 
   @override
-  String get privacyBulletPhone => 'आपका फ़ोन नंबर।';
+  String get privacyBulletPhone =>
+      'रिवॉर्ड प्राप्त करने की जानकारी: आपके द्वारा चुना गया फ़ोन नंबर और मोबाइल नेटवर्क, माँगा गया रिवॉर्ड या डेटा पैक, ट्रांज़ैक्शन संदर्भ, प्रोसेसिंग संदेश और डिलीवरी की स्थिति। अलग-अलग डिवाइस से एक ही नंबर आरक्षित करने से रोकने के लिए हम नंबर का हैश, नंबर के कुछ हिस्से और उससे जुड़े डिवाइस का रिकॉर्ड भी रखते हैं। रिवॉर्ड के दावों के रिकॉर्ड में पूरा गंतव्य फ़ोन नंबर भी प्रोसेस किया जाता है।';
 
   @override
-  String get privacyBulletEmail => 'ऐप के माध्यम से आपका ईमेल पता।';
+  String get privacyBulletEmail =>
+      'सहायता संबंधी संदेश: यदि आप हमें ईमेल करते हैं, तो हमें आपका ईमेल पता और संदेश में शामिल जानकारी प्राप्त होती है।';
 
   @override
   String get privacyBulletWhatsAppCredentials =>
-      'आपके WhatsApp खाते की लॉगिन जानकारी।';
+      'रेफ़रल जानकारी: रेफ़रल कोड, उपलब्ध होने पर Google Play से मिली इंस्टॉलेशन संबंधी जानकारी, आमंत्रित करने वाले और आमंत्रण प्राप्त करने वाले डिवाइस का संबंध, तथा पात्रता की शर्तें पूरी होने के रिकॉर्ड।';
 
   @override
-  String get privacyBulletWhatsAppMessages => 'आपके WhatsApp संदेश।';
+  String get privacyBulletWhatsAppMessages =>
+      'पात्र सेव गतिविधि की जानकारी: कंटेंट हैश, मीडिया का प्रकार, स्रोत ऐप की श्रेणी, फ़ाइल का आकार और गतिविधि का समय। इन रिकॉर्ड का उपयोग टास्क की प्रगति गिनने और डुप्लिकेट सेव पहचानने के लिए किया जाता है।';
 
   @override
-  String get privacyBulletWhatsAppContacts => 'आपके WhatsApp संपर्क।';
+  String get privacyBulletWhatsAppContacts =>
+      'कैंपेन और रिवॉर्ड जानकारी: शामिल हुए ऑफ़र, टास्क की प्रगति, अर्जित रिवॉर्ड, दोहराए जाने वाले चक्रों की पात्रता और रिवॉर्ड के दावों का इतिहास।';
 
   @override
-  String get privacyBulletPasswords => 'आपके पासवर्ड।';
+  String get privacyBulletPasswords =>
+      'प्रमाणीकरण जानकारी: रिवॉर्ड के लिए डिवाइस प्रमाणीकरण टोकन ऐप के सुरक्षित स्टोरेज में रखे जाते हैं। API टोकन के हैश और उनकी समाप्ति संबंधी जानकारी रखती है।';
 
   @override
-  String get privacyBulletPayment => 'आपकी भुगतान संबंधी जानकारी।';
+  String get privacyBulletPayment =>
+      'कनेक्शन जानकारी: हमारे सर्वर और होस्टिंग व्यवस्था को आपका IP पता तथा अनुरोधों की तकनीकी जानकारी प्राप्त होती है। परिचालन लॉग में अनुरोध का समय और त्रुटियों की जानकारी हो सकती है।';
 
   @override
-  String get privacyBulletLocation => 'आपकी सटीक लोकेशन।';
+  String get privacyBulletLocation =>
+      'अनुमानित देश: हमारी API आपके सार्वजनिक IP पते और सर्वर पर रखे IP-देश डेटाबेस का उपयोग करके रिवॉर्ड की क्षेत्रीय उपलब्धता जाँचती है। इसके लिए GPS ऐक्सेस की आवश्यकता नहीं है और इससे आपकी राष्ट्रीयता या सटीक स्थान निर्धारित नहीं होता। VPN, यात्रा और नेटवर्क रूटिंग से परिणाम प्रभावित हो सकता है।';
 
   @override
   String get privacySection4Paragraph2 =>
-      'Statusly की मुख्य सुविधाओं के लिए उपयोगकर्ता नाम या पासवर्ड की भी आवश्यकता नहीं होती।';
+      'मुख्य सुविधाओं और रिवॉर्ड के लिए Statusly आपका WhatsApp पासवर्ड, निजी चैट संदेश, संपर्क, बैंक कार्ड की जानकारी या GPS लोकेशन नहीं माँगता। मोबाइल डेटा रिवॉर्ड प्राप्त करने का अनुरोध करते समय फ़ोन नंबर देना आवश्यक है। नाम या ईमेल पते से लॉगिन करना आवश्यक नहीं है। रिवॉर्ड के लिए उपयोग किया जाने वाला डिवाइस पहचानकर्ता विज्ञापन सेवाओं के पहचानकर्ताओं से अलग है।';
 
   @override
   String get privacySection5 =>
@@ -433,105 +442,105 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacySection5Paragraph1 =>
-      'Statusly कुछ ऐप सेटिंग्स आपके डिवाइस पर संग्रहित कर सकता है। इनमें यह जानकारी शामिल हो सकती है कि आपने सेटअप पूरा किया है या नहीं, या आपने पिछली बार कौन-सा समर्थित स्टेटस स्रोत चुना था।';
+      'Statusly चुनी गई भाषा, शुरुआती सेटअप की स्थिति, चुने गए WhatsApp स्रोत, फ़ोल्डर व्यवस्था और अन्य सेटिंग्स आपके डिवाइस पर रखता है।';
 
   @override
   String get privacySection5Paragraph2 =>
-      'यह जानकारी आपके डिवाइस पर संग्रहित रहती है और ऐप को ठीक से काम करने तथा आपकी प्राथमिकताएँ याद रखने में सहायता करती है।';
+      'रिवॉर्ड प्रमाणीकरण टोकन ऐप के सुरक्षित स्टोरेज में रखे जाते हैं। बार-बार अनुरोध भेजने से बचने के लिए उपलब्धता के परिणाम और अन्य जानकारी कुछ समय के लिए मेमोरी में कैश की जा सकती है।';
 
   @override
   String get privacySection5Paragraph3 =>
-      'Statusly डिवाइस पर संग्रहित इन सेटिंग्स का उपयोग आपकी व्यक्तिगत पहचान करने के लिए नहीं करता।';
+      'Google की विज्ञापन और सहमति सेवाएँ डिवाइस पर जानकारी रख सकती हैं या उसका ऐक्सेस ले सकती हैं। इसमें पहचानकर्ता, सहमति की स्थिति, गोपनीयता प्राथमिकताएँ और संदेश की सेटिंग्स शामिल हो सकती हैं। सर्वर पर रखे रिवॉर्ड रिकॉर्ड स्थानीय प्राथमिकताओं से अलग हैं और ऐप अनइंस्टॉल करने के बाद भी बने रह सकते हैं।';
 
   @override
   String get privacySection6 => '6. सेव की गई फ़ोटो और वीडियो';
 
   @override
   String get privacySection6Paragraph1 =>
-      'जब आप Statusly से कोई फ़ोटो या वीडियो सेव करते हैं, तो वह फ़ाइल ऐप की सेव सुविधा और Android के स्टोरेज सिस्टम के अनुसार आपके डिवाइस पर सेव होती है।';
+      'जब आप Statusly से कोई फ़ोटो या वीडियो सेव करते हैं, तो फ़ाइल ऐप की सेव सुविधा और Android के स्टोरेज सिस्टम के अनुसार आपके डिवाइस पर रखी जाती है।';
 
   @override
   String get privacySection6Paragraph2 =>
-      'ऐप के सामान्य उपयोग के दौरान Statusly आपके सेव किए गए स्टेटस मीडिया की कोई प्रति सर्वर पर संग्रहित नहीं करता।';
+      'ऐप के सामान्य संचालन के दौरान Statusly आपके सेव किए गए स्टेटस मीडिया की कॉपी सर्वर पर नहीं रखता।';
 
   @override
   String get privacySection6Paragraph3 =>
-      'आपकी सेव की गई फ़ाइलें आपके डिवाइस पर तब तक रहती हैं, जब तक आप डिवाइस, गैलरी, फ़ाइल मैनेजर या ऐप की उपलब्ध सुविधाओं से उन्हें हटा नहीं देते।';
+      'आपकी सेव की गई फ़ाइलें तब तक डिवाइस पर रहती हैं जब तक आप उन्हें ऐप, गैलरी, फ़ाइल मैनेजर या डिवाइस की उपलब्ध सुविधाओं से हटाते नहीं हैं।';
 
   @override
   String get privacySection7 => '7. तीसरे पक्षों के साथ जानकारी साझा करना';
 
   @override
   String get privacySection7Paragraph1 =>
-      'Statusly आपकी व्यक्तिगत जानकारी बेचता नहीं है, किराए पर नहीं देता और उसका व्यापार नहीं करता।';
+      'सुविधाएँ चलाने, रिवॉर्ड पहुँचाने, विज्ञापन दिखाने, गोपनीयता विकल्प संभालने और दुरुपयोग रोकने के लिए आवश्यक सेवा प्रदाताओं के साथ जानकारी साझा की जा सकती है। Google और संबंधित विज्ञापन साझेदार इस नीति तथा लागू होने पर सहमति संदेश में बताए उद्देश्यों के लिए जानकारी प्रोसेस कर सकते हैं। संबंधित साझेदारों और उद्देश्यों की जानकारी सहमति संदेश में देखी जा सकती है।';
 
   @override
   String get privacySection7Paragraph2 =>
-      'ऐप के वर्तमान संस्करण में Statusly आपकी WhatsApp स्टेटस फ़ोटो या वीडियो को संग्रहण या विज्ञापन के उद्देश्य से जानबूझकर तीसरे पक्षों के सर्वर पर नहीं भेजता।';
+      'होस्टिंग और तकनीकी बुनियादी ढाँचे के प्रदाता API चलाने और उसके रिकॉर्ड रखने के लिए आवश्यक जानकारी प्रोसेस करते हैं। जब आप मोबाइल डेटा का दावा करते हैं, तो गंतव्य फ़ोन नंबर, नेटवर्क, चुना गया डेटा पैक और ट्रांज़ैक्शन संदर्भ जैसी जानकारी VTpass तथा संबंधित डिलीवरी प्रदाताओं या मोबाइल नेटवर्क को भेजी जाती है, ताकि डेटा पहुँचाया जा सके और ट्रांज़ैक्शन की स्थिति जाँची जा सके। लागू कानूनी दायित्वों या वैध कानूनी अनुरोधों के पालन के लिए आवश्यक होने पर भी जानकारी साझा की जा सकती है।';
 
   @override
   String get privacySection7Paragraph3 =>
-      'जब आप Android की शेयर, खोलने या तीसरे पक्ष की अन्य सुविधाओं का उपयोग करते हैं, तो आपकी चुनी गई जानकारी या मीडिया को चुना गया ऐप या सेवा प्रोसेस कर सकती है। यह प्रोसेसिंग संबंधित तीसरे पक्ष की गोपनीयता नीति और उपयोग की शर्तों के अधीन होती है।';
+      'जब आप Android की शेयर सुविधा का उपयोग करते हैं, तो चुना गया मीडिया, ऐप लिंक या रेफ़रल लिंक आपके चुने हुए ऐप या सेवा को भेजा जाता है। रेफ़रल लिंक में रेफ़रल कोड होता है। बाहरी ऐप और सेवाएँ अपनी नीतियों के अनुसार जानकारी संभालती हैं।';
 
   @override
-  String get privacySection8 => '8. तीसरे पक्ष की सेवाएँ और सॉफ़्टवेयर';
+  String get privacySection8 => '8. तीसरे पक्ष की सेवाएँ और देश की पहचान';
 
   @override
   String get privacySection8Paragraph1 =>
-      'Statusly ऐप की कुछ तकनीकी सुविधाओं के लिए आवश्यक तीसरे पक्ष की सॉफ़्टवेयर लाइब्रेरी का उपयोग कर सकता है।';
+      'Statusly Google Play से इंस्टॉलेशन की जानकारी और ऐप अपडेट, API होस्टिंग, VTpass से रिवॉर्ड डिलीवरी, Google AdMob से विज्ञापन और Google UMP से सहमति प्रबंधन के लिए तीसरे पक्ष की लाइब्रेरी और सेवाओं का उपयोग करता है।';
 
   @override
   String get privacySection8Paragraph2 =>
-      'तीसरे पक्ष का सॉफ़्टवेयर अपने तकनीकी संचालन और लागू नीतियों के अनुसार जानकारी प्रोसेस कर सकता है।';
+      'रिवॉर्ड के लिए देश की पहचान हमारे सर्वर पर रखे DB-IP डेटाबेस से की जाती है। इस जाँच में हर उपयोगकर्ता का IP पता किसी बाहरी DB-IP लुकअप API को नहीं भेजा जाता। IP Geolocation by DB-IP: https://db-ip.com. DB-IP Lite डेटा Creative Commons Attribution 4.0 International लाइसेंस के अंतर्गत उपलब्ध है: https://creativecommons.org/licenses/by/4.0/. यह अनुमान आपकी राष्ट्रीयता या सटीक स्थान नहीं बताता और VPN, यात्रा तथा नेटवर्क रूटिंग से प्रभावित हो सकता है। Google की विज्ञापन सेवाएँ अपनी सुविधाओं के लिए आपके IP पते को अलग से प्रोसेस कर सकती हैं।';
 
   @override
   String get privacySection8Paragraph3 =>
-      'यदि Statusly के भविष्य के संस्करणों में एनालिटिक्स, विज्ञापन, क्रैश रिपोर्टिंग, क्लाउड सेवाएँ या उपयोगकर्ता डेटा एकत्र या भेजने वाली अन्य सेवाएँ जोड़ी जाती हैं, तो संबंधित डेटा प्रथाओं को समझाने के लिए यह गोपनीयता नीति अपडेट की जाएगी।';
+      'सेवा प्रदाता आपके देश से बाहर की तकनीकी व्यवस्था पर जानकारी प्रोसेस कर सकते हैं। उनकी भूमिका उपयोग की गई सुविधाओं, सेवा की सेटिंग्स और लागू गोपनीयता विकल्पों पर निर्भर करती है। यदि हम ऐसी सेवाएँ जोड़ते हैं जिनसे डेटा संबंधी व्यवहार बदलता है, तो हम इस नीति और संबंधित सूचनाओं को अपडेट करेंगे।';
 
   @override
-  String get privacySection9 => '9. विज्ञापन';
+  String get privacySection9 => '9. विज्ञापन और गोपनीयता विकल्प';
 
   @override
   String get privacySection9Paragraph1 =>
-      'Statusly का वर्तमान संस्करण अपनी मुख्य सुविधाओं के हिस्से के रूप में विज्ञापन सेवाओं का उपयोग नहीं करता।';
+      'Statusly ऐप का संचालन जारी रखने में सहायता के लिए Google AdMob से बैनर सहित विज्ञापन दिखाता है। Google Mobile Ads SDK विज्ञापन दिखाने और मापने, विश्लेषण तथा धोखाधड़ी रोकने के लिए जानकारी एकत्र और साझा कर सकता है। इसमें IP पता और उससे अनुमानित स्थान, Android विज्ञापन ID, ऐप सेट ID या Google द्वारा बताए गए अन्य पहचानकर्ता, ऐप और विज्ञापन से जुड़ी गतिविधियाँ जैसे ऐप खोलना, टैप करना, विज्ञापन दिखाई देना या वीडियो देखना, तथा निदान और प्रदर्शन की जानकारी शामिल हो सकती है। मौजूदा बैनर एकीकरण के लिए GPS अनुमति आवश्यक नहीं है। विज्ञापन रिवॉर्ड की पात्रता से अलग हैं और नाइजीरिया तथा दूसरे देशों में उपलब्ध हो सकते हैं।';
 
   @override
   String get privacySection9Paragraph2 =>
-      'यदि किसी भविष्य के संस्करण में विज्ञापन सेवाएँ जोड़ी जाती हैं, तो संबंधित विज्ञापन तकनीक, डेटा प्रथाओं और तीसरे पक्ष की सेवाओं को समझाने के लिए यह गोपनीयता नीति अपडेट की जाएगी।';
+      'Statusly लागू गोपनीयता विकल्प माँगने के लिए Google UMP का उपयोग करता है, विशेष रूप से यूरोपीय आर्थिक क्षेत्र, यूनाइटेड किंगडम और स्विट्ज़रलैंड में। आपके विकल्पों, लागू आवश्यकताओं और सेवा की सेटिंग्स के अनुसार व्यक्तिगत, गैर-व्यक्तिगत या सीमित विज्ञापन दिखाए जा सकते हैं, या विज्ञापन नहीं दिखाए जा सकते। विज्ञापन वैयक्तिकरण अस्वीकार करने का अर्थ हमेशा यह नहीं है कि कोई विज्ञापन नहीं दिखेगा या कोई जानकारी प्रोसेस नहीं होगी। जहाँ आवश्यक हो, सेटिंग्स में गोपनीयता विकल्प से फ़ॉर्म दोबारा खोलकर सहमति बदली या वापस ली जा सकती है। Android विज्ञापन ID के नियंत्रण भी उपलब्ध कराता है। अधिक जानकारी: https://policies.google.com/privacy ; https://policies.google.com/technologies/partner-sites ; https://myadcenter.google.com/. Statusly के रिवॉर्ड कैंपेन पॉपअप तीसरे पक्ष के विज्ञापनों से अलग हैं। मौजूदा रिवॉर्ड टास्क के लिए विज्ञापन देखना, उस पर क्लिक करना या उससे इंटरैक्ट करना आवश्यक नहीं है।';
 
   @override
-  String get privacySection10 => '10. डेटा सुरक्षा';
+  String get privacySection10 => '10. डेटा की सुरक्षा';
 
   @override
   String get privacySection10Paragraph1 =>
-      'Statusly द्वारा प्रोसेस की जाने वाली जानकारी की सुरक्षा और ऐक्सेस को ऐप के संचालन के लिए आवश्यक जानकारी तक सीमित रखने के लिए उचित उपाय किए जाते हैं।';
+      'रिवॉर्ड जानकारी की सुरक्षा में सहायता के लिए हम ऐक्सेस नियंत्रण, डिवाइस प्रमाणीकरण और हैश किए गए पहचानकर्ताओं का उपयोग करते हैं। डिवाइस पहचानकर्ता और फ़ोन नंबर के हैश भी गोपनीयता सुरक्षा के अधीन हैं; हैश करने से वे अनाम नहीं हो जाते।';
 
   @override
   String get privacySection10Paragraph2 =>
-      'चूँकि Statusly समर्थित स्टेटस मीडिया को मुख्य रूप से आपके Android डिवाइस पर ही प्रोसेस करता है, इसलिए आपका स्टेटस मीडिया सामान्यतः संग्रहण के लिए किसी Statusly सर्वर पर नहीं भेजा जाता।';
+      'स्टेटस फ़ोटो और वीडियो डिवाइस पर प्रोसेस किए जाते हैं और रिवॉर्ड API पर अपलोड नहीं किए जाते। Statusly की होस्ट की गई API ऐप के साथ संचार के लिए HTTPS का उपयोग करती है। Google की विज्ञापन सेवाएँ भी SDK डेटा भेजने के लिए एन्क्रिप्टेड कनेक्शन का उपयोग करती हैं। डेवलपमेंट और सैंडबॉक्स परीक्षण की सेटिंग्स सार्वजनिक सेवा से अलग हैं।';
 
   @override
   String get privacySection10Paragraph3 =>
-      'हालाँकि, किसी भी इलेक्ट्रॉनिक स्टोरेज सिस्टम या डेटा भेजने के तरीके के पूरी तरह सुरक्षित होने की गारंटी नहीं दी जा सकती। अपनी फ़ाइलों और जानकारी की सुरक्षा के लिए आपको अपने Android डिवाइस की सुरक्षा सुविधाओं का भी उपयोग करना चाहिए।';
+      'हालाँकि, कोई भी इलेक्ट्रॉनिक स्टोरेज सिस्टम या डेटा भेजने का तरीका पूरी सुरक्षा की गारंटी नहीं दे सकता। अपनी फ़ाइलों और जानकारी की सुरक्षा के लिए अपने Android डिवाइस की सुरक्षा सुविधाओं का भी उपयोग करें।';
 
   @override
-  String get privacySection11 => '11. डेटा रखना और हटाना';
+  String get privacySection11 => '11. डेटा रखना, हटाना और गोपनीयता विकल्प';
 
   @override
   String get privacySection11Paragraph1 =>
-      'Statusly आपकी व्यक्तिगत जानकारी वाला कोई खाता सर्वर पर नहीं रखता।';
+      'Statusly में उपयोगकर्ता नाम या पासवर्ड आवश्यक नहीं है, फिर भी रिवॉर्ड डिवाइस प्रोफ़ाइल और भागीदारी के रिकॉर्ड सर्वर पर रखे जाते हैं। ये रिकॉर्ड टास्क की प्रगति, रेफ़रल की पात्रता, रिवॉर्ड डिलीवरी, सहायता और धोखाधड़ी की रोकथाम के लिए उपयोग किए जाते हैं और इन उद्देश्यों के लिए आवश्यक होने तक रखे जाते हैं।';
 
   @override
   String get privacySection11Paragraph2 =>
-      'स्थानीय ऐप सेटिंग्स आपके डिवाइस पर तब तक संग्रहित रहती हैं, जब तक ऐप को उनकी आवश्यकता होती है। आपके Android डिवाइस और सेटिंग्स के आधार पर, Statusly अनइंस्टॉल करने या ऐप डेटा साफ़ करने से स्थानीय रूप से संग्रहित ऐप डेटा हट सकता है।';
+      'Statusly अनइंस्टॉल करने या ऐप का डेटा हटाने से Android और बैकअप सेटिंग्स के अनुसार स्थानीय प्राथमिकताएँ और प्रमाणीकरण जानकारी हट सकती है। इससे सर्वर के रिवॉर्ड रिकॉर्ड अपने-आप नहीं हटते और पहले से पहचाना गया डिवाइस दोबारा नया रेफ़रल नहीं बन जाता।';
 
   @override
   String get privacySection11Paragraph3 =>
-      'आपके द्वारा सेव की गई फ़ोटो और वीडियो आपके डिवाइस की फ़ाइलें हैं। आप इन्हें अपने डिवाइस की गैलरी, फ़ाइल मैनेजर या किसी अन्य उपलब्ध हटाने की सुविधा से हटा सकते हैं।';
+      'सेव की गई फ़ोटो और वीडियो आपके डिवाइस पर रहती हैं और आप उन्हें Statusly, गैलरी या फ़ाइल मैनेजर से हटा सकते हैं। लागू कानून के अनुसार, आप अपने रिवॉर्ड और ट्रांज़ैक्शन संबंधी व्यक्तिगत रिकॉर्ड का ऐक्सेस, सुधार या उन्हें हटाने का अनुरोध iszifyaws@gmail.com पर भेज सकते हैं। यह सत्यापित करने के लिए कि अनुरोध आपके डिवाइस या ट्रांज़ैक्शन से संबंधित है, हमें सीमित जानकारी की आवश्यकता हो सकती है। पासवर्ड या प्रमाणीकरण टोकन न भेजें।';
 
   @override
   String get privacySection11Paragraph4 =>
-      'चूँकि Statusly के वर्तमान संस्करण में उपयोगकर्ता खाता आवश्यक नहीं है, इसलिए कोई Statusly खाता नहीं है जिसे हटाने का अनुरोध करना पड़े।';
+      'दावों को संभालने, धोखाधड़ी रोकने, विवाद सुलझाने या लागू कानूनी दायित्वों को पूरा करने के लिए कुछ ट्रांज़ैक्शन रिकॉर्ड, डिवाइस पहचानकर्ता या फ़ोन नंबर आरक्षण रिकॉर्ड रखना आवश्यक हो सकता है। ऐसी स्थिति में आपके अनुरोध का जवाब देते समय हम संबंधित कारण बताएँगे। जानकारी को उसके उद्देश्य के लिए आवश्यक समय से अधिक नहीं रखा जाना चाहिए। Google और अन्य प्रदाता अपनी नीतियों के अनुसार अलग रिकॉर्ड रख सकते हैं; Statusly को भेजा गया अनुरोध उन प्रदाताओं के स्वतंत्र रिकॉर्ड अपने-आप नहीं हटाता। उनकी गोपनीयता नीतियाँ और नियंत्रण देखें। सहमति बदलने या वापस लेने से पहले से प्रोसेस की गई जानकारी अपने-आप नहीं हटती।';
 
   @override
   String get privacySection12 => '12. बच्चों की गोपनीयता';
@@ -542,7 +551,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacySection12Paragraph2 =>
-      'हम ऐप के माध्यम से जानबूझकर बच्चों की व्यक्तिगत जानकारी एकत्र नहीं करते। यदि आपको लगता है कि किसी बच्चे ने हमें व्यक्तिगत जानकारी दी है, तो कृपया हमसे संपर्क करें ताकि मामले की समीक्षा की जा सके।';
+      'रिवॉर्ड और विज्ञापन संबंधी प्रोसेसिंग में डिवाइस पहचानकर्ता और गतिविधि की जानकारी शामिल हो सकती है। यदि आपको लगता है कि किसी बच्चे ने ऐसी जानकारी दी है जिसे एकत्र नहीं किया जाना चाहिए था, तो iszifyaws@gmail.com पर संपर्क करें, ताकि हम जाँच करके उचित कदम उठा सकें।';
 
   @override
   String get privacySection13 =>
@@ -554,11 +563,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacySection13Paragraph2 =>
-      '“WhatsApp” और उससे संबंधित नाम, ट्रेडमार्क तथा लोगो उनके संबंधित स्वामियों के हैं।';
+      'WhatsApp और उससे जुड़े नाम, ट्रेडमार्क तथा लोगो उनके संबंधित स्वामियों की संपत्ति हैं।';
 
   @override
   String get privacySection13Paragraph3 =>
-      'Statusly तीसरे पक्ष का एक उपयोगिता ऐप है, जिसका उद्देश्य उपयोगकर्ताओं को वह स्टेटस मीडिया प्रबंधित और सेव करने में सहायता देना है, जिसका ऐक्सेस लेने और जिसे सेव करने की उन्हें अनुमति है।';
+      'Statusly तीसरे पक्ष का एक टूल है, जो उपयोगकर्ताओं को ऐसा स्टेटस मीडिया व्यवस्थित करने और सेव करने में मदद करता है जिसका ऐक्सेस लेने और जिसे सेव करने की उन्हें अनुमति है।';
 
   @override
   String get privacySection14 =>
@@ -566,11 +575,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacySection14Paragraph1 =>
-      'Statusly आपके डिवाइस पर उपलब्ध मीडिया को सेव करने के उपकरण प्रदान करता है।';
+      'Statusly आपके डिवाइस पर उपलब्ध मीडिया सेव करने के लिए टूल प्रदान करता है।';
 
   @override
   String get privacySection14Paragraph2 =>
-      'यह सुनिश्चित करना आपकी ज़िम्मेदारी है कि ऐप से ऐक्सेस की गई फ़ोटो, वीडियो या अन्य सामग्री को सेव, कॉपी, शेयर या किसी अन्य तरीके से उपयोग करने के लिए आपके पास आवश्यक अधिकार, स्वीकृति या अनुमति है।';
+      'ऐप से उपलब्ध किसी फ़ोटो, वीडियो या अन्य सामग्री को सेव, कॉपी, शेयर या किसी अन्य तरीके से उपयोग करने के लिए आवश्यक अधिकार और अनुमति होने की पुष्टि करना आपकी ज़िम्मेदारी है।';
 
   @override
   String get privacySection14Paragraph3 =>
@@ -581,22 +590,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacySection15Paragraph1 =>
-      'Statusly में बदलाव, लागू कानूनों में बदलाव या डेटा प्रथाओं में बदलाव दर्शाने के लिए इस गोपनीयता नीति को समय-समय पर अपडेट किया जा सकता है।';
+      'Statusly, उसकी सेवाओं, डेटा प्रोसेसिंग या लागू आवश्यकताओं में बदलाव दर्शाने के लिए इस नीति को अपडेट किया जा सकता है।';
 
   @override
   String get privacySection15Paragraph2 =>
-      'बदलाव किए जाने पर इस पेज के ऊपर दिया गया “अंतिम अपडेट” का दिनांक अपडेट किया जाएगा।';
+      'बदलाव होने पर इस पेज के ऊपर दिया गया अंतिम अपडेट का दिनांक बदला जाएगा।';
 
   @override
   String get privacySection15Paragraph3 =>
-      'हम आपको इस गोपनीयता नीति को समय-समय पर पढ़ने की सलाह देते हैं, ताकि आप जान सकें कि Statusly जानकारी को कैसे संभालता है।';
+      'हम आपको समय-समय पर यह नीति पढ़ने की सलाह देते हैं। जहाँ आवश्यक होगा, ऐप में अतिरिक्त सूचना दी जाएगी और सहमति माँगी जाएगी।';
 
   @override
   String get privacySection16 => '16. संपर्क';
 
   @override
   String get privacySection16Paragraph1 =>
-      'यदि इस गोपनीयता नीति या Statusly की गोपनीयता प्रथाओं के बारे में आपके कोई प्रश्न, चिंताएँ या अनुरोध हैं, तो कृपया संपर्क करें:';
+      'इस नीति, डेटा संबंधी अधिकारों या Statusly की गोपनीयता प्रथाओं के बारे में प्रश्न, चिंताएँ और अनुरोध Statusly के डेवलपर Iszy_Man को iszifyaws@gmail.com पर भेजें।';
 
   @override
   String get privacyCopyright => '© 2026 Iszy_Man. सर्वाधिकार सुरक्षित।';
@@ -606,286 +615,291 @@ class AppLocalizationsHi extends AppLocalizations {
       'Statusly एक स्वतंत्र ऐप है और इसका WhatsApp या Meta Platforms, Inc. से कोई संबंध नहीं है।';
 
   @override
-  String get termsConditionsTitle => 'Terms & Conditions';
+  String get termsConditionsTitle => 'नियम और शर्तें';
 
   @override
-  String get termsConditionsDocumentTitle => 'Statusly Terms & Conditions';
+  String get termsConditionsDocumentTitle => 'Statusly के नियम और शर्तें';
 
   @override
-  String get termsConditionsLastUpdated => 'Last updated: September 11, 2026';
+  String get termsConditionsLastUpdated => 'अंतिम अपडेट: 21 नवंबर, 2026';
 
   @override
   String get termsConditionsIntro =>
-      'Please read these Terms & Conditions carefully before using Statusly.';
+      'Statusly का उपयोग करने से पहले कृपया इन नियमों और शर्तों को पढ़ें। ये स्टेटस सहेजने, फ़ोल्डरों में व्यवस्थित करने, साझा करने, दोबारा पोस्ट करने और विज्ञापनों पर लागू होते हैं। Statusly रिवॉर्ड प्रोग्राम हर ऐप संस्करण में उपलब्ध नहीं है। रिवॉर्ड संबंधी अनुभाग केवल तभी लागू होते हैं जब रिवॉर्ड सुविधाएँ सक्षम हों और संबंधित ऑफ़र उपलब्ध हो। जिन संस्करणों में रिवॉर्ड अक्षम हैं, वे रिवॉर्ड पंजीकरण, पात्रता जाँच या पात्र गतिविधियों की रिपोर्टिंग नहीं करते हैं। रिवॉर्ड अक्षम होने के दौरान स्टेटस सहेजने या साझा करने से रिवॉर्ड नहीं मिलते और भविष्य के ऑफ़र के लिए प्रगति जमा नहीं होती। जहाँ रिवॉर्ड उपलब्ध हैं, वहाँ प्रत्येक ऑफ़र की अपनी आवश्यकताएँ, समय-सीमाएँ और रिवॉर्ड विवरण ऐप में दिखाए जाते हैं। रिवॉर्ड में भाग लेना वैकल्पिक है।';
 
   @override
-  String get termsConditionsSection1Title => 'Acceptance of These Terms';
+  String get termsConditionsSection1Title => 'इन शर्तों की स्वीकृति';
 
   @override
   String get termsConditionsSection1Paragraph1 =>
-      'These Terms & Conditions (\"Terms\") govern your use of the Statusly mobile application (\"Statusly\", \"the App\", or \"our App\").';
+      'ये नियम और शर्तें (“शर्तें”) Iszy_Man द्वारा प्रदान किए गए Statusly मोबाइल ऐप (“Statusly”, “ऐप” या “हम”) के आपके उपयोग पर लागू होती हैं।';
 
   @override
   String get termsConditionsSection1Paragraph2 =>
-      'By downloading, installing, accessing, or using Statusly, you agree to be bound by these Terms.';
+      'इन शर्तों के लिए आपकी स्वीकृति लागू कानून और आवश्यक सहमति प्रक्रियाओं के अनुसार ली जाती है। किसी रिवॉर्ड ऑफ़र में शामिल होने से पहले उसकी आवश्यकताओं, पात्रता के नियमों, समय-सीमाओं और उपलब्ध डेटा पैक की समीक्षा करें।';
 
   @override
   String get termsConditionsSection1Paragraph3 =>
-      'If you do not agree with these Terms, you should not use the App.';
+      'यदि आप इन शर्तों से सहमत नहीं हैं, तो आपको ऐप का उपयोग नहीं करना चाहिए। रिवॉर्ड ऑफ़र में भाग लेना वैकल्पिक है और स्टेटस सेव करने की मुख्य सुविधाओं के उपयोग के लिए आवश्यक नहीं है।';
 
   @override
-  String get termsConditionsSection2Title => 'Description of the App';
+  String get termsConditionsSection2Title => 'ऐप का विवरण';
 
   @override
   String get termsConditionsSection2Paragraph1 =>
-      'Statusly is a utility application designed to help users view and save photos and videos from supported WhatsApp status media that they can access on their Android device.';
+      'Statusly आपके Android डिवाइस पर उपलब्ध समर्थित WhatsApp और WhatsApp Business स्टेटस की फ़ोटो और वीडियो देखने, सेव करने, व्यवस्थित करने और शेयर करने में मदद करता है। Statusly रिवॉर्ड कार्यक्रम में पात्र उपयोगकर्ता उपलब्ध ऑफ़र की शर्तें पूरी करके मोबाइल डेटा रिवॉर्ड भी अर्जित कर सकते हैं।';
 
   @override
   String get termsConditionsSection2Paragraph2 =>
-      'The App does not provide WhatsApp accounts, WhatsApp messaging services, or WhatsApp account management services.';
+      'Statusly WhatsApp खाते, संदेश सेवाएँ या खाता प्रबंधन सेवाएँ प्रदान नहीं करता। केवल ऐप इंस्टॉल करने, रेफ़रल लिंक शेयर करने या ऑफ़र देखने से रिवॉर्ड अपने-आप नहीं मिलता। रिवॉर्ड सेवा को संबंधित शर्तों के पूरा होने की पुष्टि करनी होती है।';
 
   @override
-  String get termsConditionsSection3Title => 'Eligibility';
+  String get termsConditionsSection3Title => 'पात्रता और क्षेत्रीय उपलब्धता';
 
   @override
   String get termsConditionsSection3Paragraph1 =>
-      'You are responsible for ensuring that your use of Statusly is permitted under the laws and regulations applicable to you.';
+      'यह सुनिश्चित करना आपकी ज़िम्मेदारी है कि Statusly का आपका उपयोग लागू कानूनों के अंतर्गत अनुमत है। जब रिवॉर्ड सुविधाएँ सक्षम होती हैं, तब मोबाइल डेटा रिवॉर्ड ऑफ़र नाइजीरिया के पात्र उपयोगकर्ताओं तक सीमित होते हैं। रिवॉर्ड-सक्षम संस्करण क्षेत्रीय उपलब्धता निर्धारित करने के लिए IP पते के आधार पर अनुमानित देश की जाँच करते हैं। आपकी चुनी हुई भाषा आपका देश या पात्रता निर्धारित नहीं करती है। विज्ञापन, रिवॉर्ड पात्रता से अलग हैं और नाइजीरिया के बाहर भी उपलब्ध हो सकते हैं।';
 
   @override
   String get termsConditionsSection3Paragraph2 =>
-      'If you are not legally permitted to use an application of this type in your location, you must not use Statusly.';
+      'हर ऑफ़र में अतिरिक्त उपयोगकर्ता प्रतिबंध, पंजीकरण और टास्क पूरा करने की समय-सीमाएँ, प्रतिभागियों की सीमा और बजट की सीमा हो सकती है। उपलब्धता बदल सकती है और घोषणा दिखने से ऑफ़र में शामिल होने की गारंटी नहीं मिलती। IP से देश की पहचान गलत हो सकती है या नेटवर्क रूटिंग से प्रभावित हो सकती है। यदि आपको लगता है कि आपको गलती से बाहर रखा गया है, तो सहायता के लिए संपर्क करें। जहाँ लागू कानून भागीदारी पर रोक लगाता है, वहाँ भाग न लें।';
 
   @override
-  String get termsConditionsSection4Title => 'Proper Use of Statusly';
+  String get termsConditionsSection4Title => 'उचित उपयोग और धोखाधड़ी की रोकथाम';
 
   @override
   String get termsConditionsSection4Paragraph1 =>
-      'You agree to use Statusly only for lawful purposes and in accordance with these Terms.';
+      'Statusly का उपयोग केवल कानूनी उद्देश्यों, इन शर्तों और हर ऑफ़र की आवश्यकताओं के अनुसार करें। वास्तविक गतिविधि करें और रिवॉर्ड प्राप्त करने के लिए सही जानकारी दें।';
 
   @override
   String get termsConditionsSection4Paragraph2 =>
-      'You must not use Statusly to:';
+      'आप निम्न कार्य नहीं कर सकते:';
 
   @override
   String get termsConditionsSection4Bullet1 =>
-      'Violate any applicable law or regulation.';
+      'लागू कानूनों या नियमों का उल्लंघन करना या ऐप से गैरकानूनी गतिविधियों को बढ़ावा देना।';
 
   @override
   String get termsConditionsSection4Bullet2 =>
-      'Infringe the copyright, trademark, privacy, publicity, intellectual property, or other rights of another person.';
+      'किसी अन्य व्यक्ति के कॉपीराइट, ट्रेडमार्क, गोपनीयता, व्यक्तित्व, बौद्धिक संपदा या अन्य अधिकारों का उल्लंघन करना।';
 
   @override
   String get termsConditionsSection4Bullet3 =>
-      'Save, copy, distribute, or use content without appropriate authorization where authorization is required.';
+      'आवश्यक अधिकार या अनुमति के बिना सामग्री सेव, कॉपी, वितरित या उपयोग करना।';
 
   @override
   String get termsConditionsSection4Bullet4 =>
-      'Harass, threaten, impersonate, or harm another person.';
+      'किसी को परेशान करना, धमकाना, उसकी पहचान का दुरुपयोग करना या उसे नुकसान पहुँचाना, या ऐसा फ़ोन नंबर देना जिसके उपयोग की आपको अनुमति नहीं है।';
 
   @override
   String get termsConditionsSection4Bullet5 =>
-      'Attempt to interfere with, damage, reverse engineer, or disrupt the App or its supporting systems, except where such activity is expressly permitted by applicable law.';
+      'ऐप या उसके सिस्टम में हस्तक्षेप करना, उन्हें नुकसान पहुँचाना या बाधित करना, प्रमाणीकरण टोकन का दुरुपयोग करना, या डिवाइस, कैंपेन और फ़ोन नंबर से जुड़े प्रतिबंधों को दरकिनार करने का प्रयास करना। रिवर्स इंजीनियरिंग संबंधी प्रतिबंध केवल लागू कानून द्वारा अनुमत सीमा तक लागू होते हैं।';
 
   @override
   String get termsConditionsSection4Bullet6 =>
-      'Use the App for fraudulent, abusive, or unlawful activities.';
+      'नकली डिवाइस, रेफ़रल या सेव गतिविधि बनाना; बदले हुए रिकॉर्ड भेजना; एक ही पात्र गतिविधि के लिए कई रिवॉर्ड माँगना; स्वयं को रेफ़र करना या अन्य धोखाधड़ी के तरीके अपनाना; कृत्रिम रूप से विज्ञापन के इंप्रेशन या क्लिक बनाना, इन गतिविधियों को स्वचालित करना या दूसरों को ऐसा करने के लिए प्रोत्साहित करना। रिवॉर्ड के लिए रेटिंग या समीक्षा देना आवश्यक नहीं है और आप हमारे नाम पर रेटिंग या समीक्षा के बदले रिवॉर्ड नहीं दे सकते।';
 
   @override
-  String get termsConditionsSection5Title => 'Responsibility for Saved Content';
+  String get termsConditionsSection5Title => 'सेव की गई सामग्री की ज़िम्मेदारी';
 
   @override
   String get termsConditionsSection5Paragraph1 =>
-      'Statusly does not determine whether you have permission to save, copy, share, publish, or otherwise use a particular photo or video.';
+      'Statusly यह तय नहीं करता कि आपको किसी विशेष फ़ोटो या वीडियो को सेव, कॉपी, शेयर, प्रकाशित या किसी अन्य तरीके से उपयोग करने की अनुमति है या नहीं।';
 
   @override
   String get termsConditionsSection5Paragraph2 =>
-      'You are responsible for determining whether you have the necessary rights or permission to use content accessed through Statusly.';
+      'Statusly से उपलब्ध सामग्री के उपयोग के लिए आवश्यक अधिकार या अनुमति प्राप्त करना आपकी ज़िम्मेदारी है। किसी रिवॉर्ड टास्क का होना किसी अन्य व्यक्ति की सामग्री के उपयोग की अनुमति नहीं देता।';
 
   @override
   String get termsConditionsSection5Paragraph3 =>
-      'You are also responsible for how you use any content saved using the App.';
+      'सेव की गई सामग्री के उपयोग की ज़िम्मेदारी आपकी रहती है। केवल वही सामग्री सेव या शेयर करें जिसके उपयोग की आपको अनुमति है।';
 
   @override
   String get termsConditionsSection5Paragraph4 =>
-      'You should respect the rights and wishes of content creators, owners, and other individuals represented in the content.';
+      'सामग्री बनाने वालों, स्वामियों और उसमें दिखाई देने वाले लोगों की गोपनीयता, अधिकारों और इच्छाओं का सम्मान करें।';
 
   @override
-  String get termsConditionsSection6Title => 'WhatsApp and Meta Disclaimer';
+  String get termsConditionsSection6Title =>
+      'WhatsApp और Meta के बारे में सूचना';
 
   @override
   String get termsConditionsSection6Paragraph1 =>
-      'Statusly is an independent third-party application.';
+      'Statusly तीसरे पक्ष का एक स्वतंत्र ऐप है।';
 
   @override
   String get termsConditionsSection6Paragraph2 =>
-      'Statusly is not affiliated with, endorsed by, sponsored by, or officially connected with WhatsApp or Meta Platforms, Inc.';
+      'Statusly और उसके रिवॉर्ड ऑफ़र का WhatsApp या Meta Platforms, Inc. से कोई संबंध, समर्थन, प्रायोजन या आधिकारिक जुड़ाव नहीं है।';
 
   @override
   String get termsConditionsSection6Paragraph3 =>
-      'WhatsApp, Meta, and their respective names, trademarks, logos, and related intellectual property belong to their respective owners.';
+      'WhatsApp, Meta और उनके नाम, ट्रेडमार्क, लोगो तथा संबंधित बौद्धिक संपदा उनके संबंधित स्वामियों की हैं।';
 
   @override
   String get termsConditionsSection6Paragraph4 =>
-      'Statusly does not claim ownership of WhatsApp or Meta\'s trademarks or intellectual property.';
+      'Statusly WhatsApp या Meta के ट्रेडमार्क या बौद्धिक संपदा पर स्वामित्व का दावा नहीं करता।';
 
   @override
-  String get termsConditionsSection7Title => 'Privacy';
+  String get termsConditionsSection7Title =>
+      'गोपनीयता और डिवाइस से जुड़े रिकॉर्ड';
 
   @override
   String get termsConditionsSection7Paragraph1 =>
-      'Your use of Statusly is also subject to our Privacy Policy.';
+      'हमारी गोपनीयता नीति बताती है कि Statusly स्थानीय मीडिया, डिवाइस पहचानकर्ता, रेफ़रल का श्रेय, पात्र सेव गतिविधि का मेटाडेटा, IP से देश की जाँच, रिवॉर्ड प्राप्त करने की जानकारी, सहायता संबंधी संदेश, विज्ञापन डेटा और गोपनीयता विकल्प कैसे संभालता है।';
 
   @override
   String get termsConditionsSection7Paragraph2 =>
-      'The Privacy Policy explains how Statusly handles information and the permissions required for the App\'s functionality.';
+      'Statusly के लिए सामान्य उपयोगकर्ता नाम या पासवर्ड की आवश्यकता नहीं है। रिवॉर्ड-सक्षम संस्करणों में, रिवॉर्ड के लिए सर्वर पर डिवाइस रिकॉर्ड रखे जाते हैं और पात्र उपयोगकर्ताओं का पंजीकरण किसी ऑफ़र में शामिल होने से पहले अपने आप शुरू हो सकता है। जिन संस्करणों में रिवॉर्ड अक्षम हैं, वे रिवॉर्ड पंजीकरण नहीं करते हैं। यदि पहले किसी रिवॉर्ड-सक्षम संस्करण के उपयोग से रिकॉर्ड बनाए गए थे, तो रिवॉर्ड अक्षम करने या ऐप अनइंस्टॉल करने से वे रिकॉर्ड अपने आप नहीं मिटते और पहले से पहचाना गया डिवाइस नए रेफ़रल के रूप में पात्र नहीं बनता। डेटा रखने की अवधि और उसे मिटाने के अनुरोधों के लिए गोपनीयता नीति देखें।';
 
   @override
-  String get termsConditionsSection8Title => 'App Permissions';
+  String get termsConditionsSection8Title => 'अनुमतियाँ और कनेक्शन';
 
   @override
   String get termsConditionsSection8Paragraph1 =>
-      'Statusly may request access to files, folders, photos, videos, or other device resources that are necessary for the App\'s status-saving functionality.';
+      'समर्थित स्टेटस दिखाने और सेव करने के लिए Statusly आवश्यक फ़ाइल या फ़ोल्डर ऐक्सेस माँगता है। आप Android से इन अनुमतियों को नियंत्रित करते हैं।';
 
   @override
   String get termsConditionsSection8Paragraph2 =>
-      'You control whether to grant requested permissions or folder access through the Android operating system.';
+      'विज्ञापनों तथा रिवॉर्ड की उपलब्धता, पंजीकरण, पात्रता की पुष्टि और दावों के लिए संबंधित सेवाओं से काम करने वाला कनेक्शन आवश्यक है। फ़ाइल का डिवाइस पर सेव होना यह प्रमाण नहीं है कि सर्वर को पात्र सेव गतिविधि का अनुरोध मिला या उसने उसे स्वीकार किया।';
 
   @override
   String get termsConditionsSection8Paragraph3 =>
-      'If you do not grant access required for a particular feature, that feature may not function correctly.';
+      'आवश्यक ऐक्सेस न देने या नेटवर्क अनुरोध विफल होने पर संबंधित सुविधा काम नहीं कर सकती। कनेक्शन लौटने पर टास्क की प्रगति जाँचें। सेवा द्वारा स्वीकार न की गई गतिविधि का श्रेय बाद में मिलने की गारंटी नहीं है।';
 
   @override
-  String get termsConditionsSection9Title => 'Saved Files';
+  String get termsConditionsSection9Title => 'सेव की गई फ़ाइलें';
 
   @override
   String get termsConditionsSection9Paragraph1 =>
-      'When you use Statusly to save media, the saved files are stored on your device.';
+      'Statusly से सेव की गई फ़ोटो और वीडियो आपके डिवाइस पर रहती हैं। रिवॉर्ड सेवा आपके स्टेटस मीडिया की कॉपी रखने के बजाय पात्र सेव गतिविधि का मेटाडेटा उपयोग करती है।';
 
   @override
   String get termsConditionsSection9Paragraph2 =>
-      'You are responsible for managing, protecting, backing up, and deleting files saved through the App.';
+      'सेव की गई फ़ाइलों को प्रबंधित करना, सुरक्षित रखना, उनका बैकअप लेना और उन्हें हटाना आपकी ज़िम्मेदारी है। अपने डिवाइस और रिवॉर्ड जानकारी के ऐक्सेस को सुरक्षित रखें।';
 
   @override
   String get termsConditionsSection9Paragraph3 =>
-      'We are not responsible for files that you delete, move, overwrite, lose, or otherwise make inaccessible on your device.';
+      'लागू कानून द्वारा अनुमत सीमा तक, जिन फ़ाइलों को आप हटाते, स्थानांतरित, ओवरराइट या खो देते हैं, या जिनका ऐक्सेस समाप्त कर देते हैं, उनके लिए हम ज़िम्मेदार नहीं हैं। स्थानीय फ़ाइल हटाने से सर्वर के संबंधित गतिविधि रिकॉर्ड अपने-आप नहीं हटते।';
 
   @override
-  String get termsConditionsSection10Title => 'Availability of the App';
+  String get termsConditionsSection10Title => 'Statusly रिवॉर्ड कार्यक्रम';
 
   @override
   String get termsConditionsSection10Paragraph1 =>
-      'We aim to keep Statusly available and functional, but we do not guarantee that the App will always operate without interruption, errors, delays, or compatibility problems.';
+      'Statusly रिवॉर्ड कार्यक्रम नाइजीरिया के पात्र उपयोगकर्ताओं को उपलब्ध टास्क पूरे करके मोबाइल डेटा अर्जित करने की सुविधा देता है। टास्क में निर्धारित संख्या में अनोखे स्टेटस सेव करना या ऐसे नए उपयोगकर्ताओं को आमंत्रित करना शामिल हो सकता है जो दिखाई गई पात्रता की शर्तें पूरी करें। जहाँ पंजीकरण आवश्यक हो, ऑफ़र में शामिल हों और निर्धारित समय में उसकी शर्तें पूरी करें। आवश्यक सेव की संख्या, स्वीकार किए जाने वाले मीडिया प्रकार, स्रोत और रिवॉर्ड डेटा पैक हर ऑफ़र पर निर्भर करते हैं। एक जैसे कंटेंट हैश अतिरिक्त अनोखे सेव के रूप में नहीं गिने जाते। रिवॉर्ड तभी अर्जित होता है जब सर्वर आवश्यकताओं की पुष्टि करता है। मौजूदा रिवॉर्ड टास्क के लिए विज्ञापन देखना, उस पर क्लिक करना या उससे इंटरैक्ट करना आवश्यक नहीं है।';
 
   @override
   String get termsConditionsSection10Paragraph2 =>
-      'Statusly\'s functionality may be affected by factors outside our control, including Android updates, device configuration, storage limitations, file-system changes, WhatsApp changes, operating-system restrictions, or other third-party changes.';
+      'रेफ़रल टास्क के लिए नए आमंत्रित उपयोगकर्ता का रेफ़रल आमंत्रित करने वाले से जुड़ा होना चाहिए और उसे ऑफ़र में आवश्यक पात्र गतिविधि पूरी करनी चाहिए। केवल लिंक शेयर करने या ऐप इंस्टॉल करने से टास्क पूरा नहीं होता। स्वीकार किया गया रेफ़रल किसी अन्य आमंत्रित करने वाले के नाम नहीं बदला जा सकता और पहले से पहचाने गए डिवाइस पर ऐप दोबारा इंस्टॉल करने से नया पात्र रेफ़रल नहीं बनता। दोहराए जाने वाले टास्क ऐप में दिखाई गई पात्रता के अनुसार दोबारा उपलब्ध होते हैं; केवल समय बीतने से रिवॉर्ड नहीं मिलता। केवल वर्तमान पात्र चक्र के लक्ष्य जितने योग्य रेफ़रल गिने जाते हैं। अतिरिक्त रेफ़रल न तो कतार में रखे जाते हैं और न अगले चक्र में ले जाए जाते हैं।';
 
   @override
-  String get termsConditionsSection11Title => 'Changes to the App';
+  String get termsConditionsSection11Title =>
+      'रिवॉर्ड प्राप्त करना और फ़ोन नंबर आरक्षण';
 
   @override
   String get termsConditionsSection11Paragraph1 =>
-      'Statusly may be modified, updated, improved, restricted, suspended, or discontinued in whole or in part at any time.';
+      'अर्जित रिवॉर्ड प्राप्त करने के लिए समर्थित नेटवर्क और ऐसा फ़ोन नंबर चुनें जिसके उपयोग की आपको अनुमति है। एक ही डिवाइस MTN, Airtel और Glo के कई अलग-अलग नंबर उपयोग कर सकता है, बशर्ते संबंधित नेटवर्क और डेटा पैक ऑफ़र में उपलब्ध हों। अनुरोध भेजने से पहले गंतव्य नंबर, नेटवर्क के वास्तविक डेटा पैक और उसकी वैधता जाँचें। एक रिवॉर्ड डिवाइस के लिए आरक्षित हर नंबर दूसरे डिवाइस पर उपयोग नहीं किया जा सकता, भले ही अलग नेटवर्क चुना जाए। एक ही नंबर का दोबारा उपयोग सिस्टम के नेटवर्क नियमों के अधीन है। रिवॉर्ड का अनुरोध भेजने के बाद उस ट्रांज़ैक्शन का गंतव्य नंबर और नेटवर्क लॉक रहते हैं। नया रिवॉर्ड इन नियमों के अनुसार किसी दूसरे पात्र नंबर पर माँगा जा सकता है।';
 
   @override
   String get termsConditionsSection11Paragraph2 =>
-      'Updates may change how certain features work or introduce new functionality.';
+      'रिवॉर्ड अर्जित होना, दावा भेजना और डिलीवरी की पुष्टि अलग-अलग चरण हैं। डिलीवरी लंबित, प्रोसेसिंग में, समीक्षा में, पूरी या असफल हो सकती है। अनुरोध का समय समाप्त होना असफलता का प्रमाण नहीं है। दूसरा दावा करने से पहले मौजूदा ट्रांज़ैक्शन जाँचें या सहायता के लिए संपर्क करें। डिलीवरी का समय जाँच, VTpass और मोबाइल नेटवर्क पर निर्भर करता है; ऑफ़र में स्पष्ट रूप से न बताए जाने पर निश्चित समय का वादा नहीं किया जाता। कार्यक्रम मोबाइल डेटा पैक देता है, नकद भुगतान नहीं।';
 
   @override
-  String get termsConditionsSection12Title => 'Third-Party Services';
+  String get termsConditionsSection12Title =>
+      'विज्ञापन और तीसरे पक्ष की सेवाएँ';
 
   @override
   String get termsConditionsSection12Paragraph1 =>
-      'Statusly may interact with or rely on functionality provided by third-party applications or services, including Android system functionality.';
+      'Statusly Android, Google Play, होस्टिंग प्रदाताओं, VTpass, संबंधित मोबाइल नेटवर्क, Google AdMob और Google UMP का उपयोग करता है या उनके साथ काम करता है। रिवॉर्ड की उपलब्धता से अलग, लागू गोपनीयता विकल्पों और आवश्यकताओं के अनुसार विभिन्न देशों में विज्ञापन दिखाए जा सकते हैं। रिवॉर्ड डेटा पैक नेटवर्क के अनुसार अलग हो सकते हैं और प्रदाता वैधता, गंतव्य या नेटवर्क से जुड़े प्रतिबंध लागू कर सकते हैं।';
 
   @override
   String get termsConditionsSection12Paragraph2 =>
-      'Third-party applications and services are governed by their own terms and policies. Statusly is not responsible for the availability, content, policies, or practices of third-party services.';
+      'विज्ञापन दिखने का अर्थ यह नहीं है कि Statusly संबंधित उत्पाद, सेवा या विज्ञापनदाता का समर्थन करता है। विज्ञापन से खुलने वाली वेबसाइटों और अन्य तीसरे पक्ष की सेवाओं की अपनी शर्तें और गोपनीयता नीतियाँ होती हैं; जानकारी देने या खरीदारी करने से पहले उन्हें पढ़ें। उनकी रुकावटें या प्रतिबंध उपलब्धता और डिलीवरी को प्रभावित कर सकते हैं। अनसुलझे रिवॉर्ड दावों के लिए Statusly सहायता से संपर्क करें। तीसरे पक्ष की भागीदारी ऐसे दायित्वों या उपभोक्ता अधिकारों को समाप्त नहीं करती जिन्हें कानून के अनुसार हटाया नहीं जा सकता।';
 
   @override
-  String get termsConditionsSection13Title => 'Intellectual Property';
+  String get termsConditionsSection13Title => 'बौद्धिक संपदा';
 
   @override
   String get termsConditionsSection13Paragraph1 =>
-      'Unless otherwise stated, the original software, design, branding, interface, graphics, text, and other original materials that make up Statusly are protected by applicable intellectual property laws.';
+      'जब तक अन्यथा न बताया गया हो, Statusly का मूल सॉफ़्टवेयर, डिज़ाइन, ब्रांडिंग, इंटरफ़ेस, ग्राफ़िक्स, टेक्स्ट और अन्य मूल सामग्री लागू बौद्धिक संपदा कानूनों से सुरक्षित हैं।';
 
   @override
   String get termsConditionsSection13Paragraph2 =>
-      'You may not reproduce, modify, distribute, sell, sublicense, or commercially exploit the App or its original components except where expressly permitted by applicable law or by the applicable rights holder.';
+      'ऐप या उसके मूल हिस्सों को कॉपी, बदलना, वितरित करना, बेचना, उप-लाइसेंस देना या व्यावसायिक रूप से उपयोग करना अनुमत नहीं है, सिवाय जहाँ लागू कानून या संबंधित अधिकारधारक अनुमति दे। इससे आपकी अपनी सामग्री पर पहले से मौजूद अधिकार सीमित नहीं होते।';
 
   @override
-  String get termsConditionsSection14Title => 'No Warranty';
+  String get termsConditionsSection14Title => 'सेवा की उपलब्धता और बदलाव';
 
   @override
   String get termsConditionsSection14Paragraph1 =>
-      'To the maximum extent permitted by applicable law, Statusly is provided on an \"as is\" and \"as available\" basis.';
+      'लागू कानून द्वारा अनुमत सीमा तक, Statusly “जैसा है” और “जैसा उपलब्ध है” के आधार पर दिया जाता है। रुकावटें, त्रुटियाँ, देरी या संगतता की समस्याएँ हो सकती हैं।';
 
   @override
   String get termsConditionsSection14Paragraph2 =>
-      'We do not guarantee that the App will always be available, error-free, secure, compatible with every Android device, or capable of accessing every type of WhatsApp status media.';
+      'Android या WhatsApp अपडेट, डिवाइस सेटिंग्स, स्टोरेज की सीमाएँ, कनेक्शन, होस्टिंग में रुकावटें और प्रदाताओं के बदलाव कार्यक्षमता को प्रभावित कर सकते हैं। तकनीकी, परिचालन, सुरक्षा या कानूनी कारणों से हम सुविधाएँ और भविष्य के ऑफ़र बदल, रोक या बंद कर सकते हैं।';
 
   @override
   String get termsConditionsSection14Paragraph3 =>
-      'We do not guarantee that every status photo or video will be successfully detected, displayed, previewed, or saved.';
+      'मौजूदा प्रतिभागियों के दायित्वों या अर्जित रिवॉर्ड को प्रभावित करने वाले महत्वपूर्ण बदलाव बताए जाने चाहिए और लागू कानून के अनुसार निष्पक्ष तरीके से संभाले जाने चाहिए। सामान्य उपलब्धता संबंधी सीमाएँ वैध रूप से अर्जित रिवॉर्ड अपने-आप रद्द नहीं करतीं। पात्रता या डिलीवरी के अनसुलझे मुद्दों के लिए सहायता से संपर्क करें।';
 
   @override
-  String get termsConditionsSection15Title => 'Limitation of Liability';
+  String get termsConditionsSection15Title => 'दायित्व की सीमा';
 
   @override
   String get termsConditionsSection15Paragraph1 =>
-      'To the maximum extent permitted by applicable law, we shall not be responsible for indirect, incidental, special, consequential, or punitive damages arising from or related to your use of Statusly.';
+      'लागू कानून द्वारा अनुमत सीमा तक, Statusly के उपयोग से उत्पन्न अप्रत्यक्ष, आकस्मिक, विशेष या परिणामी नुकसान के लिए हम उत्तरदायी नहीं हैं।';
 
   @override
   String get termsConditionsSection15Paragraph2 =>
-      'This may include, where permitted by law, loss of files, loss of data, device issues, loss of profits, interruption of service, or problems caused by third-party applications or services.';
+      'जहाँ कानून अनुमति देता है, इसमें फ़ाइलों, डेटा या मुनाफ़े की हानि, या डिवाइस, कनेक्शन और तीसरे पक्ष की सेवाओं से हुई रुकावटें शामिल हो सकती हैं। ये सीमाएँ किसी वैध रिवॉर्ड दावे पर लागू विशेष दायित्वों को समाप्त नहीं करतीं।';
 
   @override
   String get termsConditionsSection15Paragraph3 =>
-      'Nothing in these Terms is intended to exclude or limit liability that cannot lawfully be excluded or limited under applicable law.';
+      'इन शर्तों का कोई हिस्सा ऐसे दायित्व, उपाय या उपभोक्ता अधिकार को हटाता या सीमित नहीं करता जिसे कानून के अनुसार हटाया या सीमित नहीं किया जा सकता।';
 
   @override
-  String get termsConditionsSection16Title => 'Termination';
+  String get termsConditionsSection16Title =>
+      'प्रतिबंध, समीक्षा और उपयोग बंद करना';
 
   @override
   String get termsConditionsSection16Paragraph1 =>
-      'You may stop using Statusly at any time by uninstalling the App from your device.';
+      'आप किसी भी समय Statusly का उपयोग बंद कर सकते हैं। ऐप अनइंस्टॉल करने से सर्वर रिकॉर्ड अपने-आप नहीं हटते, भेजा गया ट्रांज़ैक्शन रद्द नहीं होता और रेफ़रल की पात्रता रीसेट नहीं होती। मौजूदा दावों या डेटा हटाने के अनुरोध के लिए सहायता से संपर्क करें।';
 
   @override
   String get termsConditionsSection16Paragraph2 =>
-      'Access to the App or particular features may also be restricted or discontinued where necessary for security, legal, technical, or operational reasons.';
+      'धोखाधड़ी, दुरुपयोग, सुरक्षा जोखिम या ऑफ़र की शर्तों के उल्लंघन का प्रमाण होने पर हम भागीदारी सीमित कर सकते हैं या संबंधित रिवॉर्ड समीक्षा के लिए रोक सकते हैं। यदि कोई प्रतिबंध या पात्रता का निर्णय गलत लगता है, तो सहायता से संपर्क करें। प्रतिबंध लागू कानून के अनुसार संभाले जाने चाहिए।';
 
   @override
-  String get termsConditionsSection17Title => 'Changes to These Terms';
+  String get termsConditionsSection17Title => 'इन शर्तों में बदलाव';
 
   @override
   String get termsConditionsSection17Paragraph1 =>
-      'These Terms may be updated from time to time.';
+      'सुविधाओं, रिवॉर्ड नियमों, सेवा व्यवस्थाओं या लागू आवश्यकताओं में बदलाव होने पर हम इन शर्तों को अपडेट कर सकते हैं।';
 
   @override
   String get termsConditionsSection17Paragraph2 =>
-      'When changes are made, the \"Last updated\" date at the top of this page will be updated.';
+      'शर्तें बदलने पर हम ऊपर दिया दिनांक अपडेट करेंगे और जहाँ आवश्यक होगा, अतिरिक्त सूचना देंगे या आपकी सहमति लेंगे।';
 
   @override
   String get termsConditionsSection17Paragraph3 =>
-      'Your continued use of Statusly after updated Terms become available means that you accept the updated Terms to the extent permitted by applicable law.';
+      'बदलाव लागू कानून और आवश्यक सूचना के अनुसार लागू होंगे। वे मौजूदा अधिकार अपने-आप समाप्त नहीं करते और पहले से पूरी की गई रिवॉर्ड आवश्यकताओं में अनुचित पिछली तारीख से बदलाव की अनुमति नहीं देते।';
 
   @override
-  String get termsConditionsSection18Title => 'Governing Law';
+  String get termsConditionsSection18Title => 'लागू कानून और उपभोक्ता अधिकार';
 
   @override
   String get termsConditionsSection18Paragraph1 =>
-      'These Terms shall be governed by and interpreted in accordance with applicable law, without regard to conflict-of-law principles, except where applicable law requires otherwise.';
+      'ये शर्तें लागू कानून के अधीन हैं, जिनमें सेवाओं और उनके उपयोग पर लागू अनिवार्य कानून शामिल हैं।';
 
   @override
   String get termsConditionsSection18Paragraph2 =>
-      'Nothing in these Terms removes or limits any rights that you may have under mandatory consumer protection laws applicable to you.';
+      'इन शर्तों का कोई हिस्सा अनिवार्य उपभोक्ता संरक्षण कानूनों या अन्य लागू कानूनी आवश्यकताओं से मिलने वाले अधिकारों या उपायों को समाप्त नहीं करता।';
 
   @override
-  String get termsConditionsSection19Title => 'Contact';
+  String get termsConditionsSection19Title => 'संपर्क और रिवॉर्ड सहायता';
 
   @override
   String get termsConditionsSection19Paragraph1 =>
-      'If you have questions about these Terms & Conditions or Statusly, please contact:';
+      'इन शर्तों, पात्रता, टास्क की प्रगति, रिवॉर्ड डिलीवरी या समीक्षा के निर्णय के बारे में प्रश्नों के लिए नीचे दिए विवरण से संपर्क करें। उपलब्ध होने पर संबंधित ऑफ़र और रिवॉर्ड या ट्रांज़ैक्शन संदर्भ शामिल करें। पासवर्ड या प्रमाणीकरण टोकन न भेजें।';
 
   @override
   String get termsConditionsContactName => 'Iszy_Man';
@@ -895,11 +909,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get termsConditionsCopyright =>
-      '© 2026 Iszy_Man. All rights reserved.';
+      '© 2026 Iszy_Man. सर्वाधिकार सुरक्षित।';
 
   @override
   String get termsConditionsFooterDisclaimer =>
-      'Statusly is an independent application and is not affiliated with WhatsApp or Meta Platforms, Inc.';
+      'Statusly एक स्वतंत्र ऐप है। इसकी सेवाओं और रिवॉर्ड ऑफ़र का WhatsApp या Meta Platforms, Inc. से कोई संबंध नहीं है।';
 
   @override
   String get status => 'स्टेटस';

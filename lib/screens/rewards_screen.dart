@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../services/rewards_api_service.dart';
-import '../theme/app_theme.dart';
 import 'campaign_progress_screen.dart';
 import 'earned_rewards_screen.dart';
 import 'reward_history_screen.dart';
@@ -14,7 +13,17 @@ class RewardsScreen extends StatefulWidget {
 }
 
 class _RewardsScreenState extends State<RewardsScreen> {
+  static const _background = Color(0xFFF1F7F3);
+  static const _ink = Color(0xFF102C24);
+  static const _muted = Color(0xFF47665C);
+  static const _green = Color(0xFF09634B);
+  static const _forest = Color(0xFF063D31);
+  static const _mint = Color(0xFFDBF2E7);
+  static const _border = Color(0xFFDCE9E2);
+  static const _lime = Color(0xFFD9F591);
+
   final RewardsApiService _api = RewardsApiService();
+  final GlobalKey _tasksSectionKey = GlobalKey();
 
   late Future<Map<String, dynamic>> _dataFuture;
 
@@ -37,21 +46,19 @@ class _RewardsScreenState extends State<RewardsScreen> {
   }
 
   Map<String, dynamic> _asMap(dynamic value) {
-    if (value is Map) {
-      return Map<String, dynamic>.from(value);
-    }
-
-    return {};
+    return value is Map ? Map<String, dynamic>.from(value) : {};
   }
 
-  bool _hasValue(dynamic value) {
-    return value != null && value.toString().trim().isNotEmpty;
+  String _text(dynamic value) => value?.toString().trim() ?? '';
+
+  String _textOr(dynamic value, String fallback) {
+    final text = _text(value);
+    return text.isEmpty ? fallback : text;
   }
 
   int _intValue(dynamic value) {
     if (value is num) return value.toInt();
-
-    return int.tryParse(value?.toString() ?? '') ?? 0;
+    return int.tryParse(_text(value)) ?? 0;
   }
 
   String _errorMessage(Object error) {
@@ -61,13 +68,15 @@ class _RewardsScreenState extends State<RewardsScreen> {
   bool _hasSubmittedRedemption(Map<String, dynamic> reward) {
     final redemption = _asMap(reward['redemption']);
 
-    return _hasValue(redemption['id']) ||
-        _hasValue(redemption['redemption_id']) ||
-        _hasValue(redemption['submitted_at']) ||
-        _hasValue(redemption['redeemed_at']) ||
-        _hasValue(redemption['created_at']) ||
-        _hasValue(reward['redemption_id']) ||
-        _hasValue(reward['redeemed_at']);
+    return [
+      redemption['id'],
+      redemption['redemption_id'],
+      redemption['submitted_at'],
+      redemption['redeemed_at'],
+      redemption['created_at'],
+      reward['redemption_id'],
+      reward['redeemed_at'],
+    ].any((value) => _text(value).isNotEmpty);
   }
 
   int _getRewardCount(
@@ -79,19 +88,13 @@ class _RewardsScreenState extends State<RewardsScreen> {
     for (final enrolment in enrolments) {
       for (final progress in _asMapList(enrolment['tasks'])) {
         for (final reward in _asMapList(progress['rewards'])) {
-          final id = reward['reward_id']?.toString().trim() ?? '';
-
+          final id = _text(reward['reward_id']);
           if (id.isEmpty) continue;
 
           final submitted = _hasSubmittedRedemption(reward);
-          final status =
-              reward['status']?.toString().trim().toLowerCase() ?? '';
+          final status = _text(reward['status']).toLowerCase();
 
-          if (earnedOnly) {
-            if (status == 'earned' && !submitted) {
-              ids.add(id);
-            }
-          } else if (submitted) {
+          if (earnedOnly ? status == 'earned' && !submitted : submitted) {
             ids.add(id);
           }
         }
@@ -99,6 +102,36 @@ class _RewardsScreenState extends State<RewardsScreen> {
     }
 
     return ids.length;
+  }
+
+  List<Map<String, dynamic>> _actionableTasks(
+      Map<String, dynamic> enrolment,
+      ) {
+    final campaignStatus = _text(enrolment['campaign_status']).toLowerCase();
+
+    if (campaignStatus.isNotEmpty &&
+        campaignStatus != 'active' &&
+        campaignStatus != 'paused') {
+      return [];
+    }
+
+    return _asMapList(enrolment['tasks']).where((progress) {
+      final task = _asMap(progress['task']);
+      final target = _intValue(task['target_count']);
+      final cycleStatus = _text(progress['cycle_status']).toLowerCase();
+      final count = _intValue(
+        progress['cycle_progress_count'] ?? progress['progress_count'],
+      );
+
+      if (target < 1 || count >= target) return false;
+
+      if (cycleStatus.isNotEmpty) {
+        return cycleStatus == 'started' || cycleStatus == 'available';
+      }
+
+      // Older enrolment responses may only have a completion timestamp.
+      return _text(progress['completed_at']).isEmpty;
+    }).toList();
   }
 
   Future<Map<String, dynamic>> _loadData() async {
@@ -110,7 +143,6 @@ class _RewardsScreenState extends State<RewardsScreen> {
 
     final profile = _asMap(results[0]);
     final device = _asMap(profile['device']);
-
     _referralCode = device['referral_code']?.toString();
 
     return {
@@ -136,9 +168,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
     }
   }
 
-  Future<void> _openCampaignProgress(
-      Map<String, dynamic> enrolment,
-      ) async {
+  Future<void> _openCampaignProgress(Map<String, dynamic> enrolment) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => CampaignProgressScreen(
@@ -148,9 +178,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
       ),
     );
 
-    if (mounted) {
-      await _refresh();
-    }
+    if (mounted) await _refresh();
   }
 
   Future<void> _openEarnedRewards() async {
@@ -160,9 +188,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
       ),
     );
 
-    if (mounted) {
-      await _refresh();
-    }
+    if (mounted) await _refresh();
   }
 
   Future<void> _openRewardHistory(
@@ -170,15 +196,11 @@ class _RewardsScreenState extends State<RewardsScreen> {
       ) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => RewardHistoryScreen(
-          enrolments: enrolments,
-        ),
+        builder: (_) => RewardHistoryScreen(enrolments: enrolments),
       ),
     );
 
-    if (mounted) {
-      await _refresh();
-    }
+    if (mounted) await _refresh();
   }
 
   Future<void> _joinCampaign(String campaignCode) async {
@@ -190,7 +212,6 @@ class _RewardsScreenState extends State<RewardsScreen> {
 
     try {
       await _api.joinCampaign(campaignCode);
-
       final refreshedData = await _loadData();
 
       if (!mounted) return;
@@ -199,18 +220,12 @@ class _RewardsScreenState extends State<RewardsScreen> {
         _dataFuture = Future.value(refreshedData);
       });
 
-      final enrolmentsResponse = _asMap(
-        refreshedData['enrolments'],
-      );
-
-      final enrolments = _asMapList(
-        enrolmentsResponse['enrolments'],
-      );
-
+      final enrolmentsResponse = _asMap(refreshedData['enrolments']);
+      final enrolments = _asMapList(enrolmentsResponse['enrolments']);
       Map<String, dynamic>? joinedEnrolment;
 
       for (final item in enrolments) {
-        if (item['campaign_code']?.toString() == campaignCode) {
+        if (_text(item['campaign_code']) == campaignCode) {
           joinedEnrolment = item;
           break;
         }
@@ -220,8 +235,8 @@ class _RewardsScreenState extends State<RewardsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-                'You joined the reward offer, but your progress could not be loaded. '
-                    'Please refresh and try again.',
+              'You joined the reward offer, but your progress could not be '
+                  'loaded. Please refresh and try again.',
             ),
           ),
         );
@@ -248,11 +263,30 @@ class _RewardsScreenState extends State<RewardsScreen> {
     }
   }
 
+  void _scrollToTasks() {
+    final sectionContext = _tasksSectionKey.currentContext;
+    if (sectionContext == null) return;
+
+    Scrollable.ensureVisible(
+      sectionContext,
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOut,
+      alignment: 0.05,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: _background,
       appBar: AppBar(
-        title: const Text('Rewards'),
+        backgroundColor: _background,
+        foregroundColor: _ink,
+        surfaceTintColor: Colors.transparent,
+        title: const Text(
+          'Rewards',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
         actions: [
           IconButton(
             tooltip: 'Refresh rewards',
@@ -264,132 +298,118 @@ class _RewardsScreenState extends State<RewardsScreen> {
       body: FutureBuilder<Map<String, dynamic>>(
         future: _dataFuture,
         builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+          if (snapshot.connectionState == ConnectionState.waiting &&
+              !snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (snapshot.hasError) {
-            return _buildErrorState(snapshot.error!);
+            return _buildErrorState();
           }
 
           final data = snapshot.data ?? {};
-
           final campaignsResponse = _asMap(data['campaigns']);
           final enrolmentsResponse = _asMap(data['enrolments']);
+          final campaigns = _asMapList(campaignsResponse['campaigns']);
+          final enrolments = _asMapList(enrolmentsResponse['enrolments']);
 
-          final campaigns = _asMapList(
-            campaignsResponse['campaigns'],
-          );
+          final joinedCodes = enrolments
+              .map((enrolment) => _text(enrolment['campaign_code']))
+              .where((code) => code.isNotEmpty)
+              .toSet();
 
-          final enrolments = _asMapList(
-            enrolmentsResponse['enrolments'],
-          );
+          final offers = campaigns.where((campaign) {
+            final code = _text(campaign['code']);
+            return code.isEmpty || !joinedCodes.contains(code);
+          }).toList();
 
-          final enrolmentsByCode = <String, Map<String, dynamic>>{};
+          final inProgress = <
+              ({
+              Map<String, dynamic> enrolment,
+              List<Map<String, dynamic>> tasks,
+              })
+          >[];
+          final otherJoined = <Map<String, dynamic>>[];
 
           for (final enrolment in enrolments) {
-            final code =
-                enrolment['campaign_code']?.toString() ?? '';
+            final tasks = _actionableTasks(enrolment);
 
-            if (code.isNotEmpty) {
-              enrolmentsByCode[code] = enrolment;
+            if (tasks.isEmpty) {
+              otherJoined.add(enrolment);
+            } else {
+              inProgress.add((enrolment: enrolment, tasks: tasks));
             }
           }
 
-          final earnedCount = _getRewardCount(
-            enrolments,
-            earnedOnly: true,
-          );
-
-          final historyCount = _getRewardCount(
-            enrolments,
-            earnedOnly: false,
-          );
+          final earnedCount = _getRewardCount(enrolments, earnedOnly: true);
+          final historyCount = _getRewardCount(enrolments, earnedOnly: false);
+          final hasCampaignInProgress = inProgress.isNotEmpty;
+          final hasTasksBelow = hasCampaignInProgress || offers.isNotEmpty;
 
           return RefreshIndicator(
             onRefresh: _refresh,
-            child: ListView(
+            child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 48),
-              children: [
-                _buildBanner(),
-
-                const SizedBox(height: 26),
-
-                // Available campaigns.
-                Row(
-                  children: [
-                    const Expanded(
-                      child: Text(
-                        'Available reward offers',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 70),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 560),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildEarnedCard(
+                        earnedCount: earnedCount,
+                        hasTasksBelow: hasTasksBelow,
+                      ),
+                      const SizedBox(height: 24),
+                      SizedBox(
+                        key: _tasksSectionKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (hasCampaignInProgress) ...[
+                              _sectionTitle('In progress'),
+                              const SizedBox(height: 10),
+                              for (final item in inProgress)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 12),
+                                  child: _buildProgressCard(
+                                    item.enrolment,
+                                    item.tasks,
+                                  ),
+                                ),
+                            ],
+                            if (offers.isNotEmpty || !hasCampaignInProgress) ...[
+                              if (hasCampaignInProgress)
+                                const SizedBox(height: 12),
+                              _sectionTitle(
+                                hasCampaignInProgress
+                                    ? 'More ways to earn'
+                                    : 'Available offers',
+                              ),
+                              const SizedBox(height: 10),
+                              if (offers.isEmpty)
+                                _buildEmptyCard()
+                              else
+                                for (final campaign in offers)
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 12),
+                                    child: _buildOfferCard(campaign),
+                                  ),
+                            ],
+                          ],
                         ),
                       ),
-                    ),
-                    Text(
-                      '${campaigns.length}',
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
+                      if (otherJoined.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        _buildJoinedCampaigns(otherJoined),
+                      ],
+                      const SizedBox(height: 12),
+                      _buildHistoryLink(enrolments, historyCount),
+                    ],
+                  ),
                 ),
-
-                const SizedBox(height: 12),
-
-                if (campaigns.isEmpty)
-                  _buildEmptyCard()
-                else
-                  ...campaigns.map((campaign) {
-                    final code = campaign['code']?.toString() ?? '';
-
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 14),
-                      child: _buildCampaignCard(
-                        campaign: campaign,
-                        enrolment: enrolmentsByCode[code],
-                      ),
-                    );
-                  }),
-
-                const SizedBox(height: 24),
-
-                // Earned rewards.
-                _buildNavigationCard(
-                  title: 'Earned Rewards',
-                  subtitle: earnedCount == 0
-                      ? 'Complete tasks to earn rewards.'
-                      : '$earnedCount '
-                      '${earnedCount == 1 ? 'reward' : 'rewards'} '
-                      'waiting to be redeemed.',
-                  action: 'View earned rewards',
-                  icon: Icons.card_giftcard_rounded,
-                  accent: const Color(0xFF7B2FF7),
-                  background: const Color(0xFFEDE4FF),
-                  badgeCount: earnedCount,
-                  onTap: _openEarnedRewards,
-                ),
-
-                const SizedBox(height: 12),
-
-                // Reward history.
-                _buildNavigationCard(
-                  title: 'Reward History',
-                  subtitle: '$historyCount '
-                      '${historyCount == 1 ? 'redemption' : 'redemptions'}. '
-                      'View redemption details and delivery status.',
-                  action: 'View history',
-                  icon: Icons.history_rounded,
-                  accent: const Color(0xFF128C7E),
-                  background: const Color(0xFFE1F5EF),
-                  onTap: () => _openRewardHistory(enrolments),
-                ),
-              ],
+              ),
             ),
           );
         },
@@ -397,221 +417,269 @@ class _RewardsScreenState extends State<RewardsScreen> {
     );
   }
 
-  Widget _buildErrorState(Object error) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.cloud_off_rounded,
-              size: 48,
-              color: AppColors.textSecondary,
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'Could not load your rewards.',
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              _errorMessage(error),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 12,
-              ),
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: _refresh,
-              child: const Text('Try again'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNavigationCard({
-    required String title,
-    required String subtitle,
-    required String action,
-    required IconData icon,
-    required Color accent,
-    required Color background,
-    required VoidCallback onTap,
-    int badgeCount = 0,
+  Widget _buildEarnedCard({
+    required int earnedCount,
+    required bool hasTasksBelow,
   }) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CircleAvatar(
-                radius: 25,
-                backgroundColor: background,
-                child: Icon(
-                  icon,
-                  color: accent,
-                  size: 26,
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            title,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                        if (badgeCount > 0) ...[
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 9,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: accent,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Text(
-                              '$badgeCount',
-                              semanticsLabel:
-                              '$badgeCount rewards available to redeem',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                    const SizedBox(height: 7),
-                    Text(
-                      subtitle,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 13,
-                        height: 1.45,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      action,
-                      style: TextStyle(
-                        color: accent,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.textSecondary,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+    final hasEarnedRewards = earnedCount > 0;
+    final rewardLabel = earnedCount == 1 ? 'reward' : 'rewards';
 
-  Widget _buildBanner() {
-    return Container(
-      padding: const EdgeInsets.all(24),
+    return DecoratedBox(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [
-            Color(0xFF7B2FF7),
-            Color(0xFFF107A3),
-            Color(0xFFFFB800),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(24),
+        color: _forest,
+        borderRadius: BorderRadius.circular(22),
       ),
-      child: const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            Icons.card_giftcard_rounded,
-            color: Colors.white,
-            size: 44,
-          ),
-          SizedBox(height: 16),
-          Text(
-            'Refer friends. Save statuses. Earn data.',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 23,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          SizedBox(height: 8),
-          Text(
-            'Complete tasks to earn mobile data and track your progress.',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              height: 1.5,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCampaignCard({
-    required Map<String, dynamic> campaign,
-    required Map<String, dynamic>? enrolment,
-  }) {
-    final name =
-        campaign['name']?.toString() ?? 'Reward offer';
-
-    final description =
-        campaign['description']?.toString() ?? '';
-
-    final code = campaign['code']?.toString() ?? '';
-    final tasks = _asMapList(campaign['tasks']);
-    final isJoining = _joiningCampaignCode == code;
-
-    return Card(
-      clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const CircleAvatar(
-                  backgroundColor: Color(0xFFEDE4FF),
-                  child: Icon(
-                    Icons.emoji_events_rounded,
-                    color: Color(0xFF7B2FF7),
+                const Icon(
+                  Icons.card_giftcard_rounded,
+                  color: Colors.white,
+                  size: 38,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Earned rewards',
+                        style: TextStyle(
+                          color: _mint,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        hasEarnedRewards ? 'Congrats!' : 'No reward to redeem yet',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          height: 1.15,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      if (hasEarnedRewards) ...[
+                        const SizedBox(height: 10),
+                        Semantics(
+                          label: '$earnedCount $rewardLabel ready to redeem',
+                          excludeSemantics: true,
+                          child: Wrap(
+                            spacing: 9,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              DecoratedBox(
+                                decoration: const ShapeDecoration(
+                                  color: _lime,
+                                  shape: StadiumBorder(),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 11,
+                                    vertical: 5,
+                                  ),
+                                  child: Text.rich(
+                                    TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: '$earnedCount',
+                                          style: const TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w900,
+                                          ),
+                                        ),
+                                        TextSpan(text: ' $rewardLabel'),
+                                      ],
+                                    ),
+                                    style: const TextStyle(
+                                      color: _forest,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const Text(
+                                'ready to redeem',
+                                style: TextStyle(
+                                  color: _mint,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
+                ),
+              ],
+            ),
+            if (hasEarnedRewards || hasTasksBelow) ...[
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: hasEarnedRewards
+                    ? _openEarnedRewards
+                    : _scrollToTasks,
+                style: FilledButton.styleFrom(
+                  foregroundColor: _forest,
+                  backgroundColor: _lime,
+                  minimumSize: const Size(0, 46),
+                  shape: const StadiumBorder(),
+                ),
+                child: Text(
+                  hasEarnedRewards
+                      ? 'View earned rewards'
+                      : 'Complete tasks below',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProgressCard(
+      Map<String, dynamic> enrolment,
+      List<Map<String, dynamic>> tasks,
+      ) {
+    return _surface(
+      Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              _textOr(enrolment['campaign_name'], 'Joined campaign'),
+              style: const TextStyle(
+                color: _ink,
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            for (final progress in tasks) ...[
+              const SizedBox(height: 12),
+              _buildTaskProgress(progress),
+            ],
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(
+                onPressed: () => _openCampaignProgress(enrolment),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: _green,
+                  side: const BorderSide(color: _green),
+                  minimumSize: const Size(0, 48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  textStyle: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                child: const Text('View progress'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTaskProgress(Map<String, dynamic> progress) {
+    final task = _asMap(progress['task']);
+    final target = _intValue(task['target_count']);
+    final count = _intValue(
+      progress['cycle_progress_count'] ?? progress['progress_count'],
+    ).clamp(0, target).toInt();
+    final remaining = target - count;
+    final isReferral = _text(task['type']) == 'referrals';
+    final remainingNote = switch (_text(task['type'])) {
+      'save_media' => 'Save $remaining more ${remaining == 1 ? 'status' : 'statuses'}',
+      'referrals' => '$remaining more qualifying ${remaining == 1 ? 'referral' : 'referrals'} needed',
+      _ => '$remaining more to complete',
+    };
+    final countText = isReferral ? '$count of $target referred' : (
+        _text(task['type']) == 'save_media'
+            ? '$count of $target saved'
+            : '$count of $target completed'
+    );
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _iconTile(
+          isReferral ? Icons.people_alt_rounded : Icons.bookmark_outline,
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _textOr(task['title'], 'Complete task'),
+                style: const TextStyle(
+                  color: _ink,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(remainingNote, style: const TextStyle(color: _muted)),
+              const SizedBox(height: 8),
+              Text(
+                countText,
+                style: const TextStyle(color: _muted, fontSize: 13),
+              ),
+              const SizedBox(height: 6),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(99),
+                child: LinearProgressIndicator(
+                  value: count / target,
+                  minHeight: 7,
+                  backgroundColor: _mint,
+                  color: _green,
+                  semanticsLabel: 'Task progress',
+                  semanticsValue: countText,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildOfferCard(Map<String, dynamic> campaign) {
+    final name = _textOr(campaign['name'], 'Reward offer');
+    final description = _text(campaign['description']);
+    final code = _text(campaign['code']);
+    final tasks = _asMapList(campaign['tasks']);
+    final isJoining = _joiningCampaignCode == code;
+    final hasReferralTask =
+    tasks.any((task) => _text(task['type']) == 'referrals');
+
+    return _surface(
+      Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _iconTile(
+                  hasReferralTask
+                      ? Icons.people_alt_rounded
+                      : Icons.bookmark_outline,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -621,89 +689,58 @@ class _RewardsScreenState extends State<RewardsScreen> {
                       Text(
                         name,
                         style: const TextStyle(
+                          color: _ink,
                           fontSize: 17,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                       if (description.isNotEmpty) ...[
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 5),
                         Text(
                           description,
-                          style: const TextStyle(height: 1.45),
+                          style: const TextStyle(color: _muted, height: 1.35, fontWeight: FontWeight.w600 ),
                         ),
+                      ],
+                      if (tasks.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        for (final task in tasks)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 3),
+                            child: Text(
+                              _offerTaskSummary(task),
+                              style: const TextStyle(color: _muted, height: 1.35),
+                            ),
+                          ),
                       ],
                     ],
                   ),
                 ),
               ],
             ),
-            if (tasks.isNotEmpty) ...[
-              const SizedBox(height: 16),
-              const Text(
-                'Tasks to complete',
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
+            const SizedBox(height: 14),
+            FilledButton(
+              onPressed: code.isEmpty || _joiningCampaignCode != null
+                  ? null
+                  : () => _joinCampaign(code),
+              style: FilledButton.styleFrom(
+                backgroundColor: _green,
+                foregroundColor: Colors.white,
+                minimumSize: const Size(0, 48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
                 ),
+                textStyle: const TextStyle(fontWeight: FontWeight.w800),
               ),
-              const SizedBox(height: 8),
-              ...tasks.map((task) {
-                final title =
-                    task['title']?.toString() ?? 'Complete task';
-
-                final target = _intValue(task['target_count']);
-
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Icon(
-                        Icons.check_circle_outline_rounded,
-                        size: 18,
-                        color: Color(0xFF128C7E),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(title),
-                      ),
-                      if (target > 0) ...[
-                        const SizedBox(width: 8),
-                        Text(
-                          'Target: $target',
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                );
-              }),
-            ],
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: enrolment != null
-                  ? OutlinedButton(
-                onPressed: () => _openCampaignProgress(enrolment),
-                child: const Text('View progress'),
+              child: isJoining
+                  ? const SizedBox(
+                width: 18,
+                height: 18,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  semanticsLabel: 'Joining campaign',
+                ),
               )
-                  : FilledButton(
-                onPressed:
-                code.isEmpty || _joiningCampaignCode != null
-                    ? null
-                    : () => _joinCampaign(code),
-                child: isJoining
-                    ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                  ),
-                )
-                    : const Text('Start earning'),
-              ),
+                  : const Text('Start earning'),
             ),
           ],
         ),
@@ -711,41 +748,153 @@ class _RewardsScreenState extends State<RewardsScreen> {
     );
   }
 
-  Widget _buildEmptyCard() {
-    return const Card(
-      child: Padding(
-        padding: EdgeInsets.all(20),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(
-              Icons.card_giftcard_rounded,
-              size: 30,
-              color: AppColors.textSecondary,
-            ),
-            SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'No reward offers available',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 16,
-                    ),
-                  ),
-                  SizedBox(height: 6),
-                  Text(
-                    'New reward offers will appear here '
-                        'when they are published and active.',
-                    style: TextStyle(height: 1.45),
-                  ),
-                ],
-              ),
-            ),
-          ],
+  String _offerTaskSummary(Map<String, dynamic> task) {
+    final title = _textOr(task['title'], 'Complete task');
+    return 'Target: $title';
+  }
+
+  Widget _buildJoinedCampaigns(List<Map<String, dynamic>> enrolments) {
+    return _surface(
+      ExpansionTile(
+        key: const PageStorageKey<String>('rewards-joined-campaigns'),
+        tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+        shape: const Border(),
+        collapsedShape: const Border(),
+        leading: const Icon(Icons.bookmark_outline, color: _green),
+        title: const Text(
+          'Joined campaigns',
+          style: TextStyle(color: _ink, fontWeight: FontWeight.w800),
         ),
+        children: [
+          for (final enrolment in enrolments)
+            ListTile(
+              title: Text(
+                _textOr(enrolment['campaign_name'], 'Joined campaign'), style: TextStyle(color: Colors.black, fontWeight: FontWeight.w800),
+              ),
+              subtitle: const Text('View progress and task details'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => _openCampaignProgress(enrolment),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHistoryLink(
+      List<Map<String, dynamic>> enrolments,
+      int historyCount,
+      ) {
+    final label = historyCount == 1 ? 'redemption' : 'redemptions';
+
+    return _surface(
+      ListTile(
+        leading: const Icon(Icons.history_rounded, color: _green),
+        title: const Text(
+          'Reward history',
+          style: TextStyle(color: _ink, fontWeight: FontWeight.w800),
+        ),
+        subtitle: Text(
+          historyCount == 0
+              ? 'See delivery updates after you redeem.'
+              : '$historyCount $label · View delivery status',
+          style: const TextStyle(color: _muted),
+        ),
+        trailing: const Icon(Icons.chevron_right_rounded, color: _green),
+        onTap: () => _openRewardHistory(enrolments),
+      ),
+    );
+  }
+
+  Widget _buildEmptyCard() {
+    return _surface(
+      const ListTile(
+        leading: Icon(Icons.card_giftcard_rounded, color: _green),
+        title: Text('No offers available right now'),
+        subtitle: Text('New offers will appear here when they open.'),
+      ),
+    );
+  }
+
+  Widget _buildErrorState() {
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 70),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 360),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.cloud_off_rounded, size: 46, color: _green),
+              const SizedBox(height: 18),
+              const Text(
+                'Rewards temporarily unavailable',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: _ink,
+                  fontSize: 21,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                'We couldn’t load your rewards. Check your internet '
+                    'connection or try again shortly.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: _muted, height: 1.45),
+              ),
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                onPressed: _refresh,
+                icon: const Icon(Icons.refresh_rounded),
+                label: const Text('Try again'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: const Text('Go back'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _sectionTitle(String title) {
+    return Semantics(
+      header: true,
+      child: Text(
+        title,
+        style: const TextStyle(
+          color: _ink,
+          fontSize: 21,
+          fontWeight: FontWeight.w900,
+        ),
+      ),
+    );
+  }
+
+  Widget _surface(Widget child) {
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: _border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: child,
+    );
+  }
+
+  Widget _iconTile(IconData icon) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: _mint,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: SizedBox(
+        width: 42,
+        height: 42,
+        child: Icon(icon, color: _green, size: 23),
       ),
     );
   }

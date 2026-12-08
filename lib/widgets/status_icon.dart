@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 class StatusIcon extends StatelessWidget {
@@ -11,86 +13,100 @@ class StatusIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 28,
-      height: 28,
+      width: 36,
+      height: 36,
       child: CustomPaint(
-        painter: _StatusIconPainter(),
+        painter: _StatusIconPainter(
+          color: IconTheme.of(context).color ?? Colors.white,
+        ),
       ),
     );
   }
 }
 
 class _StatusIconPainter extends CustomPainter {
+  final Color color;
+
+  const _StatusIconPainter({
+    required this.color,
+  });
+
   @override
-  void paint(
-      Canvas canvas,
-      Size size,
-      ) {
-    final paint = Paint()
-      ..color = Colors.white
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 36, size.height / 36);
+
+    final stroke = Paint()
+      ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.2
-      ..strokeCap = StrokeCap.round;
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..isAntiAlias = true;
 
-    final center = Offset(
-      size.width / 2,
-      size.height / 2,
-    );
+    final fill = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
 
-    final outerRadius =
-        size.width * 0.40;
+    const center = Offset(18, 18);
+    const radius = 12.5;
 
     final outerRect = Rect.fromCircle(
       center: center,
-      radius: outerRadius,
+      radius: radius,
     );
 
+    double radians(double degrees) => degrees * math.pi / 180;
+
+    // Solid centre.
+    canvas.drawCircle(center, 7, fill);
+
+    // Top segment.
     canvas.drawArc(
       outerRect,
-      -2.75,
-      1.35,
+      radians(-112),
+      radians(42),
       false,
-      paint,
+      stroke,
     );
 
+    // Right segment.
     canvas.drawArc(
       outerRect,
-      -1.05,
-      1.30,
+      radians(-43),
+      radians(78),
       false,
-      paint,
+      stroke,
     );
 
-    canvas.drawArc(
-      outerRect,
-      0.65,
-      1.35,
-      false,
-      paint,
-    );
+    // Lower-left outline with a chat tail.
+    final bubble = Path()
+      ..arcTo(
+        outerRect,
+        radians(58),
+        radians(58),
+        true,
+      )
+      ..lineTo(6, 29.5)
+      ..lineTo(
+        center.dx + radius * math.cos(radians(151)),
+        center.dy + radius * math.sin(radians(151)),
+      )
+      ..arcTo(
+        outerRect,
+        radians(151),
+        radians(59),
+        false,
+      );
 
-    canvas.drawArc(
-      outerRect,
-      2.35,
-      1.20,
-      false,
-      paint,
-    );
+    canvas.drawPath(bubble, stroke);
 
-    final innerRadius =
-        size.width * 0.19;
-
-    canvas.drawCircle(
-      center,
-      innerRadius,
-      paint,
-    );
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(
-      covariant _StatusIconPainter oldDelegate,
-      ) {
-    return false;
+  bool shouldRepaint(covariant _StatusIconPainter oldDelegate) {
+    return oldDelegate.color != color;
   }
 }

@@ -3,10 +3,11 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
+import '../config/app_features.dart';
 
 class RewardsApiService {
   // Existing USB-connected Laravel API configuration.
-  static const String _baseUrl = 'http://127.0.0.1:8000/api';
+  static const String _baseUrl = 'https://statusly-api.savetikvideo.com/api';
 
   static const MethodChannel _channel = MethodChannel(
     'com.iszyman.statusly/status',
@@ -25,12 +26,138 @@ class RewardsApiService {
   static Future<String>? _registrationFuture;
   static String? _sessionToken;
 
+
+
+  static Future<Map<String, dynamic>>? _availabilityFuture;
+  static Map<String, dynamic>? _cachedAvailability;
+  static DateTime? _availabilityCheckedAt;
+
+  static const Duration _availabilityCacheDuration =
+  Duration(minutes: 5);
+
+
+  void _requireRewardsEnabled() {
+    if (!AppFeatures.rewardsEnabled) {
+      throw StateError(
+        'Rewards are disabled in this app version.',
+      );
+    }
+  }
+
   /// Captures installation attribution and registers the device.
   ///
   /// Call during app startup with appropriate error handling.
   /// Authenticated requests also initialize automatically.
+  /// Checks country availability before registering a rewards device.
   Future<void> initialize() async {
+    if (!AppFeatures.rewardsEnabled) return;
+
+    if (!await isRewardsAvailable()) return;
+
     await _getValidToken();
+  }
+
+
+  /// Calls the public endpoint without device registration.
+  ///
+  /// Failed requests are not cached as a country decision.
+  Future<Map<String, dynamic>> getRewardsAvailability({
+    bool forceRefresh = false,
+  }) async {
+    if (!AppFeatures.rewardsEnabled) {
+      return <String, dynamic>{
+        'rewards_available': false,
+        'reason': 'rewards_disabled',
+      };
+    }
+
+    final pending = _availabilityFuture;
+
+    if (pending != null) {
+      return pending;
+    }
+
+    final cached = _cachedAvailability;
+    final checkedAt = _availabilityCheckedAt;
+
+    if (!forceRefresh &&
+        cached != null &&
+        checkedAt != null &&
+        DateTime.now().difference(checkedAt) <
+            _availabilityCacheDuration) {
+      return Map<String, dynamic>.from(cached);
+    }
+
+    final future = _fetchRewardsAvailability();
+    _availabilityFuture = future;
+
+    try {
+      return await future;
+    } finally {
+      if (identical(_availabilityFuture, future)) {
+        _availabilityFuture = null;
+      }
+    }
+  }
+
+  Future<Map<String, dynamic>> _fetchRewardsAvailability() async {
+    final response = await http.get(
+      Uri.parse('$_baseUrl/rewards/availability'),
+      headers: {
+        'Accept': 'application/json',
+      },
+    ).timeout(_requestTimeout);
+
+    final data = _decodeResponse(response);
+
+    if (data['rewards_available'] is! bool) {
+      throw Exception(
+        'The rewards API returned invalid availability information.',
+      );
+    }
+
+    // Unknown country is temporary, so allow the next call to retry.
+    if (data['reason'] != 'country_unavailable') {
+      _cachedAvailability = Map<String, dynamic>.from(data);
+      _availabilityCheckedAt = DateTime.now();
+    } else {
+      _cachedAvailability = null;
+      _availabilityCheckedAt = null;
+    }
+
+    return data;
+  }
+
+  Future<bool> isRewardsAvailable({
+    bool forceRefresh = false,
+  }) async {
+    final availability = await getRewardsAvailability(
+      forceRefresh: forceRefresh,
+    );
+
+    return availability['rewards_available'] == true;
+  }
+
+  Future<void> _requireRewardsAvailability() async {
+    _requireRewardsEnabled();
+    final availability = await getRewardsAvailability();
+
+    if (availability['rewards_available'] == true) return;
+
+    throw Exception(
+      availability['reason'] == 'country_unavailable'
+          ? 'We could not verify rewards availability. Please try again.'
+          : 'Reward offers are currently available only in Nigeria.',
+    );
+  }
+
+
+  /// Controls the Settings entry without registering new devices
+  /// outside eligible countries.
+  Future<String> getRewardsEntryMode() async {
+    final available = await isRewardsAvailable();
+
+    return available ? 'offers' : 'hidden';
   }
 
   /// Retrieves the stable Android ID through the native channel.
@@ -100,11 +227,32 @@ class RewardsApiService {
   /// service. Qualifying saves and referral credit remain backend
   /// responsibilities.
   Future<String> _performRegistration() async {
-    final referralCode = await _getInstallReferralCode();
+
+    _requireRewardsEnabled();
+
+    final availability = await getRewardsAvailability();
+    final available = availability['rewards_available'] == true;
+
+    if (!available) {
+      final previousToken = await _secureStorage.read(
+        key: _tokenKey,
+      );
+
+      if (previousToken == null || previousToken.isEmpty) {
+        throw Exception(
+          'Reward offers are currently available only in Nigeria.',
+        );
+      }
+    }
+
+    // Existing users outside Nigeria can refresh authentication
+    // without reading or submitting installation attribution.
+    final referralCode =
+    available ? await _getInstallReferralCode() : null;
+
     final androidId = await _getAndroidId();
 
-    final response = await http
-        .post(
+    final response = await http.post(
       Uri.parse('$_baseUrl/rewards/devices/register'),
       headers: {
         'Accept': 'application/json',
@@ -114,8 +262,7 @@ class RewardsApiService {
         'android_id': androidId,
         'install_referral_code': ?referralCode,
       }),
-    )
-        .timeout(_requestTimeout);
+    ).timeout(_requestTimeout);
 
     final data = _decodeResponse(response);
     final token = data['token'];
@@ -177,6 +324,7 @@ class RewardsApiService {
   Future<http.Response> _authenticatedRequest(
       Future<http.Response> Function(String token) request,
       ) async {
+    _requireRewardsEnabled();
     var token = await _getValidToken();
     var response = await request(token);
 
@@ -224,6 +372,15 @@ class RewardsApiService {
 
   /// Loads active campaigns published by the Laravel admin.
   Future<Map<String, dynamic>> getCampaigns() async {
+    if (!await isRewardsAvailable()) {
+      return {
+        'campaigns': <Map<String, dynamic>>[],
+        'saved_announcements': <Map<String, dynamic>>[],
+        'current_page': 1,
+        'last_page': 1,
+        'rewards_available': false,
+      };
+    }
     final response = await _authenticatedRequest(
           (token) => http
           .get(
@@ -254,6 +411,7 @@ class RewardsApiService {
   Future<Map<String, dynamic>> joinCampaign(
       String campaignCode,
       ) async {
+    await _requireRewardsAvailability();
     final encodedCode = Uri.encodeComponent(campaignCode);
 
     final response = await _authenticatedRequest(
@@ -280,6 +438,16 @@ class RewardsApiService {
     required String source,
     required int sizeBytes,
   }) async {
+    if (!await isRewardsAvailable()) {
+      return {
+        'accepted': false,
+        'duplicate': false,
+        'skipped': true,
+        'reason': 'rewards_unavailable',
+        'credited_tasks': <dynamic>[],
+        'earned_rewards': <dynamic>[],
+      };
+    }
     final response = await _authenticatedRequest(
           (token) => http
           .post(

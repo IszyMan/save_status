@@ -8,421 +8,414 @@
   "statuses": "Estados",
   "saved": "Guardados",
   "settings": "Configuración",
-    "language": "Idioma",
-    "generalSettings": "Configuración general",
-    "manageWhatsAppStatusSources": "Administra tus fuentes de estados de WhatsApp.",
-    "openWhatsApp": "Abrir WhatsApp",
-    "returnDirectlyToWhatsApp": "Volver directamente a WhatsApp",
-    "howToUseStatusly": "Cómo usar Statusly",
-    "learnHowToViewAndSaveStatuses": "Aprende a ver y guardar estados",
-    "privacyPolicy": "Política de privacidad",
-    "learnHowStatuslyHandlesInformation": "Conoce cómo Statusly gestiona tu información",
-    "termsAndConditions": "Términos y condiciones",
-    "readTermsForUsingStatusly": "Lee los términos para usar Statusly",
-    "contactSupport": "Contactar con soporte",
-    "getHelpWithStatusly": "Obtén ayuda con Statusly",
-    "statusAccessIsConfigured": "El acceso a los estados está configurado",
-    "statusFolderNeedsConfiguration": "Es necesario configurar la carpeta de estados",
-    "noEmailAppFound": "No se encontró ninguna aplicación de correo en este dispositivo.",
-    "unableToOpenEmail": "No se pudo abrir tu aplicación de correo.",
-    "onboardingDescription": "Guarda fotos y vídeos de los estados de WhatsApp.",
-    "getStarted": "Comenzar",
-    "byContinuingYouAcknowledgeOur": "Al continuar, reconoces nuestra",
-    "and": "y",
-    "saveStatus": "Guardar estado",
-    "savePhotosAndVideosFromWhatsAppStatuses": "Guarda fotos y vídeos de tus estados de WhatsApp.",
-    "statusAccessIsReady": "El acceso a los estados está listo",
-    "setUpStatusAccess": "Configurar el acceso a los estados",
-    "whatsappNotFound": "WhatsApp no encontrado",
-    "installWhatsAppOrBusinessToUseStatusly": "Instala WhatsApp o WhatsApp Business para usar Statusly.",
-    "noVideosFound": "No se encontraron vídeos",
-    "noImagesFound": "No se encontraron imágenes",
-    "videoStatusesWillAppearHere": "Los estados de vídeo aparecerán aquí.",
-    "imageStatusesWillAppearHere": "Los estados de imagen aparecerán aquí.",
-    "noSavedVideos": "No hay vídeos guardados",
-    "noSavedImages": "No hay imágenes guardadas",
-    "videosYouSaveWillAppearHere": "Los vídeos que guardes aparecerán aquí.",
-    "imagesYouSaveWillAppearHere": "Las imágenes que guardes aparecerán aquí.",
-    "howToSaveAStatus": "Cómo guardar un estado",
-    "viewAStatusOn": "Ver un estado en {sourceName}",
-    "@viewAStatusOn": {
-      "placeholders": {
-        "sourceName": {}
+  "language": "Idioma",
+  "generalSettings": "Configuración general",
+  "manageWhatsAppStatusSources": "Administra tus preferencias y la configuración de la aplicación.",
+  "openWhatsApp": "Abrir WhatsApp",
+  "returnDirectlyToWhatsApp": "Volver directamente a WhatsApp",
+  "howToUseStatusly": "Cómo usar Statusly",
+  "learnHowToViewAndSaveStatuses": "Aprende a ver y guardar estados",
+  "privacyPolicy": "Política de privacidad",
+  "learnHowStatuslyHandlesInformation": "Conoce cómo Statusly gestiona tu información",
+  "termsAndConditions": "Términos y condiciones",
+  "readTermsForUsingStatusly": "Lee los términos para usar Statusly",
+  "contactSupport": "Contactar con soporte",
+  "getHelpWithStatusly": "Obtén ayuda con Statusly",
+  "statusAccessIsConfigured": "El acceso a los estados está configurado",
+  "statusFolderNeedsConfiguration": "Es necesario configurar la carpeta de estados",
+  "noEmailAppFound": "No se encontró ninguna aplicación de correo en este dispositivo.",
+  "unableToOpenEmail": "No se pudo abrir tu aplicación de correo.",
+  "onboardingDescription": "Guarda fotos y vídeos de los estados de WhatsApp.",
+  "getStarted": "Comenzar",
+  "byContinuingYouAcknowledgeOur": "Al continuar, reconoces nuestra",
+  "and": "y",
+  "saveStatus": "Guardar estado",
+  "savePhotosAndVideosFromWhatsAppStatuses": "Guarda fotos y vídeos de tus estados de WhatsApp.",
+  "statusAccessIsReady": "El acceso a los estados está listo",
+  "setUpStatusAccess": "Configurar el acceso a los estados",
+  "whatsappNotFound": "WhatsApp no encontrado",
+  "installWhatsAppOrBusinessToUseStatusly": "Instala WhatsApp o WhatsApp Business para usar Statusly.",
+  "noVideosFound": "No se encontraron vídeos",
+  "noImagesFound": "No se encontraron imágenes",
+  "videoStatusesWillAppearHere": "Los estados de vídeo aparecerán aquí.",
+  "imageStatusesWillAppearHere": "Los estados de imagen aparecerán aquí.",
+  "noSavedVideos": "No hay vídeos guardados",
+  "noSavedImages": "No hay imágenes guardadas",
+  "videosYouSaveWillAppearHere": "Los vídeos que guardes aparecerán aquí.",
+  "imagesYouSaveWillAppearHere": "Las imágenes que guardes aparecerán aquí.",
+  "howToSaveAStatus": "Cómo guardar un estado",
+  "viewAStatusOn": "Ver un estado en {sourceName}",
+  "@viewAStatusOn": {
+    "placeholders": {
+      "sourceName": {}
+    }
+  },
+  "openSaveStatusly": "Abrir Save Statusly",
+  "returnToSaveStatuslyAfterViewing": "Vuelve a Save Statusly después de ver el estado.",
+  "saveOrDownloadTheStatus": "Guardar o descargar el estado",
+  "viewedStatusWillAppearHere": "El estado que hayas visto aparecerá aquí. Ábrelo y toca el botón Guardar o Descargar.",
+  "openSource": "Abrir {sourceName}",
+  "@openSource": {
+    "placeholders": {
+      "sourceName": {}
+    }
+  },
+  "exitStatusly": "¿Salir de Statusly?",
+  "areYouSureYouWantToCloseTheApp": "¿Estás seguro de que quieres cerrar la aplicación?",
+  "cancel": "Cancelar",
+  "exit": "Salir",
+  "unableToOpenWhatsApp": "No se pudo abrir WhatsApp.",
+  "sourceNotInstalled": "{sourceName} no está instalado.",
+  "@sourceNotInstalled": {
+    "placeholders": {
+      "sourceName": {}
+    }
+  },
+  "sourceStatusAccessReady": "El acceso a los estados de {sourceName} está listo.",
+  "@sourceStatusAccessReady": {
+    "placeholders": {
+      "sourceName": {}
+    }
+  },
+  "pleaseSelectStatusesFolder": "Selecciona la carpeta .Statuses.",
+  "unableToSetUpStatusAccess": "No se pudo configurar el acceso a los estados: {error}",
+  "@unableToSetUpStatusAccess": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "unableToOpenStatus": "No se pudo abrir el estado: {error}",
+  "@unableToOpenStatus": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "openWhatsAppTooltip": "Abrir WhatsApp",
+  "openSourceAndViewStatus": "Abre {sourceName} y mira el estado de foto o vídeo que quieras guardar.",
+  "@openSourceAndViewStatus": {
+    "placeholders": {
+      "sourceName": {}
+    }
+  },
+  "images": "Fotos",
+  "videos": "Vídeos",
+  "statusPhotosAndVideoDownloader": "Descargador de fotos y vídeos de estados",
+  "loading": "Cargando...",
+
+  "howToUseDescription": "Guarda fotos y vídeos de los estados de WhatsApp directamente en tu dispositivo.",
+  "howToUseStep1Title": "Elegir WhatsApp",
+  "howToUseStep1Description": "Selecciona WhatsApp o WhatsApp Business según la fuente de estados que quieras utilizar.",
+  "howToUseStep2Title": "Permitir que Statusly acceda a los estados",
+  "howToUseStep2Description": "Android te pedirá que permitas a Statusly acceder a la carpeta de estados de WhatsApp seleccionada. Sigue las indicaciones de Android y confirma la selección de la carpeta.",
+  "howToUseStep3Title": "Ver los estados disponibles",
+  "howToUseStep3Description": "Una vez configurado el acceso, Statusly mostrará las fotos y vídeos de estado disponibles en la pestaña Estados.",
+  "howToUseStep4Title": "Abrir un estado",
+  "howToUseStep4Description": "Toca una foto o un vídeo para verlo. Los vídeos se pueden reproducir directamente dentro de Statusly.",
+  "howToUseStep5Title": "Guardar un estado",
+  "howToUseStep5Description": "Usa la opción de guardar mientras ves un estado para guardar la foto o el vídeo seleccionado en tu dispositivo.",
+  "howToUseStep6Title": "Encontrar tus archivos guardados",
+  "howToUseStep6Description": "Las fotos y vídeos guardados están disponibles en la pestaña Guardados dentro de Statusly. También se almacenan en tu dispositivo.",
+  "howToUseStep7Title": "Compartir un estado",
+  "howToUseStep7Description": "Usa la opción de compartir para enviar archivos multimedia compatibles mediante otras aplicaciones instaladas en tu dispositivo.",
+  "howToUseUsefulTips": "Consejos útiles",
+  "howToUseTip1": "Si utilizas WhatsApp y WhatsApp Business, configura cada fuente por separado desde Configuración.",
+  "howToUseTip2": "Statusly no sube tus fotos o vídeos de estado a ningún servidor de Statusly. Los archivos multimedia compatibles se procesan localmente en tu dispositivo.",
+  "howToUseTip3": "Si un estado nuevo no aparece inmediatamente, vuelve a la pestaña Estados y actualiza la lista.",
+  "howToUseTip4": "Guarda o comparte únicamente archivos multimedia de estados que tengas permiso o autorización para utilizar.",
+  "howToUseNeedHelp": "¿Necesitas ayuda?",
+  "howToUseHelpDescription": "Si tienes algún problema al utilizar Statusly, contacta con soporte desde la pantalla de Configuración.",
+
+  "privacyPolicyTitle": "Política de privacidad",
+  "privacyPolicyHeading": "Política de privacidad de Statusly",
+  "lastUpdated": "Última actualización: 17 de noviembre de 2026",
+  "privacyPolicyIntro": "Statusly te ayuda a ver, guardar, organizar y compartir fotos y videos de estados de WhatsApp y WhatsApp Business. Las recompensas no están disponibles en todas las versiones de la aplicación. Las secciones sobre recompensas que aparecen a continuación solo se aplican cuando estas funciones están habilitadas. Las versiones con las recompensas deshabilitadas no realizan registros para recompensas, comprobaciones de elegibilidad ni envíos de registros de actividades que puedan cumplir los requisitos. Cuando las recompensas están habilitadas, su disponibilidad se limita a los usuarios elegibles en Nigeria y el país aproximado se comprueba mediante tu dirección IP. La publicidad es independiente de la elegibilidad para recompensas: las versiones con publicidad pueden mostrar anuncios dentro y fuera de Nigeria. El idioma seleccionado no determina tu país ni tu elegibilidad para recompensas. Las funciones y el procesamiento de datos dependen de la versión instalada de la aplicación.",
+
+  "privacySection1": "1. Introducción",
+  "privacySection1Paragraph1": "Esta Política de privacidad explica cómo Iszy_Man, desarrollador de Statusly, gestiona la información cuando utilizas la aplicación móvil Statusly («Statusly» o «la aplicación»).",
+  "privacySection1Paragraph2": "Statusly procesa las fotos y los vídeos de estado localmente en tu dispositivo y no requiere un nombre de usuario ni una contraseña para sus funciones principales de guardado. Sus funciones de recompensas utilizan un perfil de dispositivo almacenado en el servidor para registrar la participación, las referencias, la actividad que cumple los requisitos y las solicitudes de recompensas. La ausencia de un inicio de sesión convencional no significa que no se recopile información.",
+  "privacySection1Paragraph3": "Esta política explica el tratamiento local de archivos multimedia y la información procesada por nuestra API de recompensas, los proveedores de alojamiento y los servicios publicitarios. Parte del tratamiento relacionado con las recompensas puede comenzar automáticamente al iniciar la aplicación en una región admitida, antes de unirse a una oferta. Las versiones con funciones publicitarias utilizan Google AdMob y la plataforma de mensajes para usuarios de Google, UMP, para ofrecer publicidad y gestionar las opciones de privacidad aplicables.",
+
+  "privacySection2": "2. Información a la que accede Statusly",
+  "privacySection2Paragraph1": "Statusly puede acceder a fotos y vídeos almacenados en ubicaciones compatibles de archivos multimedia de estados de WhatsApp en tu dispositivo Android cuando otorgas a la aplicación el acceso necesario o seleccionas la carpeta correspondiente mediante el sistema de selección de archivos o carpetas de Android.",
+  "privacySection2Paragraph2": "Este acceso es necesario para la función principal de Statusly: mostrar los archivos multimedia de estados de WhatsApp disponibles para que puedas verlos y guardarlos en tu dispositivo.",
+  "privacySection2Paragraph3": "Dependiendo de tu dispositivo, versión de Android y aplicaciones de WhatsApp instaladas, Statusly puede admitir las carpetas de estados de WhatsApp y WhatsApp Business.",
+
+  "privacySection3": "3. Cómo utiliza Statusly los archivos multimedia a los que accede",
+  "privacySection3Paragraph1": "Statusly utiliza las fotos y los vídeos de estados a los que accede para proporcionar las funciones de la aplicación, entre ellas:",
+  "privacyBulletDisplayStatuses": "Mostrar las fotos y los vídeos de estados disponibles.",
+  "privacyBulletViewStatuses": "Permitir ver los archivos multimedia de los estados.",
+  "privacyBulletSaveStatuses": "Permitir guardar los archivos multimedia de estados seleccionados.",
+  "privacyBulletViewSaved": "Permitir ver los archivos multimedia guardados mediante la aplicación.",
+  "privacyBulletShareMedia": "Permitir utilizar las funciones compatibles para compartir o abrir archivos en tu dispositivo.",
+  "privacySection3Paragraph2": "Statusly no sube tus fotos ni vídeos de estado a su servidor de recompensas. Para comprobar el cumplimiento de los requisitos, la aplicación puede enviar un hash del contenido y metadatos de un estado guardado correctamente. Estos metadatos son distintos de la foto o el vídeo.",
+
+  "privacySection4": "4. Información tratada para recompensas y soporte",
+  "privacySection4Paragraph1": "Según las funciones que utilices y tu elegibilidad, Statusly procesa la siguiente información para recompensas y soporte. La información relacionada con la publicidad se describe por separado en la sección 9:",
+  "privacyBulletName": "Identificación del dispositivo: la aplicación envía tu Android ID a nuestra API, que genera un identificador de dispositivo mediante hash para el registro, la autenticación y la prevención del fraude. Este identificador es seudónimo, no anónimo.",
+  "privacyBulletPhone": "Información de canje: el número de teléfono y la red móvil que seleccionas, la recompensa o el paquete solicitado, las referencias de transacción, los mensajes de procesamiento y el estado de entrega. También conservamos un hash del número, datos parciales del número y su asociación con un dispositivo para evitar que distintos dispositivos reserven el mismo número. Los números de destino completos también se procesan en los registros de canje.",
+  "privacyBulletEmail": "Correspondencia de soporte: si nos contactas por correo electrónico, recibimos tu dirección y la información que incluyas en el mensaje.",
+  "privacyBulletWhatsAppCredentials": "Información de referencias: códigos de referencia, atribución de instalación obtenida mediante Google Play cuando esté disponible, relaciones entre los dispositivos de quien invita y quien recibe la invitación, y registros de cumplimiento de los requisitos.",
+  "privacyBulletWhatsAppMessages": "Información de guardados válidos: hash del contenido, tipo de archivo multimedia, categoría de la aplicación de origen, tamaño del archivo y marcas de tiempo de la actividad. Utilizamos estos registros para calcular el progreso de las tareas y detectar guardados duplicados.",
+  "privacyBulletWhatsAppContacts": "Información de campañas y recompensas: ofertas a las que te has unido, progreso de tareas, recompensas obtenidas, elegibilidad para ciclos recurrentes e historial de canjes.",
+  "privacyBulletPasswords": "Información de autenticación: los tokens del dispositivo para las recompensas se almacenan mediante el mecanismo de almacenamiento seguro de la aplicación. La API conserva hashes de los tokens e información sobre su caducidad.",
+  "privacyBulletPayment": "Información de conexión: nuestros servidores y la infraestructura de alojamiento reciben tu dirección IP e información técnica de las solicitudes. Los registros operativos pueden contener marcas de tiempo e información de errores.",
+  "privacyBulletLocation": "País aproximado: nuestra API utiliza tu dirección IP pública y una base de datos de países por IP almacenada en el servidor para comprobar la disponibilidad regional de las recompensas. Esto no requiere acceso al GPS ni determina tu nacionalidad o ubicación exacta. Las VPN, los viajes y el enrutamiento de red pueden afectar al resultado.",
+  "privacySection4Paragraph2": "Statusly no solicita tu contraseña de WhatsApp, mensajes de chats privados, contactos, datos de tarjetas bancarias ni ubicación GPS para estas funciones. Es necesario proporcionar un número de teléfono al solicitar la entrega de una recompensa de datos móviles. No se requiere iniciar sesión con un nombre o una dirección de correo electrónico. La identificación del dispositivo para recompensas y los identificadores publicitarios tienen finalidades distintas.",
+
+  "privacySection5": "5. Almacenamiento local y preferencias de la aplicación",
+  "privacySection5Paragraph1": "Statusly almacena preferencias en tu dispositivo, como el idioma seleccionado, el estado del proceso de bienvenida, la fuente de WhatsApp seleccionada, la organización de carpetas y otros ajustes.",
+  "privacySection5Paragraph2": "Los tokens de autenticación de recompensas se almacenan mediante el mecanismo de almacenamiento seguro de la aplicación. Los resultados de disponibilidad y otra información pueden guardarse temporalmente en la memoria para reducir las solicitudes repetidas.",
+  "privacySection5Paragraph3": "Los componentes publicitarios y de consentimiento de Google pueden almacenar información en tu dispositivo o acceder a ella, incluidos identificadores, el estado del consentimiento y las preferencias de privacidad, según su configuración y las opciones aplicables. La autenticación de recompensas y los registros del dispositivo en el servidor son independientes de las preferencias locales y pueden conservarse después de desinstalar la aplicación.",
+
+  "privacySection6": "6. Fotos y vídeos guardados",
+  "privacySection6Paragraph1": "Cuando eliges guardar una foto o un vídeo mediante Statusly, el archivo resultante se almacena en tu dispositivo de acuerdo con la función de guardado de la aplicación y el sistema de almacenamiento de Android.",
+  "privacySection6Paragraph2": "Statusly no mantiene una copia de tus archivos multimedia de estados guardados en un servidor como parte del funcionamiento normal de la aplicación.",
+  "privacySection6Paragraph3": "Los archivos que guardas permanecen en tu dispositivo hasta que decidas eliminarlos mediante las funciones disponibles del dispositivo, la galería, el administrador de archivos o la aplicación.",
+
+  "privacySection7": "7. Compartir información con terceros",
+  "privacySection7Paragraph1": "Statusly comparte información cuando es necesario para operar sus funciones, entregar recompensas, ofrecer publicidad, gestionar opciones de privacidad y proteger contra el abuso. Google y los socios publicitarios correspondientes procesan información publicitaria y de consentimiento según se explica en la sección 9. Cuando se muestra un mensaje de consentimiento, este proporciona información sobre las finalidades pertinentes y los socios participantes.",
+  "privacySection7Paragraph2": "Los proveedores de alojamiento e infraestructura procesan la información necesaria para operar la API y almacenar sus registros. Cuando solicitas datos móviles, se envían los datos pertinentes, incluidos el número de destino, la red, el paquete seleccionado y la referencia de transacción, a VTpass y a los proveedores de entrega u operadores móviles correspondientes para procesar la entrega y comprobar su estado. También puede divulgarse información cuando sea necesario para cumplir obligaciones legales aplicables o solicitudes legales válidas.",
+  "privacySection7Paragraph3": "Si utilizas las funciones de Android para compartir, el contenido multimedia, enlace de la aplicación o enlace de referencia que selecciones se transmite a la aplicación o servicio que elijas. Los enlaces de referencia contienen un código de referencia. Las aplicaciones y los servicios externos tratan la información conforme a sus propias políticas.",
+
+  "privacySection8": "8. Servicios de terceros y detección del país",
+  "privacySection8Paragraph1": "Statusly utiliza software y servicios de terceros para la atribución de instalaciones y las actualizaciones mediante Google Play, el alojamiento de la API, la entrega de recompensas mediante VTpass, la publicidad mediante Google AdMob y la gestión de opciones de privacidad mediante Google UMP.",
+  "privacySection8Paragraph2": "La detección del país para las recompensas utiliza una base de datos de DB-IP almacenada en nuestro servidor. Esta consulta no envía la dirección IP de cada visitante a una API externa de DB-IP. Es independiente del tratamiento de direcciones IP que realiza Google para la publicidad. Geolocalización IP proporcionada por DB-IP: https://db-ip.com. Los datos de DB-IP Lite se ofrecen bajo la licencia Creative Commons Atribución 4.0 Internacional: https://creativecommons.org/licenses/by/4.0/. La detección del país por IP es aproximada y no determina tu nacionalidad ni tu ubicación física exacta. Las VPN, los viajes y el enrutamiento de red pueden afectar al resultado.",
+  "privacySection8Paragraph3": "Los proveedores de servicios pueden procesar información en infraestructuras ubicadas fuera de tu país. Su participación depende de la función utilizada, la configuración y las opciones aplicables. Si incorporamos servicios que cambien nuestras prácticas de tratamiento de datos, actualizaremos esta política y los avisos necesarios.",
+
+  "privacySection9": "9. Publicidad y opciones de privacidad",
+  "privacySection9Paragraph1": "Las versiones de Statusly con funciones publicitarias muestran anuncios de banner mediante Google AdMob para ayudar a mantener y desarrollar la aplicación. El SDK de Google Mobile Ads recopila y comparte información para publicidad, medición, análisis y prevención del fraude. Según la configuración y las opciones de privacidad disponibles, puede incluir direcciones IP utilizadas para estimar la ubicación aproximada; identificadores publicitarios, identificadores de conjunto de aplicaciones y otros identificadores descritos en la documentación de Google; interacciones con la aplicación y la publicidad, como aperturas, pulsaciones, impresiones y reproducciones de vídeo; e información de diagnóstico y rendimiento de la aplicación y del SDK publicitario. Statusly no solicita permisos de GPS para su implementación actual de anuncios de banner. La publicidad puede estar disponible dentro y fuera de Nigeria, independientemente de la elegibilidad para recompensas.",
+  "privacySection9Paragraph2": "Statusly utiliza la plataforma de mensajes para usuarios de Google, UMP, para solicitar y gestionar las opciones de privacidad cuando corresponda, incluidas las opciones pertinentes para usuarios del EEE, Reino Unido y Suiza. Los anuncios pueden ser personalizados, no personalizados o limitados, o no estar disponibles, según tus decisiones, los requisitos aplicables y las reglas de publicación de Google. Rechazar la publicidad personalizada no elimina necesariamente todos los anuncios ni detiene todo el tratamiento necesario para la publicidad permitida, la medición, la seguridad o la prevención del fraude. Cuando sea necesario, una opción de privacidad en Configuración permite volver a abrir el formulario y modificar o retirar las decisiones aplicables. Android también ofrece controles del identificador publicitario, según el dispositivo y la versión. Consulta la Política de privacidad de Google en https://policies.google.com/privacy y la información sobre aplicaciones asociadas en https://policies.google.com/technologies/partner-sites. También puedes gestionar opciones publicitarias en https://myadcenter.google.com/. Las ventanas emergentes de campañas de Statusly son independientes de los anuncios de terceros. Las recompensas actuales basadas en tareas no requieren ver anuncios, hacer clic en ellos ni interactuar con ellos.",
+
+  "privacySection10": "10. Seguridad de los datos",
+  "privacySection10Paragraph1": "Utilizamos controles de acceso, autenticación de dispositivos e identificadores mediante hash para ayudar a proteger la información de recompensas. Los identificadores de dispositivo y los hashes de números de teléfono siguen sujetos a protección de la privacidad; el hash no los convierte en datos anónimos.",
+  "privacySection10Paragraph2": "Las fotos y los vídeos de estado se procesan localmente y no se suben a la API de recompensas. La API de recompensas alojada utiliza HTTPS. El SDK de Google Mobile Ads utiliza transporte cifrado para los datos que transmite. El desarrollo local y las pruebas de sandbox están separados del funcionamiento público en producción.",
+  "privacySection10Paragraph3": "Sin embargo, ningún sistema de almacenamiento electrónico ni método de transmisión puede garantizar una seguridad completa. También debes utilizar las funciones de seguridad proporcionadas por tu dispositivo Android para proteger tus archivos e información.",
+
+  "privacySection11": "11. Conservación, eliminación y opciones sobre tus datos",
+  "privacySection11Paragraph1": "Aunque Statusly no requiere un nombre de usuario ni una contraseña, mantiene perfiles de dispositivos para recompensas y registros de participación en el servidor. Estos registros permiten gestionar el progreso, las referencias, la entrega de recompensas, el soporte y la prevención del fraude, y se conservan mientras sean necesarios para esos fines.",
+  "privacySection11Paragraph2": "Desinstalar Statusly o borrar sus datos puede eliminar las preferencias locales y la información de autenticación, según Android y la configuración de copias de seguridad. Esto no elimina automáticamente los registros de recompensas del servidor ni hace que un dispositivo ya reconocido vuelva a ser elegible como una nueva referencia.",
+  "privacySection11Paragraph3": "Las fotos y los vídeos guardados permanecen en tu dispositivo hasta que los elimines mediante Statusly, la galería o un administrador de archivos. Puedes solicitar acceso, corrección o eliminación de la información que conservamos sobre tu dispositivo de recompensas o tus transacciones escribiendo a iszifyaws@gmail.com. Consideramos las solicitudes y otros derechos de privacidad aplicables conforme a las leyes que te correspondan. Podemos necesitar información limitada para verificar que la solicitud corresponde a tu dispositivo o transacciones. No envíes contraseñas ni tokens de autenticación.",
+  "privacySection11Paragraph4": "Conservamos la información de recompensas mientras sea necesaria para gestionar la participación, resolver solicitudes, prevenir abusos y cumplir obligaciones legales aplicables. Puede ser necesario conservar determinados registros de transacciones, identificadores o reservas de números para esos fines; explicaremos los motivos pertinentes al responder a una solicitud. La información no debe conservarse más tiempo del necesario. Google y otros proveedores gestionan sus propios registros conforme a sus políticas. Una solicitud a Statusly no elimina automáticamente la información que esos proveedores conservan de forma independiente. Utiliza sus controles de privacidad o procedimientos de solicitud cuando corresponda. Cambiar el consentimiento publicitario no elimina automáticamente los registros anteriores.",
+
+  "privacySection12": "12. Privacidad de los menores",
+  "privacySection12Paragraph1": "Statusly no está diseñado específicamente para niños.",
+  "privacySection12Paragraph2": "Según la versión de la aplicación y las funciones disponibles, el tratamiento puede incluir identificadores para recompensas, información de actividad y datos relacionados con la publicidad. Si crees que se ha recopilado información de un menor de forma inadecuada, escribe a iszifyaws@gmail.com para que podamos investigar y tomar las medidas oportunas.",
+
+  "privacySection13": "13. Descargo de responsabilidad sobre WhatsApp y Meta",
+  "privacySection13Paragraph1": "Statusly es una aplicación independiente y no está afiliada, respaldada, patrocinada ni conectada oficialmente con WhatsApp o Meta Platforms, Inc.",
+  "privacySection13Paragraph2": "\"WhatsApp\" y los nombres, marcas comerciales y logotipos relacionados pertenecen a sus respectivos propietarios.",
+  "privacySection13Paragraph3": "Statusly es una herramienta de terceros destinada a ayudar a los usuarios a gestionar y guardar archivos multimedia de estados a los que están autorizados a acceder y guardar.",
+
+  "privacySection14": "14. Tu responsabilidad con respecto al contenido guardado",
+  "privacySection14Paragraph1": "Statusly proporciona herramientas para guardar archivos multimedia que son accesibles para ti en tu dispositivo.",
+  "privacySection14Paragraph2": "Eres responsable de asegurarte de tener los derechos, permisos o autorizaciones correspondientes para guardar, copiar, compartir o utilizar de cualquier otra forma cualquier foto, vídeo u otro contenido al que accedas mediante la aplicación.",
+  "privacySection14Paragraph3": "Debes respetar la privacidad, los derechos de autor, la propiedad intelectual y otros derechos legales de los creadores de contenido y de otras personas.",
+
+  "privacySection15": "15. Cambios en esta Política de privacidad",
+  "privacySection15Paragraph1": "Esta Política de privacidad puede actualizarse para reflejar cambios en Statusly, sus servicios, las prácticas de tratamiento de datos o los requisitos aplicables.",
+  "privacySection15Paragraph2": "Cuando se realicen cambios, se actualizará la fecha de última actualización que aparece en la parte superior de esta página.",
+  "privacySection15Paragraph3": "Te recomendamos revisar esta política periódicamente. Se proporcionarán avisos adicionales dentro de la aplicación y se solicitará el consentimiento cuando sea necesario.",
+
+  "privacySection16": "16. Contacto",
+  "privacySection16Paragraph1": "Para preguntas, inquietudes o solicitudes relacionadas con esta política o las prácticas de privacidad de Statusly, contacta con Iszy_Man — Statusly en iszifyaws@gmail.com:",
+  "privacyCopyright": "© 2026 Iszy_Man. Todos los derechos reservados.",
+  "privacyDisclaimer": "Statusly es una aplicación independiente y no está afiliada a WhatsApp ni a Meta Platforms, Inc.",
+
+  "termsConditionsTitle": "Términos y condiciones",
+  "termsConditionsDocumentTitle": "Términos y condiciones de Statusly",
+  "termsConditionsLastUpdated": "Última actualización: 21 de noviembre de 2026",
+  "termsConditionsIntro": "Lee estos Términos y Condiciones antes de usar Statusly. Abarcan el guardado de estados, la organización en carpetas, el uso compartido, la republicación y la publicidad. El Programa de Recompensas de Statusly no está disponible en todas las versiones de la aplicación. Las secciones relacionadas con las recompensas solo se aplican cuando estas funciones están habilitadas y existe una oferta aplicable disponible. Las versiones con las recompensas deshabilitadas no realizan registros para recompensas, comprobaciones de elegibilidad ni envíos de registros de actividades que puedan cumplir los requisitos. Guardar o compartir estados mientras las recompensas están deshabilitadas no genera recompensas ni acumula progreso para ofertas futuras. Cuando las recompensas están disponibles, cada oferta tiene sus propios requisitos, plazos y detalles de recompensa mostrados en la aplicación. La participación en las recompensas es opcional.",
+
+  "termsConditionsSection1Title": "Aceptación de estos términos",
+  "termsConditionsSection1Paragraph1": "Estos Términos y condiciones («Términos») regulan el uso de la aplicación móvil Statusly, proporcionada por Iszy_Man («Statusly», «la aplicación» o «nosotros»).",
+  "termsConditionsSection1Paragraph2": "Al utilizar Statusly, aceptas estos Términos en la medida permitida por la legislación aplicable y sujeto a cualquier proceso de aceptación exigido. Antes de unirte a una oferta de recompensas, revisa sus requisitos, criterios de elegibilidad, plazos y paquetes disponibles.",
+  "termsConditionsSection1Paragraph3": "Si no aceptas estos Términos, no debes utilizar la aplicación. La participación en ofertas de recompensas es opcional y no es necesaria para utilizar las funciones principales de guardado de estados.",
+
+  "termsConditionsSection2Title": "Descripción de la aplicación",
+  "termsConditionsSection2Paragraph1": "Statusly te ayuda a ver, guardar, organizar y compartir fotos y vídeos de estados compatibles de WhatsApp y WhatsApp Business a los que puedes acceder en tu dispositivo Android. Los usuarios elegibles también pueden obtener datos móviles mediante el Programa de recompensas de Statusly al completar los requisitos de las ofertas disponibles.",
+  "termsConditionsSection2Paragraph2": "Statusly no proporciona cuentas de WhatsApp, servicios de mensajería ni gestión de cuentas de WhatsApp. Instalar la aplicación, compartir un enlace de referencia o ver una oferta no genera automáticamente una recompensa. El servicio de recompensas debe verificar las condiciones correspondientes.",
+
+  "termsConditionsSection3Title": "Elegibilidad y disponibilidad regional",
+  "termsConditionsSection3Paragraph1": "Eres responsable de asegurarte de que tu uso de Statusly esté permitido por las leyes aplicables. Cuando las funciones de recompensas están habilitadas, las ofertas de recompensas de datos móviles se limitan a usuarios elegibles en Nigeria. Las versiones con recompensas habilitadas comprueban el país aproximado mediante la dirección IP para determinar la disponibilidad regional. El idioma seleccionado no determina tu país ni tu elegibilidad. La publicidad es independiente de la elegibilidad para recompensas y puede estar disponible fuera de Nigeria.",
+  "termsConditionsSection3Paragraph2": "Cada oferta puede tener restricciones adicionales de audiencia, plazos de inscripción y finalización, límites de participantes y límites de financiación. La disponibilidad puede cambiar y ver un anuncio no garantiza que puedas unirte. La detección del país por IP puede ser inexacta o verse afectada por el enrutamiento de red. Contacta con soporte si crees que se te ha excluido por error. No participes donde lo prohíba la legislación aplicable.",
+
+  "termsConditionsSection4Title": "Uso adecuado y prevención del fraude",
+  "termsConditionsSection4Paragraph1": "Utiliza Statusly únicamente con fines legales y conforme a estos Términos y a los requisitos de cada oferta. Realiza actividades auténticas y proporciona información de canje correcta.",
+  "termsConditionsSection4Paragraph2": "No debes:",
+  "termsConditionsSection4Bullet1": "Infringir leyes o normativas aplicables ni utilizar la aplicación para fomentar actividades ilegales.",
+  "termsConditionsSection4Bullet2": "Vulnerar los derechos de autor, marcas comerciales, privacidad, imagen, propiedad intelectual u otros derechos de otra persona.",
+  "termsConditionsSection4Bullet3": "Guardar, copiar, distribuir o utilizar contenido sin los permisos o las autorizaciones necesarios.",
+  "termsConditionsSection4Bullet4": "Acosar, amenazar, suplantar o perjudicar a otra persona, ni proporcionar un número de teléfono que no estés autorizado a utilizar.",
+  "termsConditionsSection4Bullet5": "Interferir, dañar o interrumpir la aplicación o sus sistemas, utilizar indebidamente tokens de autenticación o intentar eludir restricciones de dispositivos, campañas o titularidad de números de teléfono. Las restricciones de ingeniería inversa se aplican únicamente en la medida permitida por la legislación aplicable.",
+  "termsConditionsSection4Bullet6": "Inventar dispositivos, referencias o actividad de guardado; enviar registros manipulados; solicitar varias recompensas por la misma acción válida; utilizar autorreferencias u otros métodos fraudulentos; o generar impresiones o clics publicitarios artificiales. Las recompensas no requieren dejar una valoración ni una reseña, y no debes ofrecer recompensas en nuestro nombre a cambio de ellas. No automatices interacciones con anuncios ni animes a otras personas a manipular los ingresos publicitarios.",
+
+  "termsConditionsSection5Title": "Responsabilidad sobre el contenido guardado",
+  "termsConditionsSection5Paragraph1": "Statusly no determina si tienes permiso para guardar, copiar, compartir, publicar o utilizar de otra forma una foto o un vídeo concreto.",
+  "termsConditionsSection5Paragraph2": "Eres responsable de obtener los derechos o permisos necesarios para utilizar el contenido al que accedes mediante Statusly. La existencia de una tarea de recompensas no concede permiso para utilizar contenido ajeno.",
+  "termsConditionsSection5Paragraph3": "Sigues siendo responsable de cómo utilizas el contenido guardado. Guarda o comparte únicamente contenido que estés autorizado a utilizar.",
+  "termsConditionsSection5Paragraph4": "Respeta la privacidad, los derechos y los deseos de los creadores, propietarios y personas representadas en el contenido.",
+
+  "termsConditionsSection6Title": "Aviso sobre WhatsApp y Meta",
+  "termsConditionsSection6Paragraph1": "Statusly es una aplicación independiente de terceros.",
+  "termsConditionsSection6Paragraph2": "Statusly y sus ofertas de recompensas no están afiliadas, respaldadas, patrocinadas ni conectadas oficialmente con WhatsApp o Meta Platforms, Inc.",
+  "termsConditionsSection6Paragraph3": "WhatsApp, Meta y sus respectivos nombres, marcas comerciales, logotipos y propiedad intelectual relacionada pertenecen a sus respectivos propietarios.",
+  "termsConditionsSection6Paragraph4": "Statusly no reclama la propiedad de las marcas comerciales ni de la propiedad intelectual de WhatsApp o Meta.",
+
+  "termsConditionsSection7Title": "Privacidad y registros asociados al dispositivo",
+  "termsConditionsSection7Paragraph1": "Nuestra Política de privacidad explica el tratamiento de archivos multimedia locales, identificadores de dispositivo para recompensas, atribución de referencias, metadatos de guardados válidos, comprobaciones del país por IP, información de canje, información publicitaria, opciones de privacidad y correspondencia de soporte.",
+  "termsConditionsSection7Paragraph2": "Statusly no requiere un nombre de usuario ni una contraseña convencionales. En las versiones con recompensas habilitadas, las recompensas utilizan registros de dispositivos en el servidor y el registro puede comenzar automáticamente para los usuarios elegibles antes de participar en una oferta. Las versiones con las recompensas deshabilitadas no realizan registros para recompensas. Si se crearon registros durante el uso anterior de versiones con recompensas habilitadas, deshabilitar las recompensas o desinstalar la aplicación no elimina automáticamente esos registros ni hace que un dispositivo previamente reconocido sea elegible como un nuevo referido. Consulta la Política de Privacidad para obtener información sobre la conservación de datos y las solicitudes de eliminación.",
+
+  "termsConditionsSection8Title": "Permisos y conexión",
+  "termsConditionsSection8Paragraph1": "Statusly solicita el acceso a archivos o carpetas necesario para mostrar y guardar los estados compatibles. Tú controlas estos permisos mediante Android.",
+  "termsConditionsSection8Paragraph2": "Las recompensas y la publicidad requieren conexión a la red. La disponibilidad, inscripción, validación y solicitud de recompensas requieren una conexión operativa con el servicio de recompensas. Guardar un archivo localmente no demuestra que el servidor haya recibido o aceptado una solicitud de guardado válido.",
+  "termsConditionsSection8Paragraph3": "Si deniegas el acceso necesario o falla una solicitud de red, la función afectada puede no funcionar. Comprueba el progreso de tus tareas cuando se restablezca la conexión. No se garantiza que las actividades no aceptadas por el servicio se acrediten retroactivamente.",
+
+  "termsConditionsSection9Title": "Archivos guardados",
+  "termsConditionsSection9Paragraph1": "Las fotos y los vídeos guardados mediante Statusly se almacenan en tu dispositivo. El servicio de recompensas utiliza metadatos de guardados válidos en lugar de almacenar una copia de los archivos multimedia.",
+  "termsConditionsSection9Paragraph2": "Eres responsable de gestionar, proteger, realizar copias de seguridad y eliminar los archivos guardados. Protege tu dispositivo y el acceso a tu información de recompensas.",
+  "termsConditionsSection9Paragraph3": "En la medida permitida por la legislación aplicable, no somos responsables de los archivos que elimines, muevas, sobrescribas, pierdas o hagas inaccesibles. Eliminar un archivo local no borra automáticamente los registros de actividad relacionados en el servidor.",
+
+  "termsConditionsSection10Title": "Programa de recompensas de Statusly",
+  "termsConditionsSection10Paragraph1": "El Programa de recompensas de Statusly permite a los usuarios elegibles en Nigeria obtener datos móviles al completar las tareas disponibles. Las tareas pueden incluir guardar un número determinado de estados únicos o invitar a nuevos usuarios que cumplan los requisitos de calificación mostrados. Únete a la oferta cuando se requiera inscripción y completa sus condiciones dentro del plazo indicado. El número de guardados, los tipos de archivos multimedia, las fuentes aceptadas y los paquetes de recompensa dependen de cada oferta. Los hashes de contenido duplicados no cuentan como guardados únicos adicionales. Una recompensa se obtiene únicamente después de que el servidor verifique los requisitos. Las recompensas actuales basadas en tareas no requieren ver anuncios, hacer clic en ellos ni interactuar con ellos. Los anuncios de banner normales son independientes de las tareas de las campañas.",
+  "termsConditionsSection10Paragraph2": "Para las tareas de referencia, el nuevo invitado debe quedar vinculado a quien lo invitó y completar la actividad exigida por la oferta. Compartir un enlace o instalar la aplicación no completa por sí solo la tarea. Una atribución aceptada no puede sustituirse por la de otra persona, y reinstalar la aplicación en un dispositivo ya reconocido no crea otra referencia válida. Las tareas recurrentes vuelven a estar disponibles según la información de elegibilidad mostrada en la aplicación; el paso del tiempo no concede automáticamente una recompensa. Solo se acredita el número objetivo de referencias válidas del ciclo elegible actual. Las referencias adicionales no se ponen en cola ni se trasladan a ciclos posteriores.",
+
+  "termsConditionsSection11Title": "Canje de recompensas y reserva de números",
+  "termsConditionsSection11Paragraph1": "Solicita una recompensa obtenida utilizando una red compatible y un número de teléfono que estés autorizado a usar. Revisa el destino, el paquete específico de la red y su vigencia antes de enviar la solicitud. Un mismo dispositivo puede canjear distintas recompensas en varios números de redes compatibles, incluidas MTN, Airtel y Glo cuando la oferta las admita. Cada número reservado es exclusivo de ese dispositivo de recompensas y no puede utilizarse desde otro dispositivo, aunque se seleccione una red diferente. La reutilización de un número reservado está sujeta a las reglas de red y destino del sistema. Una vez enviada una solicitud, el destino de esa transacción queda bloqueado. Otra recompensa obtenida puede canjearse en otro número elegible reservado al mismo dispositivo.",
+  "termsConditionsSection11Paragraph2": "Obtener una recompensa, enviar una solicitud y confirmar la entrega son etapas distintas. La entrega puede estar pendiente, en procesamiento, en revisión, entregada o haber fallado. Un tiempo de espera agotado no demuestra que haya fallado. Comprueba la transacción existente o contacta con soporte antes de intentar otra solicitud. La entrega depende de la verificación, de VTpass y de la red móvil correspondiente. No se promete un plazo fijo salvo que la oferta lo indique. El programa ofrece paquetes de datos móviles, no pagos en efectivo.",
+
+  "termsConditionsSection12Title": "Publicidad y servicios de terceros",
+  "termsConditionsSection12Paragraph1": "Statusly utiliza o interactúa con Android, Google Play, Google AdMob, la plataforma de mensajes para usuarios de Google, proveedores de alojamiento, VTpass y las redes móviles correspondientes. Las versiones con funciones publicitarias pueden mostrar anuncios de terceros dentro y fuera de Nigeria. Las prácticas de tratamiento de datos publicitarios y las opciones de privacidad se explican en la Política de privacidad. Los paquetes de recompensas pueden variar según la red y estar sujetos a restricciones específicas de los proveedores.",
+  "termsConditionsSection12Paragraph2": "Los servicios de terceros y los destinos de los anuncios tienen sus propios términos y políticas de privacidad. Un anuncio no significa que Statusly respalde al anunciante ni sus afirmaciones. Revisa los términos del destino antes de proporcionar información o realizar una compra. Las interrupciones o restricciones de terceros pueden afectar al funcionamiento o la entrega. Contacta con el soporte de Statusly por solicitudes de recompensas no resueltas. La participación de terceros no elimina obligaciones ni derechos del consumidor que no puedan excluirse legalmente.",
+
+  "termsConditionsSection13Title": "Propiedad intelectual",
+  "termsConditionsSection13Paragraph1": "Salvo que se indique lo contrario, el software, diseño, marca, interfaz, gráficos, textos y demás materiales originales de Statusly están protegidos por la legislación de propiedad intelectual aplicable.",
+  "termsConditionsSection13Paragraph2": "No puedes reproducir, modificar, distribuir, vender, sublicenciar ni explotar comercialmente la aplicación o sus componentes originales, salvo que lo permita la legislación aplicable o el titular correspondiente. Esto no restringe los derechos que ya tengas sobre tu propio contenido.",
+
+  "termsConditionsSection14Title": "Disponibilidad y cambios del servicio",
+  "termsConditionsSection14Paragraph1": "En la medida permitida por la legislación aplicable, Statusly se proporciona «tal cual» y «según disponibilidad». Pueden producirse interrupciones, errores, retrasos o problemas de compatibilidad.",
+  "termsConditionsSection14Paragraph2": "Las actualizaciones de Android o WhatsApp, la configuración del dispositivo, las limitaciones de almacenamiento, la conexión, las interrupciones del alojamiento y los cambios de proveedores pueden afectar al funcionamiento. Podemos modificar, pausar o finalizar funciones y ofertas futuras por motivos técnicos, operativos, de seguridad o legales.",
+  "termsConditionsSection14Paragraph3": "Los cambios importantes que afecten a las obligaciones de participantes existentes o a recompensas obtenidas deben comunicarse y gestionarse de forma justa, conforme a la legislación aplicable. Las limitaciones generales de disponibilidad no cancelan automáticamente recompensas obtenidas legítimamente. Contacta con soporte si tienes problemas de validación o entrega no resueltos.",
+
+  "termsConditionsSection15Title": "Limitación de responsabilidad",
+  "termsConditionsSection15Paragraph1": "En la medida permitida por la legislación aplicable, no somos responsables de pérdidas indirectas, incidentales, especiales o consecuentes derivadas del uso de Statusly.",
+  "termsConditionsSection15Paragraph2": "Cuando la ley lo permita, esto puede incluir pérdida de archivos, datos o beneficios, o interrupciones causadas por problemas del dispositivo, de conexión o de servicios de terceros. Estas limitaciones no anulan obligaciones específicas aplicables a una solicitud legítima de recompensa.",
+  "termsConditionsSection15Paragraph3": "Nada de lo dispuesto en estos Términos excluye ni limita responsabilidades, recursos o derechos del consumidor que no puedan excluirse o limitarse legalmente.",
+
+  "termsConditionsSection16Title": "Restricciones, revisión y finalización del uso",
+  "termsConditionsSection16Paragraph1": "Puedes dejar de utilizar Statusly en cualquier momento. Desinstalar la aplicación no elimina automáticamente los registros del servidor, cancela una transacción enviada ni restablece la elegibilidad para referencias. Contacta con soporte por solicitudes existentes o eliminación de datos.",
+  "termsConditionsSection16Paragraph2": "Podemos restringir la participación o retener temporalmente las recompensas afectadas para su revisión cuando existan indicios de fraude, abuso, riesgos de seguridad o incumplimiento de las condiciones de una oferta. Contacta con soporte si consideras incorrecta una restricción o decisión de elegibilidad. Las restricciones deben gestionarse conforme a la legislación aplicable.",
+
+  "termsConditionsSection17Title": "Cambios en estos Términos",
+  "termsConditionsSection17Paragraph1": "Podemos actualizar estos Términos cuando cambien las funciones, las reglas de recompensas, los acuerdos de servicio o los requisitos aplicables.",
+  "termsConditionsSection17Paragraph2": "Cuando cambien estos Términos, actualizaremos la fecha indicada arriba y proporcionaremos avisos adicionales u obtendremos tu aceptación cuando sea necesario.",
+  "termsConditionsSection17Paragraph3": "Los cambios se aplicarán conforme a la legislación y a los avisos exigidos. No eliminan automáticamente derechos existentes ni permiten cambios retroactivos injustos en requisitos de recompensas ya completados.",
+
+  "termsConditionsSection18Title": "Legislación aplicable y derechos del consumidor",
+  "termsConditionsSection18Paragraph1": "Estos Términos están sujetos a la legislación aplicable, incluidas las normas obligatorias que regulen los servicios y su utilización.",
+  "termsConditionsSection18Paragraph2": "Nada de lo dispuesto en estos Términos elimina derechos o recursos previstos en normas obligatorias de protección del consumidor u otros requisitos legales aplicables.",
+
+  "termsConditionsSection19Title": "Contacto y soporte de recompensas",
+  "termsConditionsSection19Paragraph1": "Para preguntas sobre estos Términos, elegibilidad, progreso de tareas, entrega de recompensas o decisiones de revisión, contacta con nosotros mediante los datos siguientes. Incluye la oferta y la referencia de recompensa o transacción cuando estén disponibles. No envíes contraseñas ni tokens de autenticación.",
+  "termsConditionsContactName": "Iszy_Man",
+  "termsConditionsContactEmail": "iszifyaws@gmail.com",
+  "termsConditionsCopyright": "© 2026 Iszy_Man. Todos los derechos reservados.",
+  "termsConditionsFooterDisclaimer": "Statusly es una aplicación independiente. Sus servicios y ofertas de recompensas no están afiliados a WhatsApp ni a Meta Platforms, Inc.",
+
+  "status": "Estado",
+  "alreadySavedToGallery": "Ya se ha guardado en tu galería.",
+  "savedToGallery": "Guardado en tu galería.",
+  "unableToSaveStatus": "No se pudo guardar el estado.",
+  "unableToSaveStatusWithError": "No se pudo guardar el estado: {error}",
+  "unableToShareStatus": "No se pudo compartir el estado.",
+  "unableToShareStatusWithError": "No se pudo compartir el estado: {error}",
+  "videoFileDoesNotExist": "El archivo de vídeo no existe.",
+  "videoFileIsEmpty": "El archivo de vídeo está vacío.",
+  "unableToPlayVideo": "No se pudo reproducir el vídeo.",
+  "saving": "Guardando...",
+  "download": "Descargar",
+  "sharing": "Compartiendo...",
+  "share": "Compartir",
+
+  "saveSourceStatusTitle": "Guardar estados de {sourceName}\nVídeos y fotos",
+  "@saveSourceStatusTitle": {
+    "placeholders": {
+      "sourceName": {}
+    }
+  },
+  "allowAccessToStatusesFolder": "Permitir el acceso a la\ncarpeta \".Statuses\"",
+  "allowAccessButton": "Permitir acceso 👈",
+  "repost": "Republicar",
+  "save": "Guardar",
+  "delete": "Eliminar",
+  "setupFolderInstructions": "**Pasos para configurar el acceso a los estados**\n\n• Elige tu aplicación a continuación\n• Toca **Usar esta carpeta**\n• Luego toca **Permitir** para ver los estados.",
+
+  "folderTab": "Carpetas",
+  "folderNew": "Nueva carpeta",
+  "folderRename": "Renombrar carpeta",
+  "folderName": "Nombre de la carpeta",
+  "folderCreate": "Crear",
+  "folderDuplicateName": "Ya existe una carpeta con este nombre.",
+  "folderNameInvalid": "Introduce un nombre de entre 1 y 40 caracteres.",
+  "folderOperationFailed": "No se pudieron actualizar las carpetas. Inténtalo de nuevo.",
+  "folderMoveTo": "Mover a una carpeta",
+  "folderNoFolder": "Sin carpeta",
+  "folderKeepInAll": "Mantener en Fotos y Vídeos sin una carpeta",
+  "folderItemCount": "{count, plural, =0{Sin elementos} =1{1 elemento} other{{count} elementos}}",
+  "@folderItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
-    },
-    "openSaveStatusly": "Abrir Save Statusly",
-    "returnToSaveStatuslyAfterViewing": "Vuelve a Save Statusly después de ver el estado.",
-    "saveOrDownloadTheStatus": "Guardar o descargar el estado",
-    "viewedStatusWillAppearHere": "El estado que hayas visto aparecerá aquí. Ábrelo y toca el botón Guardar o Descargar.",
-    "openSource": "Abrir {sourceName}",
-    "@openSource": {
-      "placeholders": {
-        "sourceName": {}
+    }
+  },
+  "folderOptions": "Opciones",
+  "folderSelect": "Seleccionar",
+  "folderDelete": "Eliminar carpeta",
+  "folderDeleteTitle": "¿Eliminar «{name}»?",
+  "@folderDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
-    },
-    "exitStatusly": "¿Salir de Statusly?",
-    "areYouSureYouWantToCloseTheApp": "¿Estás seguro de que quieres cerrar la aplicación?",
-    "cancel": "Cancelar",
-    "exit": "Salir",
-    "unableToOpenWhatsApp": "No se pudo abrir WhatsApp.",
-    "sourceNotInstalled": "{sourceName} no está instalado.",
-    "@sourceNotInstalled": {
-      "placeholders": {
-        "sourceName": {}
+    }
+  },
+  "folderDeleteExplanation": "Tus fotos y vídeos permanecerán en Fotos y Vídeos. Solo se eliminará esta carpeta.",
+  "folderItemsMoved": "Carpeta actualizada.",
+  "folderEmptyList": "Crea tu primera carpeta para organizar tus fotos y vídeos guardados.",
+  "folderSelectedCount": "{count, plural, =0{Ningún elemento seleccionado} =1{1 elemento seleccionado} other{{count} elementos seleccionados}}",
+  "@folderSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
-    },
-    "sourceStatusAccessReady": "El acceso a los estados de {sourceName} está listo.",
-    "@sourceStatusAccessReady": {
-      "placeholders": {
-        "sourceName": {}
+    }
+  },
+  "folderSelectAll": "Seleccionar todo",
+  "folderMove": "Mover",
+  "folderNoItems": "Todavía no hay elementos guardados aquí",
+  "folderAddHint": "En Guardados, selecciona fotos o vídeos y elige Mover a una carpeta.",
+  "folderSaveHint": "Los estados que guardes aparecerán aquí.",
+  "folderRetry": "Intentar de nuevo",
+  "folderLoadFailed": "No se pudieron cargar los archivos guardados o las carpetas. Inténtalo de nuevo.",
+  "folderOpenFailed": "No se pudo abrir este elemento guardado. Actualiza e inténtalo de nuevo.",
+  "folderStatusSaved": "Estado guardado",
+  "folderAddTo": "Añadir a una carpeta",
+  "folderMovedSuccess": "{count, plural, =1{Estado movido a «{name}» correctamente.} other{{count} estados movidos a «{name}» correctamente.}}",
+  "@folderMovedSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
       }
-    },
-    "pleaseSelectStatusesFolder": "Selecciona la carpeta .Statuses.",
-    "unableToSetUpStatusAccess": "No se pudo configurar el acceso a los estados: {error}",
-    "@unableToSetUpStatusAccess": {
-      "placeholders": {
-        "error": {}
-      }
-    },
-    "unableToOpenStatus": "No se pudo abrir el estado: {error}",
-    "@unableToOpenStatus": {
-      "placeholders": {
-        "error": {}
-      }
-    },
-    "openWhatsAppTooltip": "Abrir WhatsApp",
-    "openSourceAndViewStatus": "Abre {sourceName} y mira el estado de foto o vídeo que quieras guardar.",
-    "@openSourceAndViewStatus": {
-      "placeholders": {
-        "sourceName": {}
-      }
-    },
-    "images": "Fotos",
-    "videos": "Vídeos",
+    }
+  },
 
-    "statusPhotosAndVideoDownloader": "Descargador de fotos y vídeos de estados",
-    "loading": "Cargando...",
-
-
-
-        "howToUseDescription": "Guarda fotos y videos de los estados de WhatsApp directamente en tu dispositivo.",
-
-        "howToUseStep1Title": "Elegir WhatsApp",
-        "howToUseStep1Description": "Selecciona WhatsApp o WhatsApp Business según la fuente de estados que quieras utilizar.",
-
-        "howToUseStep2Title": "Permitir que Statusly acceda a los estados",
-        "howToUseStep2Description": "Android te pedirá que permitas a Statusly acceder a la carpeta de estados de WhatsApp seleccionada. Sigue las indicaciones de Android y confirma la selección de la carpeta.",
-
-        "howToUseStep3Title": "Ver los estados disponibles",
-        "howToUseStep3Description": "Una vez configurado el acceso, Statusly mostrará las fotos y videos de estado disponibles en la pestaña Estados.",
-
-        "howToUseStep4Title": "Abrir un estado",
-        "howToUseStep4Description": "Toca una foto o un video para verlo. Los videos se pueden reproducir directamente dentro de Statusly.",
-
-        "howToUseStep5Title": "Guardar un estado",
-        "howToUseStep5Description": "Usa la opción de guardar mientras ves un estado para guardar la foto o el video seleccionado en tu dispositivo.",
-
-        "howToUseStep6Title": "Encontrar tus archivos guardados",
-        "howToUseStep6Description": "Las fotos y videos guardados están disponibles en la pestaña Guardados dentro de Statusly. También se almacenan en tu dispositivo.",
-
-        "howToUseStep7Title": "Compartir un estado",
-        "howToUseStep7Description": "Usa la opción de compartir para enviar archivos multimedia compatibles mediante otras aplicaciones instaladas en tu dispositivo.",
-
-        "howToUseUsefulTips": "Consejos útiles",
-
-        "howToUseTip1": "Si utilizas WhatsApp y WhatsApp Business, configura cada fuente por separado desde Ajustes.",
-        "howToUseTip2": "Statusly no sube tus fotos o videos de estado a ningún servidor de Statusly. Los archivos multimedia compatibles se procesan localmente en tu dispositivo.",
-        "howToUseTip3": "Si un estado nuevo no aparece inmediatamente, vuelve a la pestaña Estados y actualiza la lista.",
-        "howToUseTip4": "Guarda o comparte únicamente archivos multimedia de estados que tengas permiso o autorización para utilizar.",
-
-        "howToUseNeedHelp": "¿Necesitas ayuda?",
-        "howToUseHelpDescription": "Si tienes algún problema al utilizar Statusly, contacta con el soporte desde la pantalla de Ajustes.",
-
-
-        "privacyPolicyTitle": "Política de Privacidad",
-        "privacyPolicyHeading": "Política de Privacidad de Statusly",
-        "lastUpdated": "Última actualización: 11 de septiembre de 2026",
-        "privacyPolicyIntro": "Statusly está diseñado para ayudarte a ver y guardar fotos y videos de los estados de WhatsApp en tu dispositivo Android.",
-
-        "privacySection1": "1. Introducción",
-        "privacySection1Paragraph1": "Esta Política de Privacidad explica cómo Statusly gestiona la información cuando utilizas la aplicación móvil Statusly (\"Statusly\", \"la aplicación\" o \"nuestra aplicación\").",
-        "privacySection1Paragraph2": "Statusly está diseñado con un enfoque local. La aplicación no requiere que crees una cuenta y la versión actual no utiliza un servidor que almacene tus fotos o videos de estados de WhatsApp.",
-        "privacySection1Paragraph3": "Esta Política de Privacidad explica a qué información accede Statusly, cómo se utiliza esa información, si se comparte con terceros y cómo se conserva o elimina la información.",
-
-        "privacySection2": "2. Información a la que accede Statusly",
-        "privacySection2Paragraph1": "Statusly puede acceder a fotos y videos almacenados en ubicaciones compatibles de archivos multimedia de estados de WhatsApp en tu dispositivo Android cuando otorgas a la aplicación el acceso necesario o seleccionas la carpeta correspondiente mediante el sistema de selección de archivos o carpetas de Android.",
-        "privacySection2Paragraph2": "Este acceso es necesario para la función principal de Statusly: mostrar los archivos multimedia de estados de WhatsApp disponibles para que puedas verlos y guardarlos en tu dispositivo.",
-        "privacySection2Paragraph3": "Dependiendo de tu dispositivo, versión de Android y aplicaciones de WhatsApp instaladas, Statusly puede admitir las carpetas de estados de WhatsApp y WhatsApp Business.",
-
-        "privacySection3": "3. Cómo utiliza Statusly los archivos multimedia a los que accede",
-        "privacySection3Paragraph1": "Statusly utiliza las fotos y videos de estados a los que accede para proporcionar las funciones de la aplicación, entre ellas:",
-        "privacyBulletDisplayStatuses": "Mostrar las fotos y videos de estados disponibles.",
-        "privacyBulletViewStatuses": "Permitir ver los archivos multimedia de los estados.",
-        "privacyBulletSaveStatuses": "Permitir guardar los archivos multimedia de estados seleccionados.",
-        "privacyBulletViewSaved": "Permitir ver los archivos multimedia guardados mediante la aplicación.",
-        "privacyBulletShareMedia": "Permitir utilizar las funciones compatibles para compartir o abrir archivos en tu dispositivo.",
-        "privacySection3Paragraph2": "La versión actual de Statusly procesa los archivos multimedia de estados compatibles localmente en tu dispositivo. Statusly no necesita subir tus fotos o videos de estados de WhatsApp a un servidor de Statusly para proporcionar estas funciones principales.",
-
-        "privacySection4": "4. Información que no recopilamos",
-        "privacySection4Paragraph1": "La versión actual de Statusly no requiere que crees una cuenta y no recopila intencionadamente información personal como:",
-        "privacyBulletName": "Tu nombre.",
-        "privacyBulletPhone": "Tu número de teléfono.",
-        "privacyBulletEmail": "Tu dirección de correo electrónico a través de la aplicación.",
-        "privacyBulletWhatsAppCredentials": "Las credenciales de tu cuenta de WhatsApp.",
-        "privacyBulletWhatsAppMessages": "Tus mensajes de WhatsApp.",
-        "privacyBulletWhatsAppContacts": "Tus contactos de WhatsApp.",
-        "privacyBulletPasswords": "Tus contraseñas.",
-        "privacyBulletPayment": "Tu información de pago.",
-        "privacyBulletLocation": "Tu ubicación precisa.",
-        "privacySection4Paragraph2": "Statusly tampoco requiere un nombre de usuario ni una contraseña para utilizar sus funciones principales.",
-
-        "privacySection5": "5. Almacenamiento local y preferencias de la aplicación",
-        "privacySection5Paragraph1": "Statusly puede almacenar determinadas preferencias de la aplicación localmente en tu dispositivo. Estas pueden incluir información como si has completado el proceso de incorporación o qué fuente de estados compatible seleccionaste por última vez.",
-        "privacySection5Paragraph2": "Esta información se almacena localmente en tu dispositivo y se utiliza para que la aplicación funcione correctamente y recuerde tus preferencias.",
-        "privacySection5Paragraph3": "Statusly no utiliza esta información de preferencias locales para identificarte personalmente.",
-
-        "privacySection6": "6. Fotos y videos guardados",
-        "privacySection6Paragraph1": "Cuando eliges guardar una foto o un video mediante Statusly, el archivo resultante se almacena en tu dispositivo de acuerdo con la función de guardado de la aplicación y el sistema de almacenamiento de Android.",
-        "privacySection6Paragraph2": "Statusly no mantiene una copia de tus archivos multimedia de estados guardados en un servidor como parte del funcionamiento normal de la aplicación.",
-        "privacySection6Paragraph3": "Los archivos que guardas permanecen en tu dispositivo hasta que decidas eliminarlos mediante las funciones disponibles del dispositivo, la galería, el administrador de archivos o la aplicación.",
-
-        "privacySection7": "7. Compartir información con terceros",
-        "privacySection7Paragraph1": "Statusly no vende, alquila ni comercializa tu información personal.",
-        "privacySection7Paragraph2": "En la versión actual de la aplicación, Statusly no envía intencionadamente tus fotos o videos de estados de WhatsApp a servidores de terceros para almacenamiento o publicidad.",
-        "privacySection7Paragraph3": "Si eliges utilizar las funciones de Android para compartir, abrir archivos u otras funciones de terceros, la información o los archivos multimedia que decidas compartir pueden ser gestionados por la aplicación o el servicio que selecciones. Dicho tratamiento se rige por la política de privacidad y los términos del tercero correspondiente.",
-
-        "privacySection8": "8. Servicios y software de terceros",
-        "privacySection8Paragraph1": "Statusly puede utilizar bibliotecas de software de terceros que sean necesarias para proporcionar determinadas funciones técnicas de la aplicación.",
-        "privacySection8Paragraph2": "El software de terceros puede procesar información de acuerdo con su propio funcionamiento técnico y las políticas aplicables.",
-        "privacySection8Paragraph3": "Si futuras versiones de Statusly incorporan análisis, publicidad, informes de errores, servicios en la nube u otros servicios de terceros que recopilen o transmitan datos de los usuarios, esta Política de Privacidad se actualizará para explicar las prácticas de datos correspondientes.",
-
-        "privacySection9": "9. Publicidad",
-        "privacySection9Paragraph1": "La versión actual de Statusly no utiliza servicios de publicidad como parte de sus funciones principales.",
-        "privacySection9Paragraph2": "Si se introducen servicios de publicidad en una versión futura, esta Política de Privacidad se actualizará para explicar la tecnología publicitaria, las prácticas de datos y los servicios de terceros correspondientes.",
-
-        "privacySection10": "10. Seguridad de los datos",
-        "privacySection10Paragraph1": "Se toman medidas razonables para proteger la información gestionada por Statusly y limitar el acceso a la información a lo necesario para el funcionamiento de la aplicación.",
-        "privacySection10Paragraph2": "Dado que Statusly procesa principalmente los archivos multimedia de estados compatibles localmente en tu dispositivo Android, tus archivos multimedia de estados normalmente no se transmiten a un servidor de Statusly para su almacenamiento.",
-        "privacySection10Paragraph3": "Sin embargo, ningún sistema de almacenamiento electrónico ni método de transmisión puede garantizar una seguridad completa. También debes utilizar las funciones de seguridad proporcionadas por tu dispositivo Android para proteger tus archivos e información.",
-
-        "privacySection11": "11. Conservación y eliminación de datos",
-        "privacySection11Paragraph1": "Statusly no mantiene una cuenta en un servidor que contenga tu información personal.",
-        "privacySection11Paragraph2": "Las preferencias locales de la aplicación permanecen en tu dispositivo mientras sean necesarias para la aplicación. Dependiendo de tu dispositivo Android y de su configuración, desinstalar Statusly o borrar los datos de la aplicación puede eliminar los datos almacenados localmente.",
-        "privacySection11Paragraph3": "Las fotos y videos que guardas son archivos almacenados en tu dispositivo. Puedes eliminar estos archivos mediante la galería de tu dispositivo, el administrador de archivos u otra función de eliminación disponible.",
-        "privacySection11Paragraph4": "Como Statusly no requiere cuentas de usuario en la versión actual, no existe una cuenta de Statusly cuya eliminación debas solicitar.",
-
-        "privacySection12": "12. Privacidad de los menores",
-        "privacySection12Paragraph1": "Statusly no está diseñado específicamente para niños.",
-        "privacySection12Paragraph2": "No recopilamos conscientemente información personal de niños a través de la aplicación. Si crees que un menor nos ha proporcionado información personal, ponte en contacto con nosotros para que podamos revisar el caso.",
-
-        "privacySection13": "13. Descargo de responsabilidad sobre WhatsApp y Meta",
-        "privacySection13Paragraph1": "Statusly es una aplicación independiente y no está afiliada, respaldada, patrocinada ni conectada oficialmente con WhatsApp o Meta Platforms, Inc.",
-        "privacySection13Paragraph2": "\"WhatsApp\" y los nombres, marcas comerciales y logotipos relacionados pertenecen a sus respectivos propietarios.",
-        "privacySection13Paragraph3": "Statusly es una herramienta de terceros destinada a ayudar a los usuarios a gestionar y guardar archivos multimedia de estados a los que están autorizados a acceder y guardar.",
-
-        "privacySection14": "14. Tu responsabilidad con respecto al contenido guardado",
-        "privacySection14Paragraph1": "Statusly proporciona herramientas para guardar archivos multimedia que son accesibles para ti en tu dispositivo.",
-        "privacySection14Paragraph2": "Eres responsable de asegurarte de tener los derechos, permisos o autorizaciones correspondientes para guardar, copiar, compartir o utilizar de cualquier otra forma cualquier foto, video u otro contenido al que accedas mediante la aplicación.",
-        "privacySection14Paragraph3": "Debes respetar la privacidad, los derechos de autor, la propiedad intelectual y otros derechos legales de los creadores de contenido y de otras personas.",
-
-        "privacySection15": "15. Cambios en esta Política de Privacidad",
-        "privacySection15Paragraph1": "Esta Política de Privacidad puede actualizarse periódicamente para reflejar cambios en Statusly, cambios en las leyes aplicables o cambios en las prácticas de datos.",
-        "privacySection15Paragraph2": "Cuando se realicen cambios, se actualizará la fecha de \"Última actualización\" que aparece en la parte superior de esta página.",
-        "privacySection15Paragraph3": "Te recomendamos revisar periódicamente esta Política de Privacidad para mantenerte informado sobre cómo Statusly gestiona la información.",
-
-        "privacySection16": "16. Contacto",
-        "privacySection16Paragraph1": "Si tienes preguntas, inquietudes o solicitudes relacionadas con esta Política de Privacidad o con las prácticas de privacidad de Statusly, ponte en contacto con:",
-        "privacyCopyright": "© 2026 Iszy_Man. Todos los derechos reservados.",
-        "privacyDisclaimer": "Statusly es una aplicación independiente y no está afiliada a WhatsApp ni a Meta Platforms, Inc.",
-
-
-
-
-        "termsConditions": "Términos y condiciones",
-        "statuslyTermsConditions": "Términos y condiciones de Statusly",
-        "lastUpdatedSeptember11": "Última actualización: 11 de septiembre de 2026",
-        "termsIntro": "Lee atentamente estos Términos y condiciones antes de utilizar Statusly.",
-
-        "termsSection1": "1. Aceptación de estos términos",
-        "terms1Paragraph1": "Estos Términos y condiciones («Términos») regulan el uso de la aplicación móvil Statusly («Statusly», «la aplicación» o «nuestra aplicación»).",
-        "terms1Paragraph2": "Al descargar, instalar, acceder o utilizar Statusly, aceptas quedar sujeto a estos Términos.",
-        "terms1Paragraph3": "Si no estás de acuerdo con estos Términos, no debes utilizar la aplicación.",
-
-        "termsSection2": "2. Descripción de la aplicación",
-        "terms2Paragraph1": "Statusly es una aplicación de utilidad diseñada para ayudar a los usuarios a ver y guardar fotos y videos de estados de WhatsApp compatibles a los que puedan acceder en su dispositivo Android.",
-        "terms2Paragraph2": "La aplicación no proporciona cuentas de WhatsApp, servicios de mensajería de WhatsApp ni servicios de gestión de cuentas de WhatsApp.",
-
-        "termsSection3": "3. Elegibilidad",
-        "terms3Paragraph1": "Eres responsable de asegurarte de que el uso de Statusly esté permitido según las leyes y normativas que te sean aplicables.",
-        "terms3Paragraph2": "Si no tienes permitido legalmente utilizar una aplicación de este tipo en tu ubicación, no debes utilizar Statusly.",
-
-        "termsSection4": "4. Uso adecuado de Statusly",
-        "terms4Paragraph1": "Aceptas utilizar Statusly únicamente con fines legales y de acuerdo con estos Términos.",
-        "terms4Paragraph2": "No debes utilizar Statusly para:",
-        "terms4Bullet1": "Violar cualquier ley o normativa aplicable.",
-        "terms4Bullet2": "Infringir los derechos de autor, marcas comerciales, privacidad, publicidad, propiedad intelectual u otros derechos de otra persona.",
-        "terms4Bullet3": "Guardar, copiar, distribuir o utilizar contenido sin la autorización correspondiente cuando dicha autorización sea necesaria.",
-        "terms4Bullet4": "Acosar, amenazar, suplantar o perjudicar a otra persona.",
-        "terms4Bullet5": "Intentar interferir, dañar, realizar ingeniería inversa o interrumpir la aplicación o sus sistemas de soporte, excepto cuando dicha actividad esté expresamente permitida por la legislación aplicable.",
-        "terms4Bullet6": "Utilizar la aplicación para actividades fraudulentas, abusivas o ilegales.",
-
-        "termsSection5": "5. Responsabilidad sobre el contenido guardado",
-        "terms5Paragraph1": "Statusly no determina si tienes permiso para guardar, copiar, compartir, publicar o utilizar de cualquier otra forma una foto o video determinado.",
-        "terms5Paragraph2": "Eres responsable de determinar si tienes los derechos o permisos necesarios para utilizar el contenido al que accedes mediante Statusly.",
-        "terms5Paragraph3": "También eres responsable de cómo utilizas cualquier contenido guardado mediante la aplicación.",
-        "terms5Paragraph4": "Debes respetar los derechos y deseos de los creadores, propietarios y demás personas representadas en el contenido.",
-
-        "termsSection6": "6. Aviso legal sobre WhatsApp y Meta",
-        "terms6Paragraph1": "Statusly es una aplicación independiente de terceros.",
-        "terms6Paragraph2": "Statusly no está afiliada, respaldada, patrocinada ni conectada oficialmente con WhatsApp o Meta Platforms, Inc.",
-        "terms6Paragraph3": "WhatsApp, Meta y sus respectivos nombres, marcas comerciales, logotipos y propiedad intelectual relacionada pertenecen a sus respectivos propietarios.",
-        "terms6Paragraph4": "Statusly no reclama la propiedad de las marcas comerciales ni de la propiedad intelectual de WhatsApp o Meta.",
-
-        "termsSection7": "7. Privacidad",
-        "terms7Paragraph1": "El uso de Statusly también está sujeto a nuestra Política de privacidad.",
-        "terms7Paragraph2": "La Política de privacidad explica cómo Statusly gestiona la información y los permisos necesarios para el funcionamiento de la aplicación.",
-
-        "termsSection8": "8. Permisos de la aplicación",
-        "terms8Paragraph1": "Statusly puede solicitar acceso a archivos, carpetas, fotos, videos u otros recursos del dispositivo que sean necesarios para las funciones de guardado de estados de la aplicación.",
-        "terms8Paragraph2": "Tú decides si otorgas los permisos o el acceso a carpetas solicitados mediante el sistema operativo Android.",
-        "terms8Paragraph3": "Si no concedes el acceso necesario para una función determinada, dicha función puede no funcionar correctamente.",
-
-        "termsSection9": "9. Archivos guardados",
-        "terms9Paragraph1": "Cuando utilizas Statusly para guardar contenido multimedia, los archivos guardados se almacenan en tu dispositivo.",
-        "terms9Paragraph2": "Eres responsable de gestionar, proteger, realizar copias de seguridad y eliminar los archivos guardados mediante la aplicación.",
-        "terms9Paragraph3": "No somos responsables de los archivos que elimines, muevas, sobrescribas, pierdas o que de cualquier otra forma dejen de estar disponibles en tu dispositivo.",
-
-        "termsSection10": "10. Disponibilidad de la aplicación",
-        "terms10Paragraph1": "Nuestro objetivo es mantener Statusly disponible y funcional, pero no garantizamos que la aplicación funcione siempre sin interrupciones, errores, retrasos o problemas de compatibilidad.",
-        "terms10Paragraph2": "La funcionalidad de Statusly puede verse afectada por factores fuera de nuestro control, incluidas las actualizaciones de Android, la configuración del dispositivo, las limitaciones de almacenamiento, los cambios en el sistema de archivos, los cambios de WhatsApp, las restricciones del sistema operativo u otros cambios de terceros.",
-
-        "termsSection11": "11. Cambios en la aplicación",
-        "terms11Paragraph1": "Statusly puede ser modificado, actualizado, mejorado, restringido, suspendido o descontinuado, total o parcialmente, en cualquier momento.",
-        "terms11Paragraph2": "Las actualizaciones pueden cambiar el funcionamiento de determinadas funciones o introducir nuevas funcionalidades.",
-
-        "termsSection12": "12. Servicios de terceros",
-        "terms12Paragraph1": "Statusly puede interactuar con funciones proporcionadas por aplicaciones o servicios de terceros, incluida la funcionalidad del sistema Android, o depender de ellas.",
-        "terms12Paragraph2": "Las aplicaciones y servicios de terceros se rigen por sus propios términos y políticas. Statusly no es responsable de la disponibilidad, contenido, políticas o prácticas de los servicios de terceros.",
-
-        "termsSection13": "13. Propiedad intelectual",
-        "terms13Paragraph1": "Salvo que se indique lo contrario, el software original, diseño, marca, interfaz, gráficos, textos y otros materiales originales que forman parte de Statusly están protegidos por las leyes de propiedad intelectual aplicables.",
-        "terms13Paragraph2": "No puedes reproducir, modificar, distribuir, vender, sublicenciar ni explotar comercialmente la aplicación o sus componentes originales, excepto cuando la legislación aplicable o el titular de los derechos correspondiente lo permita expresamente.",
-
-        "termsSection14": "14. Ausencia de garantías",
-        "terms14Paragraph1": "En la máxima medida permitida por la legislación aplicable, Statusly se proporciona «tal cual» y «según disponibilidad».",
-        "terms14Paragraph2": "No garantizamos que la aplicación esté siempre disponible, libre de errores, segura, sea compatible con todos los dispositivos Android o pueda acceder a todos los tipos de contenido multimedia de estados de WhatsApp.",
-        "terms14Paragraph3": "No garantizamos que todas las fotos o videos de estado sean detectados, mostrados, previsualizados o guardados correctamente.",
-
-        "termsSection15": "15. Limitación de responsabilidad",
-        "terms15Paragraph1": "En la máxima medida permitida por la legislación aplicable, no seremos responsables de daños indirectos, incidentales, especiales, consecuentes o punitivos derivados de tu uso de Statusly o relacionados con él.",
-        "terms15Paragraph2": "Esto puede incluir, cuando la ley lo permita, la pérdida de archivos, pérdida de datos, problemas del dispositivo, pérdida de beneficios, interrupción del servicio o problemas causados por aplicaciones o servicios de terceros.",
-        "terms15Paragraph3": "Nada de lo dispuesto en estos Términos pretende excluir o limitar una responsabilidad que legalmente no pueda excluirse o limitarse conforme a la legislación aplicable.",
-
-        "termsSection16": "16. Terminación",
-        "terms16Paragraph1": "Puedes dejar de utilizar Statusly en cualquier momento desinstalando la aplicación de tu dispositivo.",
-        "terms16Paragraph2": "El acceso a la aplicación o a determinadas funciones también puede restringirse o interrumpirse cuando sea necesario por motivos de seguridad, legales, técnicos u operativos.",
-
-        "termsSection17": "17. Cambios en estos Términos",
-        "terms17Paragraph1": "Estos Términos pueden actualizarse periódicamente.",
-        "terms17Paragraph2": "Cuando se realicen cambios, se actualizará la fecha de «Última actualización» en la parte superior de esta página.",
-        "terms17Paragraph3": "El uso continuado de Statusly después de que los Términos actualizados estén disponibles significa que aceptas los Términos actualizados en la medida permitida por la legislación aplicable.",
-
-        "termsSection18": "18. Ley aplicable",
-        "terms18Paragraph1": "Estos Términos se regirán e interpretarán de acuerdo con la legislación aplicable, sin tener en cuenta los principios de conflicto de leyes, excepto cuando la legislación aplicable disponga lo contrario.",
-        "terms18Paragraph2": "Nada de lo dispuesto en estos Términos elimina o limita los derechos que puedas tener en virtud de las leyes obligatorias de protección al consumidor que te sean aplicables.",
-
-        "termsSection19": "19. Contacto",
-        "terms19Paragraph1": "Si tienes preguntas sobre estos Términos y condiciones o sobre Statusly, ponte en contacto con:",
-
-        "allRightsReserved": "© 2026 Iszy_Man. Todos los derechos reservados.",
-        "independentAppDisclaimer": "Statusly es una aplicación independiente y no está afiliada con WhatsApp ni Meta Platforms, Inc.",
-
-
-        "status": "Estado",
-        "alreadySavedToGallery": "Ya se ha guardado en tu galería.",
-        "savedToGallery": "Guardado en tu galería.",
-        "unableToSaveStatus": "No se pudo guardar el estado.",
-        "unableToSaveStatusWithError": "No se pudo guardar el estado: {error}",
-        "unableToShareStatus": "No se pudo compartir el estado.",
-        "unableToShareStatusWithError": "No se pudo compartir el estado: {error}",
-        "videoFileDoesNotExist": "El archivo de vídeo no existe.",
-        "videoFileIsEmpty": "El archivo de vídeo está vacío.",
-        "unableToPlayVideo": "No se pudo reproducir el vídeo.",
-        "saving": "Guardando...",
-        "download": "Descargar",
-        "sharing": "Compartiendo...",
-        "share": "Compartir",
-
-
-        "saveSourceStatusTitle": "Guardar estados de {sourceName}\nVídeos y fotos",
-        "@saveSourceStatusTitle": {
-          "placeholders": {
-            "sourceName": {}
-          }
-        },
-        "allowAccessToStatusesFolder": "Permitir el acceso a la\ncarpeta \".Statuses\"",
-        "allowAccessButton": "Permitir acceso 👈",
-        "repost": "Republicar",
-        "save": "Guardar",
-        "delete": "Eliminar",
-        "setupFolderInstructions": "**Pasos para configurar el acceso a los estados**\n\n• Elige tu aplicación a continuación\n• Toca **Usar esta carpeta**\n• Luego toca **Permitir** para ver los estados.",
-        "folderTab": "Carpetas",
-        "folderNew": "Nueva carpeta",
-        "folderRename": "Renombrar carpeta",
-        "folderName": "Nombre de la carpeta",
-        "folderCreate": "Crear",
-        "folderDuplicateName": "Ya existe una carpeta con este nombre.",
-        "folderNameInvalid": "Introduce un nombre de entre 1 y 40 caracteres.",
-        "folderOperationFailed": "No se pudieron actualizar las carpetas. Inténtalo de nuevo.",
-        "folderMoveTo": "Mover a una carpeta",
-        "folderNoFolder": "Sin carpeta",
-        "folderKeepInAll": "Mantener en Fotos y Vídeos sin una carpeta",
-        "folderItemCount": "{count, plural, =0{Sin elementos} =1{1 elemento} other{{count} elementos}}",
-        "@folderItemCount": {
-          "placeholders": {
-            "count": {
-              "type": "int"
-            }
-          }
-        },
-        "folderOptions": "Opciones",
-        "folderSelect": "Seleccionar",
-        "folderDelete": "Eliminar carpeta",
-        "folderDeleteTitle": "¿Eliminar «{name}»?",
-        "@folderDeleteTitle": {
-          "placeholders": {
-            "name": {
-              "type": "String"
-            }
-          }
-        },
-        "folderDeleteExplanation": "Tus fotos y vídeos permanecerán en Fotos y Vídeos. Solo se eliminará esta carpeta.",
-        "folderItemsMoved": "Carpeta actualizada.",
-        "folderEmptyList": "Crea tu primera carpeta para organizar tus fotos y vídeos guardados.",
-        "folderSelectedCount": "{count, plural, =0{Ningún elemento seleccionado} =1{1 elemento seleccionado} other{{count} elementos seleccionados}}",
-        "@folderSelectedCount": {
-          "placeholders": {
-            "count": {
-              "type": "int"
-            }
-          }
-        },
-        "folderSelectAll": "Seleccionar todo",
-        "folderMove": "Mover",
-        "folderNoItems": "Todavía no hay elementos guardados aquí",
-        "folderAddHint": "En Guardados, selecciona fotos o vídeos y elige Mover a una carpeta.",
-        "folderSaveHint": "Los estados que guardes aparecerán aquí.",
-        "folderRetry": "Intentar de nuevo",
-        "folderLoadFailed": "No se pudieron cargar los archivos guardados o las carpetas. Inténtalo de nuevo.",
-        "folderOpenFailed": "No se pudo abrir este elemento guardado. Actualiza e inténtalo de nuevo.",
-        "folderStatusSaved": "Estado guardado",
-        "folderAddTo": "Añadir a una carpeta",
-        "folderMovedSuccess": "{count, plural, =1{Estado movido a «{name}» correctamente.} other{{count} estados movidos a «{name}» correctamente.}}",
-          "shareApp": "Compartir aplicación",
-          "shareAppSubtitle": "Ayuda a tus amigos a descubrir Statusly",
-          "shareAppTitle": "Compartir Statusly",
-          "shareAppSubject": "Prueba Statusly",
-          "shareAppMessage": "Guarda, organiza y comparte fotos y videos de los estados de WhatsApp con Statusly. Compatible con WhatsApp y WhatsApp Business.\n\nDescárgala en Google Play:",
-          "shareAppError": "No se pudieron abrir las opciones para compartir. Inténtalo de nuevo."
-
+  "shareApp": "Compartir aplicación",
+  "shareAppSubtitle": "Ayuda a tus amigos a descubrir Statusly",
+  "shareAppTitle": "Compartir Statusly",
+  "shareAppSubject": "Prueba Statusly",
+  "shareAppMessage": "Guarda, organiza y comparte fotos y vídeos de los estados de WhatsApp con Statusly. Compatible con WhatsApp y WhatsApp Business.\n\nDescárgala en Google Play:",
+  "shareAppError": "No se pudieron abrir las opciones para compartir. Inténtalo de nuevo."
 }

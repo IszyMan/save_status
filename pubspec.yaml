@@ -1,7 +1,7 @@
 name: status_saver
-description: "Save status photos and videos"
+description: "Status saver with folders for WhatsApp and WhatsApp Business"
 publish_to: 'none'
-version: 1.0.0+3
+version: 1.0.0+7
 
 environment:
   sdk: ^3.11.5
@@ -21,6 +21,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   share_plus: ^12.0.2
+  google_mobile_ads: 9.2.0
 
 dev_dependencies:
   flutter_test:

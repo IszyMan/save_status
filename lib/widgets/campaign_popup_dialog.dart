@@ -29,33 +29,14 @@ class CampaignPopupDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final template = _text('template', 'gift_card');
-
-    final backgroundStart = _color(
-      'background_start',
-      const Color(0xFFE0FCFC),
-    );
-
-    final backgroundEnd = _color(
-      'background_end',
-      const Color(0xFF99F3E9),
-    );
-
-    final accent = _color(
-      'accent_color',
-      const Color(0xFF00BFA5),
-    );
-
-    final textColor = _color(
-      'text_color',
-      const Color(0xFF173B36),
-    );
-
-    final buttonTextColor = _color(
-      'button_text_color',
-      Colors.white,
-    );
-
     final hasGift = template != 'simple_card';
+    final isFloatingGift = template == 'gift_float';
+
+    final backgroundStart = _color('background_start', const Color(0xFFE0FCFC));
+    final backgroundEnd = _color('background_end', const Color(0xFF99F3E9));
+    final accent = _color('accent_color', const Color(0xFF00BFA5));
+    final textColor = _color('text_color', const Color(0xFF173B36));
+    final buttonTextColor = _color('button_text_color', Colors.white);
 
     final giftAlignment = switch (template) {
       'gift_corner_left' => Alignment.topLeft,
@@ -66,10 +47,7 @@ class CampaignPopupDialog extends StatelessWidget {
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      insetPadding: const EdgeInsets.symmetric(
-        horizontal: 28,
-        vertical: 24,
-      ),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
       child: ConstrainedBox(
         constraints: BoxConstraints(
           maxWidth: 320,
@@ -81,27 +59,16 @@ class CampaignPopupDialog extends StatelessWidget {
             children: [
               Stack(
                 children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                      top: hasGift ? 28 : 0,
-                    ),
-                    child: Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.fromLTRB(
-                        20,
-                        hasGift ? 38 : 22,
-                        20,
-                        20,
-                      ),
+                  Positioned.fill(
+                    top: hasGift ? 28 : 0,
+                    bottom: isFloatingGift ? 23 : 0,
+                    child: DecoratedBox(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(24),
                         gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [
-                            backgroundStart,
-                            backgroundEnd,
-                          ],
+                          colors: [backgroundStart, backgroundEnd],
                         ),
                         border: Border.all(
                           color: Colors.white.withValues(alpha: 0.65),
@@ -114,82 +81,81 @@ class CampaignPopupDialog extends StatelessWidget {
                           ),
                         ],
                       ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            _text('heading', 'Rewards available!'),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: textColor,
-                              fontSize: 21,
-                              height: 1.2,
-                              fontWeight: FontWeight.w900,
-                            ),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      isFloatingGift ? 76 : (hasGift ? 66 : 22),
+                      20,
+                      isFloatingGift ? 0 : 20,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          _text('heading', 'Rewards available!'),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: textColor,
+                            fontSize: isFloatingGift ? 24 : 21,
+                            height: 1.2,
+                            fontWeight: FontWeight.w900,
                           ),
-
-                          const SizedBox(height: 14),
-
-                          Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 16,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(
-                                alpha: 0.58,
+                        ),
+                        const SizedBox(height: 14),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 16,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.58),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                _text('title', 'Complete tasks and earn rewards'),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: textColor,
+                                  fontSize: 19,
+                                  height: 1.25,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  _text(
-                                    'title',
-                                    'Complete tasks and earn rewards',
-                                  ),
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: textColor,
-                                    fontSize: 19,
-                                    height: 1.25,
-                                    fontWeight: FontWeight.w800,
-                                  ),
+                              const SizedBox(height: 9),
+                              Text(
+                                _text(
+                                  'message',
+                                  'View the campaign requirements and available rewards.',
                                 ),
-
-                                const SizedBox(height: 9),
-
-                                Text(
-                                  _text(
-                                    'message',
-                                    'View the campaign requirements '
-                                        'and available rewards.',
-                                  ),
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: textColor,
-                                    fontSize: 13,
-                                    height: 1.45,
-                                  ),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: textColor,
+                                  fontSize: 13,
+                                  height: 1.45,
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-
-                          const SizedBox(height: 16),
-
-                          SizedBox(
+                        ),
+                        const SizedBox(height: 16),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: isFloatingGift ? 10 : 0,
+                          ),
+                          child: SizedBox(
                             width: double.infinity,
                             child: FilledButton(
-                              onPressed: () {
-                                Navigator.of(context).pop(true);
-                              },
+                              onPressed: () => Navigator.of(context).pop(true),
                               style: FilledButton.styleFrom(
                                 backgroundColor: accent,
                                 foregroundColor: buttonTextColor,
-                                minimumSize: const Size(0, 48),
+                                minimumSize: Size(0, isFloatingGift ? 52 : 48),
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 16,
                                   vertical: 12,
@@ -201,46 +167,37 @@ class CampaignPopupDialog extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              child: const Text(
-                                'View rewards',
-                                style: TextStyle(
+                              child: Text(
+                                _text('button_label', 'View rewards'),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-
                   if (hasGift)
                     Positioned(
                       top: 0,
-                      left: 0,
-                      right: 0,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 18,
-                        ),
-                        child: Align(
-                          alignment: giftAlignment,
-                          child: _buildGift(template),
-                        ),
+                      left: 18,
+                      right: 18,
+                      child: Align(
+                        alignment: giftAlignment,
+                        child: _buildGift(template),
                       ),
                     ),
                 ],
               ),
-
-              const SizedBox(height: 14),
-
+              SizedBox(height: isFloatingGift ? 18 : 14),
               Material(
                 color: Colors.white.withValues(alpha: 0.12),
                 shape: const CircleBorder(
-                  side: BorderSide(
-                    color: Colors.white70,
-                  ),
+                  side: BorderSide(color: Colors.white70),
                 ),
                 child: IconButton(
                   tooltip: 'Close announcement',
@@ -248,9 +205,7 @@ class CampaignPopupDialog extends StatelessWidget {
                     minWidth: 48,
                     minHeight: 48,
                   ),
-                  onPressed: () {
-                    Navigator.of(context).pop(false);
-                  },
+                  onPressed: () => Navigator.of(context).pop(false),
                   icon: const Icon(
                     Icons.close_rounded,
                     color: Colors.white,
@@ -267,6 +222,19 @@ class CampaignPopupDialog extends StatelessWidget {
 
   Widget _buildGift(String template) {
     switch (template) {
+
+      case 'gift_float':
+        return const SizedBox(
+          width: 70,
+          height: 70,
+          child: FittedBox(
+            child: _GiftPackage(
+              boxColor: Color(0xFF21AA84),
+              lidColor: Color(0xFF38CFA3),
+              ribbonColor: Color(0xFFFFC83D),
+            ),
+          ),
+        );
       case 'gift_corner_left':
         return Transform.rotate(
           angle: -0.14,
@@ -357,17 +325,8 @@ class _GiftPackage extends StatelessWidget {
         child: Stack(
           alignment: Alignment.topCenter,
           children: [
-            Positioned(
-              top: 5,
-              left: 12,
-              child: _bow(-0.5),
-            ),
-            Positioned(
-              top: 5,
-              right: 12,
-              child: _bow(0.5),
-            ),
-
+            Positioned(top: 5, left: 12, child: _bow(-0.5)),
+            Positioned(top: 5, right: 12, child: _bow(0.5)),
             Positioned(
               top: 24,
               left: 7,
@@ -387,17 +346,12 @@ class _GiftPackage extends StatelessWidget {
                 ),
               ),
             ),
-
             Positioned(
               top: 31,
               left: 7,
               right: 7,
-              child: Container(
-                height: 7,
-                color: ribbonColor,
-              ),
+              child: Container(height: 7, color: ribbonColor),
             ),
-
             Positioned(
               top: 18,
               left: 3,
@@ -410,14 +364,10 @@ class _GiftPackage extends StatelessWidget {
                 ),
               ),
             ),
-
             Positioned(
               top: 18,
               bottom: 1,
-              child: Container(
-                width: 9,
-                color: ribbonColor,
-              ),
+              child: Container(width: 9, color: ribbonColor),
             ),
           ],
         ),

@@ -5,210 +5,155 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../services/rewards_api_service.dart';
-import '../theme/app_theme.dart';
 import 'reward_redemption_screen.dart';
 
 class CampaignProgressScreen extends StatefulWidget {
-  final Map<String, dynamic> enrolment;
-  final String? referralCode;
-
   const CampaignProgressScreen({
     super.key,
     required this.enrolment,
     this.referralCode,
   });
 
+  final Map<String, dynamic> enrolment;
+  final String? referralCode;
+
   @override
-  State<CampaignProgressScreen> createState() =>
-      _CampaignProgressScreenState();
+  State<CampaignProgressScreen> createState() => _CampaignProgressScreenState();
 }
 
 class _CampaignProgressScreenState extends State<CampaignProgressScreen>
     with WidgetsBindingObserver {
-  final RewardsApiService _api = RewardsApiService();
+  static const _background = Color(0xFFF8FCF9);
+  static const _ink = Color(0xFF192F28);
+  static const _muted = Color(0xFF465E56);
+  static const _green = Color(0xFF0B5945);
+  static const _olive = Color(0xFF39532B);
+  static const _lemon = Color(0xFFD4F58F);
+  static const _lemonSurface = Color(0xFFF0FAD8);
+  static const _lemonBorder = Color(0xFFE1EDC2);
+  static const _border = Color(0xFFE2EAE4);
 
+  final _api = RewardsApiService();
   late Map<String, dynamic> _enrolment;
-
   Timer? _cooldownTimer;
+  DateTime _now = DateTime.now();
   bool _refreshing = false;
-
-  DateTime _currentTime = DateTime.now();
+  bool _referralLinkShared = false;
 
   @override
   void initState() {
     super.initState();
-
     _enrolment = Map<String, dynamic>.from(widget.enrolment);
-
     WidgetsBinding.instance.addObserver(this);
-
-    _startCooldownTimer();
+    _cooldownTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (mounted) setState(() => _now = DateTime.now());
+    });
   }
 
   @override
   void dispose() {
     _cooldownTimer?.cancel();
-
     WidgetsBinding.instance.removeObserver(this);
-
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && mounted) {
-      _updateCurrentTime();
+    if (state == AppLifecycleState.resumed) {
       _refreshEnrolment();
     }
   }
 
-  void _startCooldownTimer() {
-    _cooldownTimer?.cancel();
-
-    _cooldownTimer = Timer.periodic(
-      const Duration(seconds: 30),
-          (_) => _updateCurrentTime(),
-    );
-  }
-
-  void _updateCurrentTime() {
-    if (!mounted) return;
-
-    setState(() {
-      _currentTime = DateTime.now();
-    });
-  }
-
-  List<Map<String, dynamic>> _asMapList(dynamic value) {
+  List<Map<String, dynamic>> _maps(dynamic value) {
     if (value is! List) return [];
-
-    return value
-        .whereType<Map>()
-        .map((item) => Map<String, dynamic>.from(item))
-        .toList();
+    return value.whereType<Map>().map(Map<String, dynamic>.from).toList();
   }
 
-  Map<String, dynamic> _asMap(dynamic value) {
-    if (value is Map) {
-      return Map<String, dynamic>.from(value);
-    }
-
-    return {};
+  Map<String, dynamic> _map(dynamic value) {
+    return value is Map ? Map<String, dynamic>.from(value) : {};
   }
 
-  int _intValue(dynamic value) {
-    if (value is num) {
-      return value.toInt();
-    }
+  String _text(dynamic value) => value?.toString().trim() ?? '';
 
-    return int.tryParse(value?.toString() ?? '') ?? 0;
+  int _int(dynamic value) {
+    return value is num ? value.toInt() : int.tryParse(_text(value)) ?? 0;
   }
 
-  double _progress(int current, int target) {
-    if (target <= 0) return 0;
-
-    return (current / target).clamp(0.0, 1.0).toDouble();
-  }
-
-  // Preserves the existing assumption that timezone-less
-  // Laravel timestamps use Africa/Lagos (UTC+1).
   DateTime? _parseApiDate(dynamic value) {
-    if (value == null || value.toString().trim().isEmpty) {
-      return null;
-    }
+    final date = _text(value).replaceFirst(' ', 'T');
+    if (date.isEmpty) return null;
 
-    final normalized = value.toString().trim().replaceFirst(' ', 'T');
-
+    // Timezone-less API timestamps use Africa/Lagos.
     final hasZone = RegExp(
       r'(Z|[+-]\d{2}:?\d{2})$',
       caseSensitive: false,
-    ).hasMatch(normalized);
+    ).hasMatch(date);
 
-    return DateTime.tryParse(
-      hasZone ? normalized : '$normalized+01:00',
-    )?.toLocal();
+    return DateTime.tryParse(hasZone ? date : '$date+01:00')?.toLocal();
   }
 
   String _remainingText(DateTime availableAt) {
-    final remaining = availableAt.difference(_currentTime);
+    final remaining = availableAt.difference(_now);
+    if (remaining <= Duration.zero) return 'Available now';
+    if (remaining < const Duration(hours: 1)) return 'Less than 1 hour left';
 
-    if (remaining <= Duration.zero) {
-      return 'Available now';
-    }
-
-    if (remaining < const Duration(hours: 1)) {
-      return 'Less than 1 hour left';
-    }
-
-    final hours = (
-        remaining.inMicroseconds /
-            const Duration(hours: 1).inMicroseconds
-    ).ceil();
+    final hours = (remaining.inMicroseconds /
+        const Duration(hours: 1).inMicroseconds)
+        .ceil();
 
     return '$hours ${hours == 1 ? 'hour' : 'hours'} left';
   }
 
-  String _referralExplanation(int requiredUniqueSaves) {
-    if (requiredUniqueSaves <= 0) {
-      return 'Share your referral link. Each new user must meet '
-          'this offer’s referral requirements to count towards your task.';
-    }
-
-    final statusWord =
-    requiredUniqueSaves == 1 ? 'status' : 'statuses';
-
-    return 'Share your referral link. Each new user must save '
-        '$requiredUniqueSaves unique $statusWord '
-        'to count towards your task.';
-  }
-
   String get _referralLink {
-    final code = Uri.encodeComponent(
-      widget.referralCode?.trim() ?? '',
-    );
+    final code = Uri.encodeComponent(_text(widget.referralCode));
 
     return 'https://play.google.com/store/apps/details'
-        '?id=com.iszyman.statusly'
-        '&referrer=referral_code%3D$code';
+        '?id=com.iszyman.statusly&referrer=referral_code%3D$code';
   }
 
-  bool get _hasReferralCode =>
-      widget.referralCode != null &&
-          widget.referralCode!.trim().isNotEmpty;
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
 
   Future<void> _copyReferralLink() async {
-    if (!_hasReferralCode) return;
+    if (_text(widget.referralCode).isEmpty) return;
 
-    await Clipboard.setData(
-      ClipboardData(text: _referralLink),
-    );
+    await Clipboard.setData(ClipboardData(text: _referralLink));
 
-    if (!mounted) return;
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Referral link copied.'),
-      ),
-    );
+    if (mounted) _showMessage('Referral link copied.');
   }
 
-  Future<void> _shareReferralLink() async {
-    if (!_hasReferralCode) return;
+  Future<void> _shareReferralLink(int requiredSaves) async {
+    if (_text(widget.referralCode).isEmpty) return;
 
-    await SharePlus.instance.share(
+    final saveRequirement = switch (requiredSaves) {
+      1 => 'save 1 WhatsApp status',
+      > 1 => 'save $requiredSaves different WhatsApp statuses',
+      _ => 'complete the required status saves',
+    };
+
+    final result = await SharePlus.instance.share(
       ShareParams(
         title: 'Join me on Statusly',
         text: 'Save WhatsApp statuses with Statusly!\n\n'
             'Download the app using my referral link:\n'
-            '$_referralLink',
+            '$_referralLink\n\n'
+            'Note: After installing, please $saveRequirement '
+            'in Statusly before your referral counts.',
       ),
     );
+
+    if (mounted && result.status == ShareResultStatus.success) {
+      setState(() => _referralLinkShared = true);
+    }
   }
 
-  Future<void> _openRedemption({
-    required Map<String, dynamic> reward,
-    required List<Map<String, dynamic>> bundles,
-  }) async {
+  Future<void> _openRedemption(
+      Map<String, dynamic> reward,
+      List<Map<String, dynamic>> bundles,
+      ) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => RewardRedemptionScreen(
@@ -218,9 +163,7 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
       ),
     );
 
-    if (mounted) {
-      await _refreshEnrolment();
-    }
+    if (mounted) await _refreshEnrolment();
   }
 
   Future<void> _refreshEnrolment() async {
@@ -228,57 +171,37 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
 
     setState(() {
       _refreshing = true;
-      _currentTime = DateTime.now();
+      _now = DateTime.now();
     });
 
     try {
       final response = await _api.getEnrolments();
+      if (!mounted) return;
 
-      final data = Map<String, dynamic>.from(response);
-      final enrolments = _asMapList(data['enrolments']);
+      final campaignCode = _text(_enrolment['campaign_code']);
 
-      final campaignCode =
-      _enrolment['campaign_code']?.toString();
-
-      for (final item in enrolments) {
-        if (item['campaign_code']?.toString() == campaignCode) {
-          if (!mounted) return;
-
-          setState(() {
-            _enrolment = item;
-            _currentTime = DateTime.now();
-          });
-
+      for (final enrolment in _maps(response['enrolments'])) {
+        if (_text(enrolment['campaign_code']) == campaignCode) {
+          setState(() => _enrolment = enrolment);
           return;
         }
       }
 
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Your reward offer progress was not found in '
-                'the latest response.',
-          ),
-        ),
+      _showMessage(
+        'Your reward offer progress was not found in the latest response.',
       );
     } catch (error) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Could not refresh your progress: '
-                '${error.toString().replaceFirst('Exception: ', '')}',
-          ),
-        ),
-      );
+      if (mounted) {
+        _showMessage(
+          'Could not refresh your progress: '
+              '${error.toString().replaceFirst('Exception: ', '')}',
+        );
+      }
     } finally {
       if (mounted) {
         setState(() {
           _refreshing = false;
-          _currentTime = DateTime.now();
+          _now = DateTime.now();
         });
       }
     }
@@ -286,537 +209,737 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
 
   @override
   Widget build(BuildContext context) {
-    final name =
-        _enrolment['campaign_name']?.toString() ?? 'Reward offer';
-
-    final status =
-        _enrolment['campaign_status']?.toString() ?? 'active';
-
-    final tasks = _asMapList(_enrolment['tasks']);
+    final campaignName = _text(_enrolment['campaign_name']);
+    final status = _text(_enrolment['campaign_status']).toLowerCase();
+    final campaignStatus = status.isEmpty ? 'active' : status;
+    final tasks = _maps(_enrolment['tasks']);
 
     return Scaffold(
+      backgroundColor: _background,
       appBar: AppBar(
-        title: const Text('Your progress'),
+        backgroundColor: _background,
+        foregroundColor: _ink,
+        surfaceTintColor: Colors.transparent,
+        leading: BackButton(
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
+        title: const Text(
+          'Your progress',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
         actions: [
           IconButton(
             tooltip: 'Refresh progress',
             onPressed: _refreshing ? null : _refreshEnrolment,
             icon: _refreshing
-                ? const SizedBox(
-              width: 20,
-              height: 20,
+                ? const SizedBox.square(
+              dimension: 20,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
+                color: _green,
               ),
             )
                 : const Icon(Icons.refresh_rounded),
           ),
+          const SizedBox(width: 8),
         ],
-      ),
-      body: RefreshIndicator(
-        onRefresh: _refreshEnrolment,
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 48),
-          children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.emoji_events_rounded,
-                      size: 38,
-                      color: Color(0xFF7B2FF7),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      name,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Offer status: ${status.replaceAll('_', ' ')}',
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-            const Text(
-              'Your tasks',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: 12),
-            if (tasks.isEmpty)
-              const Card(
-                child: Padding(
-                  padding: EdgeInsets.all(18),
-                  child: Text(
-                    'No task progress is available yet.',
-                  ),
-                ),
-              )
-            else
-              ...tasks.map(_buildTaskCard),
-          ],
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1, color: _border),
         ),
       ),
-    );
-  }
-
-  Widget _buildTaskCard(Map<String, dynamic> progress) {
-    final task = _asMap(progress['task']);
-
-    final title = task['title']?.toString() ?? 'Task';
-    final description = task['description']?.toString() ?? '';
-
-    final taskType =
-        task['type']?.toString().trim().toLowerCase() ?? '';
-
-    final isReferralTask = taskType == 'referrals';
-
-    // Read this participant's qualification rules from the API.
-    // Do not substitute a hardcoded save requirement.
-    final qualificationRules = _asMap(
-      task['qualification_rules'],
-    );
-
-    final requiredUniqueSaves = _intValue(
-      qualificationRules['required_unique_saves'],
-    );
-
-    final target = _intValue(task['target_count']);
-
-    final hasCycle =
-        progress['cycle_number'] != null ||
-            progress['cycle_progress_count'] != null;
-
-    final currentCycleCount = _intValue(
-      hasCycle
-          ? (progress['cycle_progress_count'] ?? progress['progress_count'])
-          : progress['progress_count'],
-    );
-
-    final cycleStatus =
-        progress['cycle_status']?.toString().toLowerCase() ?? '';
-
-    final nextAvailableAt = _parseApiDate(
-      progress['next_available_at'],
-    );
-
-    final waitingForNextTask =
-        nextAvailableAt != null &&
-            nextAvailableAt.isAfter(_currentTime);
-
-    final completedCurrentCycle = hasCycle
-        ? cycleStatus == 'completed' ||
-        (cycleStatus.isEmpty &&
-            target > 0 &&
-            currentCycleCount >= target)
-        : progress['completed_at'] != null ||
-        (target > 0 && currentCycleCount >= target);
-
-    // Preserve the previous completed progress during cooldown.
-    // This affects presentation only, not backend accounting.
-    final showPreviousCompletion =
-        hasCycle &&
-            waitingForNextTask &&
-            cycleStatus == 'cooldown' &&
-            progress['completed_at'] != null;
-
-    final displayCompleted =
-        completedCurrentCycle || showPreviousCompletion;
-
-    final displayCount = displayCompleted && target > 0
-        ? target
-        : currentCycleCount;
-
-    final rewards = _asMapList(progress['rewards']);
-
-    final earnedRewards = rewards.where((reward) {
-      return reward['status']?.toString().toLowerCase() == 'earned';
-    }).toList();
-
-    final bundles = _asMapList(progress['bundles']);
-
-    return Card(
-      margin: const EdgeInsets.only(bottom: 14),
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Icon(
-                  displayCompleted
-                      ? Icons.check_circle_rounded
-                      : isReferralTask
-                      ? Icons.people_alt_rounded
-                      : Icons.track_changes_rounded,
-                  color: displayCompleted
-                      ? const Color(0xFF25D366)
-                      : const Color(0xFF128C7E),
-                ),
-              ],
-            ),
-
-            if (taskType == 'save_media' || description.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                taskType == 'save_media'
-                    ? target > 0
-                    ? 'Just Save $target unique '
-                    '${target == 1 ? 'status' : 'statuses'} '
-                    'to earn mobile data.'
-                    : 'Save qualifying statuses to earn mobile data.'
-                    : description,
-                style: const TextStyle(
-                  color: AppColors.textSecondary,
-                  height: 1.4,
-                ),
-              ),
-            ],
-
-            if (isReferralTask) ...[
-              const SizedBox(height: 14),
-              _buildReferralActions(
-                requiredUniqueSaves: requiredUniqueSaves,
-              ),
-            ],
-
-            const SizedBox(height: 18),
-
-            Text(
-              target > 0
-                  ? '$displayCount of $target completed'
-                  : '$displayCount completed',
-              style: const TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 15,
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: LinearProgressIndicator(
-                value: target > 0
-                    ? _progress(displayCount, target)
-                    : null,
-                minHeight: 9,
-                backgroundColor: Colors.grey.shade200,
-                valueColor: AlwaysStoppedAnimation<Color>(
-                  displayCompleted
-                      ? const Color(0xFF25D366)
-                      : const Color(0xFF128C7E),
-                ),
-              ),
-            ),
-
-            // Claiming remains available on this screen.
-            if (earnedRewards.isNotEmpty) ...[
-              const SizedBox(height: 16),
-              ...earnedRewards.map(
-                    (reward) => _buildEarnedReward(
-                  reward: reward,
-                  bundles: bundles,
-                ),
-              ),
-            ],
-
-            if (waitingForNextTask) ...[
-              const SizedBox(height: 16),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(
-                    Icons.schedule_rounded,
-                    size: 19,
-                    color: AppColors.textSecondary,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      'Next task available: '
-                          '${_remainingText(nextAvailableAt)}',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-
-            if (nextAvailableAt != null &&
-                !waitingForNextTask &&
-                cycleStatus == 'cooldown') ...[
-              const SizedBox(height: 16),
-              const Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.check_circle_outline_rounded,
-                    size: 19,
-                    color: Color(0xFF128C7E),
-                  ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      'You can qualify again. '
-                          'Refresh to update your progress.',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF128C7E),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildReferralActions({
-    required int requiredUniqueSaves,
-  }) {
-    const accent = Color(0xFF128C7E);
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF1F8F6),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: const Color(0xFFD7EAE4),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      body: SafeArea(
+        top: false,
+        child: RefreshIndicator(
+          color: _green,
+          onRefresh: _refreshEnrolment,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 48),
             children: [
-              Container(
-                padding: const EdgeInsets.all(9),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFDFF1EA),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Icon(
-                  Icons.people_alt_rounded,
-                  size: 23,
-                  color: accent,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Invite friends. Earn data.',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      _referralExplanation(requiredUniqueSaves),
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        height: 1.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              if (tasks.isEmpty)
+                _panel(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (campaignName.isNotEmpty) ...[
+                        _heading(campaignName),
+                        const SizedBox(height: 8),
+                      ],
+                      const Text('No task progress is available yet.'),
+                    ],
+                  ),
+                )
+              else
+                for (final progress in tasks)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: _buildTask(progress, campaignName, campaignStatus),
+                  ),
             ],
           ),
-
-          const SizedBox(height: 18),
-
-          if (!_hasReferralCode)
-            const Text(
-              'Your referral code is not available yet.',
-              style: TextStyle(
-                color: AppColors.textSecondary,
-              ),
-            )
-          else ...[
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 14,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: const Color(0xFFE0ECE7),
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'YOUR REFERRAL CODE',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.1,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  SelectableText(
-                    widget.referralCode!.trim(),
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 23,
-                      letterSpacing: 2,
-                      color: accent,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 14),
-
-            // Keep Copy link and Share link on one row.
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _copyReferralLink,
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: accent,
-                      side: const BorderSide(
-                        color: Color(0xFFB8D8CB),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 13,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    icon: const Icon(
-                      Icons.copy_rounded,
-                      size: 18,
-                    ),
-                    label: const Text('Copy link'),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: _shareReferralLink,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: accent,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 13,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    icon: const Icon(
-                      Icons.share_rounded,
-                      size: 18,
-                    ),
-                    label: const Text('Share link'),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ],
+        ),
       ),
     );
   }
 
-  Widget _buildEarnedReward({
-    required Map<String, dynamic> reward,
-    required List<Map<String, dynamic>> bundles,
+  Widget _buildTask(
+      Map<String, dynamic> progress,
+      String campaignName,
+      String campaignStatus,
+      ) {
+    final task = _map(progress['task']);
+    final frequencyDays = int.tryParse(
+      _text(progress['frequency_days'] ?? task['frequency_days']),
+    );
+
+    final frequencyLabel = switch (frequencyDays) {
+      0 => 'Continuously',
+      1 => 'Daily',
+      3 => 'Every 3 days',
+      7 => 'Weekly',
+      _ => null,
+    };
+    final title = _text(task['title']);
+    final type = _text(task['type']).toLowerCase();
+    final isReferral = type == 'referrals';
+    final isSave = type == 'save_media';
+    final target = _int(task['target_count']);
+    final requiredSaves = _int(
+      _map(task['qualification_rules'])['required_unique_saves'],
+    );
+
+    final hasCycle = progress['cycle_number'] != null ||
+        progress['cycle_progress_count'] != null;
+    final rawCount = _int(
+      progress['cycle_progress_count'] ?? progress['progress_count'],
+    );
+    final cycleStatus = _text(progress['cycle_status']).toLowerCase();
+    final nextAvailable = _parseApiDate(progress['next_available_at']);
+    final coolingDown = nextAvailable != null && nextAvailable.isAfter(_now);
+    final reachedTarget = target > 0 && rawCount >= target;
+
+    final completed = hasCycle
+        ? cycleStatus == 'completed' ||
+        (cycleStatus.isEmpty && reachedTarget) ||
+        (cycleStatus == 'cooldown' &&
+            coolingDown &&
+            progress['completed_at'] != null)
+        : progress['completed_at'] != null || reachedTarget;
+
+    final goalMet = completed || reachedTarget;
+    final count = target > 0
+        ? (completed ? target : rawCount.clamp(0, target).toInt())
+        : (rawCount < 0 ? 0 : rawCount);
+
+    final rewards = _maps(progress['rewards']);
+    final earned = rewards.where((reward) {
+      return _text(reward['status']).toLowerCase() == 'earned';
+    }).toList();
+    final bundles = _maps(progress['bundles']);
+
+    final cycleNumber = _text(progress['cycle_number']);
+    final currentRewards = rewards.where((reward) {
+      final rewardCycle = _text(reward['cycle_number']);
+      return cycleNumber.isEmpty ||
+          rewardCycle.isEmpty ||
+          rewardCycle == cycleNumber;
+    }).toList();
+
+    final claimReady = goalMet &&
+        currentRewards.any(
+              (reward) => _text(reward['status']).toLowerCase() == 'earned',
+        );
+    final delivered = goalMet &&
+        !claimReady &&
+        currentRewards.any(
+              (reward) => _text(reward['status']).toLowerCase() == 'delivered',
+        );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _progressCard(
+          campaignName: campaignName,
+          taskTitle: title,
+          status: campaignStatus,
+          frequencyLabel: frequencyLabel,
+          count: count,
+          target: target,
+        ),
+        if (isReferral) ...[
+          const SizedBox(height: 14),
+          _referralCard(requiredSaves),
+        ],
+        const SizedBox(height: 14),
+        _timeline(
+          isReferral: isReferral,
+          isSave: isSave,
+          count: count,
+          target: target,
+          goalMet: goalMet,
+          claimReady: claimReady,
+          delivered: delivered,
+          description: _text(task['description']),
+        ),
+        for (final reward in earned) ...[
+          const SizedBox(height: 12),
+          _panel(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Data reward earned',
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 10),
+                FilledButton(
+                  style: _filledStyle(),
+                  onPressed: bundles.isEmpty
+                      ? null
+                      : () => _openRedemption(reward, bundles),
+                  child: const Text('Claim data'),
+                ),
+              ],
+            ),
+          ),
+        ],
+        if (nextAvailable != null && coolingDown) ...[
+          const SizedBox(height: 12),
+          _notice(
+            Icons.schedule_rounded,
+            'Next task available: ${_remainingText(nextAvailable)}',
+          ),
+        ] else if (nextAvailable != null && cycleStatus == 'cooldown') ...[
+          const SizedBox(height: 12),
+          _notice(
+            Icons.check_circle_outline_rounded,
+            'You can qualify again. Refresh to update your progress.',
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _progressCard({
+    required String campaignName,
+    required String taskTitle,
+    required String status,
+    required String? frequencyLabel,
+    required int count,
+    required int target,
   }) {
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: const Color(0xFFE1F5EF),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
+    final heading = campaignName.isNotEmpty
+        ? campaignName
+        : (taskTitle.isNotEmpty ? taskTitle : 'Task');
+    final showTaskTitle =
+        taskTitle.isNotEmpty && taskTitle.toLowerCase() != heading.toLowerCase();
+    final readableStatus = status.replaceAll('_', ' ');
+    final statusLabel = '${readableStatus[0].toUpperCase()}'
+        '${readableStatus.substring(1)} campaign';
+    final countLabel =
+    target > 0 ? '$count of $target completed' : '$count completed';
+
+    return _panel(
+      Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Icon(
-                Icons.card_giftcard_rounded,
-                color: Color(0xFF128C7E),
+              DecoratedBox(
+                decoration: const ShapeDecoration(
+                  color: Color(0xFFE1F2B8),
+                  shape: StadiumBorder(),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 5,
+                  ),
+                  child: Text(
+                    statusLabel,
+                    style: const TextStyle(
+                      color: _olive,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
               ),
-              SizedBox(width: 8),
+              if (frequencyLabel != null)
+                DecoratedBox(
+                  decoration: const ShapeDecoration(
+                    color: Color(0xFFF6FBE8),
+                    shape: StadiumBorder(
+                      side: BorderSide(color: _lemonBorder),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 5,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.repeat_rounded,
+                          size: 13,
+                          color: _olive,
+                        ),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            frequencyLabel,
+                            style: const TextStyle(
+                              color: _olive,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
               Expanded(
                 child: Text(
-                  'Data reward earned',
-                  style: TextStyle(
+                  heading,
+                  style: const TextStyle(
+                    color: _ink,
+                    fontSize: 25,
+                    height: 1.2,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
               ),
+              const SizedBox(width: 12),
+              _arrow(),
             ],
           ),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: bundles.isEmpty
-                  ? null
-                  : () => _openRedemption(
-                reward: reward,
-                bundles: bundles,
+          if (showTaskTitle) ...[
+            const SizedBox(height: 12),
+            Text(
+              "Target: $taskTitle",
+              style: const TextStyle(
+                color: _ink,
+                fontSize: 16,
+                height: 1.3,
+                fontWeight: FontWeight.w700,
               ),
-              child: const Text('Claim data'),
+            ),
+          ],
+          const SizedBox(height: 10),
+          Text(
+            countLabel,
+            style: const TextStyle(
+              color: _olive,
+              fontSize: 14,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          if (target > 0) ...[
+            const SizedBox(height: 16),
+            ExcludeSemantics(
+              child: Container(
+                width: double.infinity,
+                height: 10,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFDAE7CE),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: FractionallySizedBox(
+                  alignment: Alignment.centerLeft,
+                  widthFactor: count / target,
+                  heightFactor: 1,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: _lemon,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+      color: _lemonSurface,
+      border: _lemonBorder,
+    );
+  }
+
+  Widget _arrow() {
+    return ExcludeSemantics(
+      child: Container(
+        width: 68,
+        height: 68,
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          color: Color(0xFFEBF7CA),
+          boxShadow: [
+            BoxShadow(
+              color: Color(0x29729040),
+              blurRadius: 16,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
+        child: const CircleAvatar(
+          radius: 27,
+          backgroundColor: Color(0xFFE2F2B3),
+          child: CircleAvatar(
+            radius: 19,
+            backgroundColor: _lemon,
+            child: Icon(Icons.north_east_rounded, color: _olive, size: 22),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _referralCard(int requiredSaves) {
+    final code = _text(widget.referralCode);
+    final saveRequirement = requiredSaves == 1
+        ? 'save 1 status'
+        : 'save $requiredSaves different statuses';
+    final qualification = requiredSaves > 0
+        ? 'Each friend must install through your link and $saveRequirement '
+        'before their referral counts.'
+        : 'Each friend must install through your link and meet the campaign '
+        'requirements before their referral counts.';
+
+    return _panel(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _heading('Invite a friend'),
+          const SizedBox(height: 12),
+          if (code.isEmpty)
+            const Text(
+              'Your referral code is not available yet.',
+              style: TextStyle(color: _muted),
+            )
+          else ...[
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF6FBE8),
+                border: Border.all(color: _lemonBorder),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10,
+                runSpacing: 4,
+                children: [
+                  const Text(
+                    'Your referral code',
+                    style: TextStyle(
+                      color: _olive,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  SelectableText(
+                    code,
+                    style: const TextStyle(
+                      color: _olive,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: _green,
+                      side: const BorderSide(color: Color(0xFF92B4A4)),
+                      minimumSize: const Size(0, 46),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    onPressed: _copyReferralLink,
+                    child: const Text('Copy link', textAlign: TextAlign.center),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: FilledButton(
+                    style: _filledStyle(),
+                    onPressed: () => _shareReferralLink(requiredSaves),
+                    child: const Text('Share link', textAlign: TextAlign.center),
+                  ),
+                ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF6FBE8),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  const TextSpan(
+                    text: 'Note: ',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  TextSpan(text: qualification),
+                ],
+              ),
+              style: const TextStyle(
+                color: _olive,
+                fontSize: 13,
+                height: 1.4,
+              ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _timeline({
+    required bool isReferral,
+    required bool isSave,
+    required int count,
+    required int target,
+    required bool goalMet,
+    required bool claimReady,
+    required bool delivered,
+    required String description,
+  }) {
+    final firstDone = goalMet || count > 0 || (isReferral && _referralLinkShared);
+    final remaining = target - count;
+
+    final referralDetail =
+    count == 1 ? '1 friend qualified.' : '$count friends qualified.';
+
+    final secondTitle = isReferral
+        ? (goalMet
+        ? 'Referral goal reached'
+        : remaining == 1
+        ? 'One more friend needs to qualify'
+        : remaining > 1
+        ? '$remaining more friends need to qualify'
+        : 'Friends qualify')
+        : (goalMet
+        ? 'Task goal reached'
+        : isSave && remaining == 1
+        ? 'Save one more status'
+        : isSave && remaining > 1
+        ? 'Save $remaining more statuses'
+        : 'Finish your task');
+
+    return _panel(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _heading('Task progress'),
+          if (description.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              description,
+              style: const TextStyle(color: _muted, height: 1.4),
+            ),
+          ],
+          const SizedBox(height: 16),
+          _step(
+            number: 1,
+            title: isReferral
+                ? 'Share your link'
+                : isSave
+                ? (firstDone ? 'First status saved' : 'Save your first status')
+                : 'Start the task',
+            detail: isReferral
+                ? 'Invite friends who are new to Statusly.'
+                : isSave
+                ? (firstDone
+                ? 'Your first unique status counted.'
+                : 'Save a WhatsApp status in Statusly.')
+                : 'Complete the campaign requirements.',
+            done: firstDone,
+            current: !firstDone,
+          ),
+          _step(
+            number: 2,
+            title: secondTitle,
+            detail: isReferral
+                ? (count > 0
+                ? referralDetail
+                : 'A referral counts after your friend qualifies.')
+                : isSave
+                ? 'Each unique status you save counts once.'
+                : 'Reach the target to earn your reward.',
+            done: goalMet,
+            current: firstDone && !goalMet,
+          ),
+          _step(
+            number: 3,
+            title: delivered ? 'Data delivered' : 'Claim data',
+            detail: delivered
+                ? 'Your data reward has been delivered.'
+                : claimReady
+                ? 'Your data reward is ready to claim.'
+                : goalMet
+                ? 'Refresh to check the latest reward status.'
+                : 'Your reward appears once you finish the task.',
+            done: delivered,
+            current: claimReady,
+            last: true,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _step({
+    required int number,
+    required String title,
+    required String detail,
+    required bool done,
+    required bool current,
+    bool last = false,
+  }) {
+    final markerColor = done
+        ? const Color(0xFFDDEFE3)
+        : current
+        ? _lemon
+        : const Color(0xFFF1F4ED);
+
+    return Stack(
+      children: [
+        if (!last)
+          const Positioned(
+            left: 11,
+            top: 12,
+            bottom: 0,
+            child: SizedBox(width: 1, child: ColoredBox(color: _border)),
+          ),
+        Padding(
+          padding: EdgeInsets.only(bottom: last ? 0 : 14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                label: done
+                    ? 'Step $number complete'
+                    : current
+                    ? 'Current step $number'
+                    : 'Step $number',
+                excludeSemantics: true,
+                child: CircleAvatar(
+                  radius: 12,
+                  backgroundColor: markerColor,
+                  foregroundColor: done ? _green : _olive,
+                  child: done
+                      ? const Icon(Icons.check_rounded, size: 15)
+                      : Text(
+                    '$number',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        color: _ink,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      detail,
+                      style: const TextStyle(
+                        color: _muted,
+                        fontSize: 12,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _notice(IconData icon, String message) {
+    return _panel(
+      Row(
+        children: [
+          Icon(icon, size: 20, color: _green),
+          const SizedBox(width: 8),
+          Expanded(child: Text(message, style: const TextStyle(color: _muted))),
+        ],
+      ),
+    );
+  }
+
+  Widget _heading(String title) {
+    return Text(
+      title,
+      style: const TextStyle(
+        color: _ink,
+        fontSize: 18,
+        fontWeight: FontWeight.w800,
+      ),
+    );
+  }
+
+  Widget _panel(
+      Widget child, {
+        Color color = Colors.white,
+        Color border = _border,
+      }) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: border),
+      ),
+      child: child,
+    );
+  }
+
+  ButtonStyle _filledStyle() {
+    return FilledButton.styleFrom(
+      backgroundColor: _lemon,
+      foregroundColor: _ink,
+      minimumSize: const Size(0, 46),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
       ),
     );
   }
