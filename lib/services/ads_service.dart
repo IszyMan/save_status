@@ -12,6 +12,18 @@ class AdsService extends ChangeNotifier {
   static const String bannerAdUnitId =
       'ca-app-pub-8948190790473049/8354903552';
 
+
+  static const String _interstitialAdUnitId = kReleaseMode
+      ? 'ca-app-pub-8948190790473049/5607450120'
+      : 'ca-app-pub-3940256099942544/1033173712';
+
+  InterstitialAd? _navigationAd;
+  DateTime? _navigationAdLoadedAt;
+  bool _loadingNavigationAd = false;
+  bool _navigationAdShownThisSession = false;
+  int _navigationAdGeneration = 0;
+
+
   static const String _samsungTestDeviceId =
       'C04C51AC1E64414B15E2B29D774D8E7C';
 
@@ -88,6 +100,7 @@ class AdsService extends ChangeNotifier {
     } finally {
       _busy = false;
       notifyListeners();
+      preloadNavigationAd();
     }
   }
 
@@ -181,6 +194,130 @@ class AdsService extends ChangeNotifier {
     _canShowAds = true;
   }
 
+
+  void preloadNavigationAd() {
+    if (!_supported ||
+        !_canShowAds ||
+        _busy ||
+        _loadingNavigationAd ||
+        _navigationAdShownThisSession ||
+        _navigationAd != null ||
+        _interstitialAdUnitId.isEmpty) {
+      return;
+    }
+
+    _loadingNavigationAd = true;
+    final generation = _navigationAdGeneration;
+
+    unawaited(_loadNavigationAd(generation));
+  }
+
+  Future<void> _loadNavigationAd(int generation) async {
+    try {
+      await InterstitialAd.load(
+        adUnitId: _interstitialAdUnitId,
+        request: const AdRequest(),
+        adLoadCallback: InterstitialAdLoadCallback(
+          onAdLoaded: (ad) {
+            if (generation != _navigationAdGeneration) {
+              unawaited(ad.dispose());
+              return;
+            }
+
+            _loadingNavigationAd = false;
+
+            if (!_canShowAds || _navigationAdShownThisSession) {
+              unawaited(ad.dispose());
+              return;
+            }
+
+            _navigationAd = ad;
+            _navigationAdLoadedAt = DateTime.now();
+          },
+          onAdFailedToLoad: (error) {
+            if (generation != _navigationAdGeneration) return;
+
+            _loadingNavigationAd = false;
+            debugPrint('Navigation interstitial load failed: $error');
+          },
+        ),
+      );
+    } catch (error) {
+      if (generation != _navigationAdGeneration) return;
+
+      _loadingNavigationAd = false;
+      debugPrint('Unable to request navigation interstitial: $error');
+    }
+  }
+
+  void _clearNavigationAd() {
+    _navigationAdGeneration++;
+    _loadingNavigationAd = false;
+
+    final ad = _navigationAd;
+    _navigationAd = null;
+    _navigationAdLoadedAt = null;
+
+    if (ad != null) unawaited(ad.dispose());
+  }
+
+  Future<void> showNavigationAdIfReady() async {
+    if (!_canShowAds || _busy || _navigationAdShownThisSession) {
+      return;
+    }
+
+    final ad = _navigationAd;
+    final loadedAt = _navigationAdLoadedAt;
+
+    if (ad == null || loadedAt == null) {
+      preloadNavigationAd();
+      return;
+    }
+
+    if (DateTime.now().difference(loadedAt) >= const Duration(minutes: 55)) {
+      _clearNavigationAd();
+      preloadNavigationAd();
+      return;
+    }
+
+    _navigationAd = null;
+    _navigationAdLoadedAt = null;
+    _busy = true;
+    notifyListeners();
+
+    final completion = Completer<void>();
+
+    void finish() {
+      if (completion.isCompleted) return;
+
+      completion.complete();
+      unawaited(ad.dispose());
+    }
+
+    ad.fullScreenContentCallback = FullScreenContentCallback<InterstitialAd>(
+      onAdShowedFullScreenContent: (_) {
+        _navigationAdShownThisSession = true;
+      },
+      onAdDismissedFullScreenContent: (_) => finish(),
+      onAdFailedToShowFullScreenContent: (_, error) {
+        debugPrint('Navigation interstitial show failed: $error');
+        finish();
+      },
+    );
+
+    try {
+      await ad.show();
+      await completion.future;
+    } catch (error) {
+      debugPrint('Unable to show navigation interstitial: $error');
+      finish();
+    } finally {
+      _busy = false;
+      notifyListeners();
+      preloadNavigationAd();
+    }
+  }
+
   Future<bool> showPrivacyOptions() async {
     if (!_supported || _busy || !_privacyOptionsRequired) {
       return false;
@@ -190,6 +327,7 @@ class AdsService extends ChangeNotifier {
 
     // Remove existing banners while privacy choices are edited.
     _canShowAds = false;
+    _clearNavigationAd();
     notifyListeners();
 
     try {
@@ -220,6 +358,7 @@ class AdsService extends ChangeNotifier {
     } finally {
       _busy = false;
       notifyListeners();
+      preloadNavigationAd();
     }
   }
 }

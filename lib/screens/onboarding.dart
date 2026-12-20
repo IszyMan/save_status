@@ -161,35 +161,19 @@ class OnboardingScreen extends StatelessWidget {
               const Spacer(),
 
               // App Logo
-              Container(
+              // App Logo
+              Image.asset(
+                'assets/images/statusmonkey_icon.png',
                 width: 156,
                 height: 156,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(38),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.18),
-                      blurRadius: 30,
-                      offset: const Offset(0, 14),
-                    ),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(38),
-                  child: Image.asset(
-                    'assets/images/statusly_icon.png',
-                    width: 156,
-                    height: 156,
-                    fit: BoxFit.cover,
-                  ),
-                ),
+                fit: BoxFit.contain,
               ),
 
               const SizedBox(height: 38),
 
               // App Name
               const Text(
-                'Save Statusly',
+                'StatusMonkey',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white,

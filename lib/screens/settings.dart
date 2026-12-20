@@ -126,7 +126,7 @@ class SettingsScreen extends StatelessWidget {
         ),
       );
     } catch (error) {
-      debugPrint('Unable to share Statusly: $error');
+      debugPrint('Unable to share StatusMonkey: $error');
 
       if (!context.mounted) return;
 
@@ -151,7 +151,7 @@ class SettingsScreen extends StatelessWidget {
       scheme: 'mailto',
       path: 'iszifyaws@gmail.com',
       queryParameters: {
-        'subject': 'Statusly Support',
+        'subject': 'StatusMonkey Support',
       },
     );
 

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/app.dart';
 import 'services/rewards_api_service.dart';
 import 'config/app_features.dart';
+import 'services/app_activity_service.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,6 +16,12 @@ void main() {
       child: StatusSaverApp(),
     ),
   );
+
+  AppActivityService.instance.appOpened();
+
+  if (AppFeatures.rewardsEnabled) {
+    unawaited(_initializeRewards());
+  }
 
   if (AppFeatures.rewardsEnabled) {
     unawaited(_initializeRewards());

@@ -4,6 +4,7 @@ import '../services/rewards_api_service.dart';
 import 'campaign_progress_screen.dart';
 import 'earned_rewards_screen.dart';
 import 'reward_history_screen.dart';
+import '../services/app_activity_service.dart';
 
 class RewardsScreen extends StatefulWidget {
   const RewardsScreen({super.key});
@@ -33,6 +34,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
   @override
   void initState() {
     super.initState();
+    AppActivityService.instance.recordRewardsActivity('rewards_opened');
     _dataFuture = _loadData();
   }
 

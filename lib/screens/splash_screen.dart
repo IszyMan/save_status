@@ -126,36 +126,17 @@ class _SplashScreenState extends State<SplashScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Container(
+                Image.asset(
+                  'assets/images/statusmonkey_icon.png',
                   width: 138,
                   height: 138,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(34),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(
-                          alpha: 0.18,
-                        ),
-                        blurRadius: 28,
-                        offset: const Offset(0, 12),
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(34),
-                    child: Image.asset(
-                      'assets/images/statusly_icon.png',
-                      width: 138,
-                      height: 138,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                  fit: BoxFit.contain,
                 ),
 
                 const SizedBox(height: 30),
 
                 const Text(
-                  'Save Statusly',
+                  'StatusMonkey',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white,

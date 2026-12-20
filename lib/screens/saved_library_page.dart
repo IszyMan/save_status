@@ -180,7 +180,10 @@ class _SavedLibraryPageState extends State<SavedLibraryPage>
         return false;
       }
 
-      if (widget.unfiled && folderId != null) {
+      final isMainMediaTab = widget.folderId == null &&
+          (widget.filter == 'images' || widget.filter == 'videos');
+
+      if ((widget.unfiled || isMainMediaTab) && folderId != null) {
         return false;
       }
 

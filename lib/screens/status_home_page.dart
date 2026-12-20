@@ -22,6 +22,8 @@ import '../widgets/campaign_popup_dialog.dart';
 import '../services/ads_service.dart';
 import '../widgets/statusly_ads_banner.dart';
 import '../config/app_features.dart';
+import '../services/app_activity_service.dart';
+import '../services/saved_folder_store.dart';
 
 // ============================================================================
 // STATUS HOME PAGE
@@ -73,6 +75,7 @@ class _StatusHomePageState extends State<StatusHomePage>
   // Images is the default.
   String _statusFilter = 'images';
   String _savedFilter = 'images';
+  String? _pendingSavedFilter;
 
   List<Map<String, dynamic>> _statuses = [];
   List<Map<String, dynamic>> _savedStatuses = [];
@@ -81,7 +84,7 @@ class _StatusHomePageState extends State<StatusHomePage>
 
   final Map<String, Uint8List> _thumbnailCache = {};
 
-  // Statuses that the user has already opened inside Statusly.
+  // Statuses that the user has already opened inside StatusMonkey.
   final Set<String> _openedStatusUris = {};
 
   // Statuses that have already been downloaded/saved.
@@ -104,10 +107,17 @@ class _StatusHomePageState extends State<StatusHomePage>
 
   bool _campaignPopupBusy = false;
 
-  DateTime? _lastCampaignPopupCheck;
+  final Map<int, DateTime> _lastCampaignPopupCheckByTab = {};
 
   // Shared across home-screen instances for this app process.
   static bool _campaignPopupShownThisSession = false;
+
+  static bool _newStatusSavedThisSession = false;
+  bool _tabTransitionBusy = false;
+
+
+
+
 
   // ==========================================================================
   // INIT
@@ -127,11 +137,17 @@ class _StatusHomePageState extends State<StatusHomePage>
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted) return;
 
+        _recordCurrentScreen();
+
         await AdsService.instance.initialize();
 
         if (!mounted) return;
 
-        _checkForAppUpdate();
+        await _checkForAppUpdate();
+
+        if (mounted && _currentTab == 0) {
+          _scheduleCampaignPopup(0);
+        }
       });
     });
   }
@@ -230,7 +246,7 @@ class _StatusHomePageState extends State<StatusHomePage>
       if (!_canShowUpdatePrompt) return;
 
       // Google Play displays the update consent UI.
-      // The download continues while the user uses Statusly.
+      // The download continues while the user uses StatusMonkey.
       final result = await InAppUpdate.startFlexibleUpdate();
 
       if (!mounted) return;
@@ -255,7 +271,7 @@ class _StatusHomePageState extends State<StatusHomePage>
     final controller = ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: const Text(
-          'An update is ready. Restart Statusly to install it.',
+          'An update is ready. Restart StatusMonkey to install it.',
         ),
         duration: const Duration(seconds: 30),
         action: SnackBarAction(
@@ -276,11 +292,12 @@ class _StatusHomePageState extends State<StatusHomePage>
     });
   }
 
-  bool get _canShowCampaignPopup {
+  bool _canShowCampaignPopup(int expectedTab) {
     return AppFeatures.rewardsEnabled &&
         mounted &&
+        _currentTab == expectedTab &&
         !AdsService.instance.busy &&
-        _currentTab == 1 &&
+        !_tabTransitionBusy &&
         !_loadingAppState &&
         !_checkingForUpdate &&
         !_installingUpdate &&
@@ -289,65 +306,75 @@ class _StatusHomePageState extends State<StatusHomePage>
         ModalRoute.of(context)?.isCurrent == true;
   }
 
-  Future<void> _checkSavedCampaignPopup() async {
-    if (!AppFeatures.rewardsEnabled) return;
+  Future<void> _checkSavedCampaignPopup() {
+    return _checkCampaignPopup(expectedTab: 1);
+  }
 
+  Future<void> _checkStatusHomeCampaignPopup() {
+    return _checkCampaignPopup(expectedTab: 0);
+  }
+
+  Future<void> _checkCampaignPopup({required int expectedTab}) async {
     if (_campaignPopupBusy ||
         _campaignPopupShownThisSession ||
-        !_canShowCampaignPopup) {
+        !_canShowCampaignPopup(expectedTab)) {
       return;
     }
 
     final now = DateTime.now();
-    final lastCheck = _lastCampaignPopupCheck;
+    final lastCheck = _lastCampaignPopupCheckByTab[expectedTab];
 
-    // Avoid repeated API requests while moving around Saved.
     if (lastCheck != null &&
         now.difference(lastCheck) < const Duration(minutes: 5)) {
       return;
     }
 
     _campaignPopupBusy = true;
-    _lastCampaignPopupCheck = now;
 
     try {
       final available = await _campaignApi.isRewardsAvailable();
 
-      if (!mounted) return;
+      if (!_canShowCampaignPopup(expectedTab)) return;
 
-      if (!available ||
-          !_canShowCampaignPopup ||
-          _campaignPopupShownThisSession) {
+      if (!available) {
+        _lastCampaignPopupCheckByTab[expectedTab] = now;
         return;
       }
 
       final response = await _campaignApi.getCampaigns();
 
-      if (!mounted) return;
-      if (!_canShowCampaignPopup || _campaignPopupShownThisSession) {
-        return;
-      }
+      if (!_canShowCampaignPopup(expectedTab)) return;
 
-      final rawAnnouncements = response['saved_announcements'];
+      _lastCampaignPopupCheckByTab[expectedTab] = now;
 
+      final screen = switch (expectedTab) {
+        0 => 'status_home',
+        1 => 'saved',
+        2 => 'settings',
+        _ => null,
+      };
+
+      if (screen == null) return;
+
+      final rawAnnouncements = response['campaign_announcements'];
       if (rawAnnouncements is! List) return;
 
       for (final raw in rawAnnouncements) {
         if (raw is! Map) continue;
 
         final announcement = Map<String, dynamic>.from(raw);
+        final screens = announcement['screens'];
 
+        if (screens is! List || !screens.contains(screen)) {
+          continue;
+        }
         final campaignCode =
             announcement['campaign_code']?.toString().trim() ?? '';
 
         if (campaignCode.isEmpty) continue;
 
         if (!mounted) return;
-        if (!_canShowCampaignPopup || _campaignPopupShownThisSession) {
-          return;
-        }
 
-        // One popup per app session, regardless of dismissal method.
         _campaignPopupShownThisSession = true;
 
         final openRewards = await showDialog<bool>(
@@ -359,11 +386,11 @@ class _StatusHomePageState extends State<StatusHomePage>
         if (!mounted) return;
 
         if (openRewards == true &&
-            _currentTab == 1 &&
+            _currentTab == expectedTab &&
             ModalRoute.of(context)?.isCurrent == true) {
-          await Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => const RewardsScreen()));
+          await Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const RewardsScreen()),
+          );
         }
 
         return;
@@ -372,6 +399,27 @@ class _StatusHomePageState extends State<StatusHomePage>
       debugPrint('Unable to load campaign announcement: $error');
     } finally {
       _campaignPopupBusy = false;
+
+      // The user may have switched tabs while the API request was running.
+      if (mounted &&
+          _currentTab != expectedTab &&
+          !_campaignPopupShownThisSession) {
+        _scheduleCampaignPopup(_currentTab);
+      }
+    }
+  }
+
+  Future<void> _scheduleCampaignPopup(int tab) async {
+    await Future<void>.delayed(const Duration(seconds: 2));
+
+    if (!mounted || _currentTab != tab) return;
+
+    if (tab == 0) {
+      await _checkStatusHomeCampaignPopup();
+    } else if (tab == 1) {
+      await _checkSavedCampaignPopup();
+    } else if (tab == 2) {
+      await _checkCampaignPopup(expectedTab: 2);
     }
   }
 
@@ -663,6 +711,8 @@ class _StatusHomePageState extends State<StatusHomePage>
 
   Future<void> _loadSavedStatuses() async {
     try {
+      await SavedFolderStore.instance.initialize();
+
       final saved = await _statusService.getSavedStatuses();
 
       if (!mounted) return;
@@ -716,13 +766,44 @@ class _StatusHomePageState extends State<StatusHomePage>
 
   Future<void> _goToPage(int page) async {
     if (!mounted || !_pageController.hasClients) return;
+    if (_tabTransitionBusy) return;
     if (page < 0 || page > 5) return;
 
-    final actualPage = _pageController.page ?? _currentPage.toDouble();
+    final actualPage =
+        _pageController.page ?? _currentPage.toDouble();
 
+    // Ignore taps on the currently selected page.
     if ((actualPage - page).abs() < 0.01) return;
 
-    if ((actualPage - page).abs() > 1.01) {
+    // Show an interstitial at an eligible navigation
+    // transition after a successful new save.
+    if (_newStatusSavedThisSession &&
+        !_campaignPopupBusy &&
+        !_checkingForUpdate &&
+        !_installingUpdate &&
+        WidgetsBinding.instance.lifecycleState ==
+            AppLifecycleState.resumed &&
+        ModalRoute.of(context)?.isCurrent == true) {
+
+      _tabTransitionBusy = true;
+
+      try {
+        await AdsService.instance.showNavigationAdIfReady();
+      } catch (error) {
+        debugPrint('Navigation ad error: $error');
+      } finally {
+        _tabTransitionBusy = false;
+      }
+
+      if (!mounted || !_pageController.hasClients) return;
+      if (ModalRoute.of(context)?.isCurrent != true) return;
+    }
+
+    // Continue to the requested destination.
+    final currentPage =
+        _pageController.page ?? _currentPage.toDouble();
+
+    if ((currentPage - page).abs() > 1.01) {
       _pageController.jumpToPage(page);
     } else {
       await _pageController.animateToPage(
@@ -733,10 +814,23 @@ class _StatusHomePageState extends State<StatusHomePage>
     }
   }
 
+  void _recordCurrentScreen() {
+    final screen = switch (_currentTab) {
+      0 => 'status_home',
+      1 => 'saved',
+      2 => 'settings',
+      _ => null,
+    };
+
+    if (screen != null) {
+      AppActivityService.instance.screenViewed(screen);
+    }
+  }
+
   void _onSwipePageChanged(int page) {
     if (!mounted) return;
 
-    final wasOnSaved = _currentTab == 1;
+    final previousTab = _currentTab;
 
     SavedLibraryPage.dismissSelection();
 
@@ -759,37 +853,40 @@ class _StatusHomePageState extends State<StatusHomePage>
       }
     });
 
-    if (AppFeatures.rewardsEnabled &&
-        !wasOnSaved &&
-        _currentTab == 1) {
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        await Future<void>.delayed(const Duration(seconds: 1));
-
-        if (!mounted || _currentTab != 1) return;
-
-        _checkSavedCampaignPopup();
-      });
+    if (_currentTab != previousTab) {
+      _recordCurrentScreen();
+      _scheduleCampaignPopup(_currentTab);
     }
   }
 
   Future<void> _changeTab(int index) async {
+    if (_tabTransitionBusy) return;
+
     switch (index) {
       case 0:
-        // Returning from Saved or Settings preserves the previous filter.
-        // Tapping Statuses while already there returns to Photos.
-        final page = _currentTab == 0 ? 0 : (_statusFilter == 'videos' ? 1 : 0);
+      // Returning from Saved or Settings preserves
+      // the previous filter.
+      // Tapping Statuses while already there
+      // returns to Photos.
+        final page = _currentTab == 0
+            ? 0
+            : (_statusFilter == 'videos' ? 1 : 0);
 
         await _goToPage(page);
         break;
 
       case 1:
-        await _goToPage(
-          _savedFilter == 'folders'
-              ? 4
-              : _savedFilter == 'videos'
-              ? 3
-              : 2,
-        );
+        final filter = _pendingSavedFilter ?? _savedFilter;
+
+        _pendingSavedFilter = null;
+
+        final page = switch (filter) {
+          'videos' => 3,
+          'folders' => 4,
+          _ => 2,
+        };
+
+        await _goToPage(page);
         break;
 
       case 2:
@@ -943,6 +1040,10 @@ class _StatusHomePageState extends State<StatusHomePage>
             source: source,
             onSaved: () {
               _markStatusDownloaded(status);
+            },
+            onNewSave: () {
+              _newStatusSavedThisSession = true;
+              _pendingSavedFilter = _isVideo(status) ? 'videos' : 'images';
             },
           ),
         ),
@@ -1557,28 +1658,88 @@ class _StatusHomePageState extends State<StatusHomePage>
         // APP BAR
         // ======================================================================
         appBar: AppBar(
-          title: Text(
-            showingStatuses
-                ? 'Statusly'
-                : showingSaved
-                ? l10n.saved
+          centerTitle: false,
+          titleSpacing: 10,
+
+          title: showingStatuses
+              ? Semantics(
+            label: l10n.appName,
+            excludeSemantics: true,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+
+                  // Monkey mascot
+                  Image.asset(
+                    'assets/images/appbar_monkey.png',
+                    width: 57,
+                    height: 38,
+                    fit: BoxFit.contain,
+                  ),
+
+                  const SizedBox(width: 7),
+
+                  // StatusMonkey brand name
+                  const Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+
+                      Text(
+                        'STATUS',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 2.8,
+                          height: 1.1,
+                        ),
+                      ),
+
+                      Text(
+                        'Monkey',
+                        style: TextStyle(
+                          color: Color(0xFF8DF5A5),
+                          fontSize: 21,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -0.6,
+                          height: 1.1,
+                        ),
+                      ),
+
+                    ],
+                  ),
+
+                ],
+              ),
+            ),
+          )
+              : Text(
+            showingSaved
+                ? l10n.savedStatusesTitle
                 : l10n.settings,
-            style: const TextStyle(fontWeight: FontWeight.w700),
+            style: const TextStyle(
+              fontWeight: FontWeight.w700,
+            ),
           ),
+
           actions: [
             if (showingStatuses) ...[
               _buildSourceSelector(),
 
               _buildRefreshButton(),
+
+              IconButton(
+                tooltip: l10n.openWhatsAppTooltip,
+                onPressed: _openWhatsApp,
+                icon: const Icon(Icons.mark_chat_unread),
+              ),
+
+              const SizedBox(width: 4),
             ],
-
-            IconButton(
-              tooltip: l10n.openWhatsAppTooltip,
-              onPressed: _openWhatsApp,
-              icon: const Icon(Icons.mark_chat_unread),
-            ),
-
-            const SizedBox(width: 4),
           ],
         ),
 
@@ -1588,16 +1749,37 @@ class _StatusHomePageState extends State<StatusHomePage>
         body: Column(
           children: [
             if (_currentTab == 1)
-              SavedFilterBar(
-                selected: _savedFilter == 'folders'
-                    ? 2
-                    : _savedFilter == 'videos'
-                    ? 1
-                    : 0,
-                imagesCount: _filterMedia(_savedStatuses, 'images').length,
-                videosCount: _filterMedia(_savedStatuses, 'videos').length,
-                onChanged: (index) {
-                  _goToPage(index + 2);
+              ListenableBuilder(
+                listenable: SavedFolderStore.instance,
+                builder: (context, _) {
+                  final folderStore = SavedFolderStore.instance;
+                  var imagesCount = 0;
+                  var videosCount = 0;
+
+                  for (final item in _savedStatuses) {
+                    final uri = item['uri']?.toString() ?? '';
+
+                    if (folderStore.folderFor(uri) != null) continue;
+
+                    if (_isVideo(item)) {
+                      videosCount++;
+                    } else {
+                      imagesCount++;
+                    }
+                  }
+
+                  return SavedFilterBar(
+                    selected: _savedFilter == 'folders'
+                        ? 2
+                        : _savedFilter == 'videos'
+                        ? 1
+                        : 0,
+                    imagesCount: imagesCount,
+                    videosCount: videosCount,
+                    onChanged: (index) {
+                      _goToPage(index + 2);
+                    },
+                  );
                 },
               )
             else if (_currentTab == 0 &&

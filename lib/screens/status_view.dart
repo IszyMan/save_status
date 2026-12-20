@@ -8,6 +8,8 @@ import '../l10n/generated/app_localizations.dart';
 import '../widgets/saved_folder_picker.dart';
 import '../services/rewards_api_service.dart';
 import '../config/app_features.dart';
+import 'status_video_editor.dart';
+import '../services/app_activity_service.dart';
 
 class StatusView extends StatefulWidget {
   final String filePath;
@@ -15,6 +17,7 @@ class StatusView extends StatefulWidget {
   final bool isVideo;
   final bool isSavedItem;
   final VoidCallback? onSaved;
+  final VoidCallback? onNewSave;
   final String source;
 
   const StatusView({
@@ -24,6 +27,7 @@ class StatusView extends StatefulWidget {
     required this.isVideo,
     this.isSavedItem = false,
     this.onSaved,
+    this.onNewSave,
     required this.source,
   });
 
@@ -36,7 +40,8 @@ class _StatusViewState extends State<StatusView> {
     'com.iszyman.statusly/status',
   );
 
-  final GlobalKey<ScaffoldMessengerState> _viewerMessengerKey = GlobalKey<ScaffoldMessengerState>();
+  final GlobalKey<ScaffoldMessengerState> _viewerMessengerKey =
+      GlobalKey<ScaffoldMessengerState>();
 
   VideoPlayerController? _videoController;
 
@@ -60,8 +65,6 @@ class _StatusViewState extends State<StatusView> {
     }
   }
 
-
-
   Future<void> _recordSavedStatus(Map<String, dynamic> data) async {
     // Disable reward reporting in builds without rewards.
     if (!AppFeatures.rewardsEnabled) return;
@@ -77,12 +80,12 @@ class _StatusViewState extends State<StatusView> {
         !RegExp(r'^[a-fA-F0-9]{64}$').hasMatch(contentHash) ||
         sizeBytes <= 0 ||
         sizeBytes > 2147483647) {
-      debugPrint('Statusly rewards: Invalid save metadata; tracking skipped.');
+      debugPrint('StatusMonkey rewards: Invalid save metadata; tracking skipped.');
       return;
     }
 
     if (widget.source != 'whatsapp' && widget.source != 'business') {
-      debugPrint('Statusly rewards: Invalid source; tracking skipped.');
+      debugPrint('StatusMonkey rewards: Invalid source; tracking skipped.');
       return;
     }
 
@@ -94,10 +97,10 @@ class _StatusViewState extends State<StatusView> {
         sizeBytes: sizeBytes,
       );
 
-      debugPrint('Statusly rewards save response: $result');
+      debugPrint('StatusMonkey rewards save response: $result');
     } catch (error) {
       // A rewards API failure must never undo or interrupt a gallery save.
-      debugPrint('Statusly rewards tracking failed: $error');
+      debugPrint('StatusMonkey rewards tracking failed: $error');
     }
   }
 
@@ -137,6 +140,14 @@ class _StatusViewState extends State<StatusView> {
       final savedUri = data['uri']?.toString();
 
       widget.onSaved?.call();
+
+      if (!widget.isSavedItem &&
+          !alreadySaved &&
+          savedUri != null &&
+          savedUri.isNotEmpty) {
+        AppActivityService.instance.statusSaved(isVideo: widget.isVideo);
+        widget.onNewSave?.call();
+      }
 
       final messenger = _viewerMessengerKey.currentState;
       if (messenger == null) return;
@@ -434,8 +445,7 @@ class _StatusViewState extends State<StatusView> {
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
-          _viewerMessengerKey.currentState
-              ?.removeCurrentSnackBar();
+          _viewerMessengerKey.currentState?.removeCurrentSnackBar();
         }
       },
       child: ScaffoldMessenger(
@@ -445,24 +455,14 @@ class _StatusViewState extends State<StatusView> {
           appBar: AppBar(
             backgroundColor: Colors.black,
             foregroundColor: Colors.white,
-            title: Text(
-              widget.isVideo ? 'Video' : 'Photo',
-            ),
+            title: Text(widget.isVideo ? 'Video' : 'Photo'),
           ),
           body: SafeArea(
             child: Column(
               children: [
-                Expanded(
-                  child: Center(
-                    child: _buildContent(),
-                  ),
-                ),
+                Expanded(child: Center(child: _buildContent())),
                 if (!_initializing && _error == null)
-                  _buildActionBar(
-                    context,
-                    colorScheme,
-                    l10n,
-                  ),
+                  _buildActionBar(context, colorScheme, l10n),
               ],
             ),
           ),
@@ -474,6 +474,20 @@ class _StatusViewState extends State<StatusView> {
   // ==========================================================================
   // DOWNLOAD + SHARE BUTTONS
   // ==========================================================================
+
+  Future<void> _openVideoEditor() async {
+    await _videoController?.pause();
+    if (!mounted) return;
+
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => StatusVideoEditor(
+          filePath: widget.filePath,
+          onNewSave: widget.onNewSave,
+        ),
+      ),
+    );
+  }
 
   Widget _buildActionBar(
     BuildContext context,
@@ -506,6 +520,19 @@ class _StatusViewState extends State<StatusView> {
             ),
           ),
 
+          if (widget.isVideo && !widget.isSavedItem)
+            Expanded(
+              child: _buildViewerAction(
+                label: l10n.videoEditor,
+                icon: Icons.tune_rounded,
+                iconOverride: const CustomPaint(painter: _EditorIconPainter()),
+                loading: false,
+                onPressed: busy || _initializing || _error != null
+                    ? null
+                    : _openVideoEditor,
+              ),
+            ),
+
           Expanded(
             child: _buildViewerAction(
               label: widget.isSavedItem ? l10n.delete : l10n.save,
@@ -528,6 +555,7 @@ class _StatusViewState extends State<StatusView> {
   Widget _buildViewerAction({
     required String label,
     required IconData icon,
+    Widget? iconOverride,
     required bool loading,
     required VoidCallback? onPressed,
   }) {
@@ -555,7 +583,7 @@ class _StatusViewState extends State<StatusView> {
                       color: Colors.white,
                     ),
                   )
-                : Icon(icon, size: 28),
+                : (onPressed != null ? iconOverride : null) ?? Icon(icon, size: 28),
           ),
 
           const SizedBox(height: 8),
@@ -658,4 +686,52 @@ class _StatusViewState extends State<StatusView> {
       child: Image.file(File(widget.filePath), fit: BoxFit.contain),
     );
   }
+}
+
+class _EditorIconPainter extends CustomPainter {
+  const _EditorIconPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 28, size.height / 28);
+
+    final paint = Paint()
+      ..isAntiAlias = true
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round;
+
+    const sliders = [
+      (y: 6.0, knobX: 10.0, color: Color(0xFF79F5A8)),
+      (y: 14.0, knobX: 18.0, color: Color(0xFF66CCF5)),
+      (y: 22.0, knobX: 10.0, color: Color(0xFFB76CFF)),
+    ];
+
+    const knobRadius = 2.5;
+
+    for (final slider in sliders) {
+      final center = Offset(slider.knobX, slider.y);
+
+      paint
+        ..color = slider.color
+        ..style = PaintingStyle.stroke;
+
+      canvas.drawLine(
+        Offset(3, slider.y),
+        Offset(slider.knobX - knobRadius - 0.5, slider.y),
+        paint,
+      );
+      canvas.drawLine(
+        Offset(slider.knobX + knobRadius + 0.5, slider.y),
+        Offset(25, slider.y),
+        paint,
+      );
+      canvas.drawCircle(center, knobRadius, paint);
+    }
+
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _EditorIconPainter oldDelegate) => false;
 }

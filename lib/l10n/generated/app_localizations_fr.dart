@@ -9,7 +9,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get appName => 'Save Statusly';
+  String get appName => 'StatusMonkey';
 
   @override
   String get chooseLanguage => 'Choisissez votre langue';
@@ -28,6 +28,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get saved => 'Enregistrés';
+
+  @override
+  String get savedStatusesTitle => 'Statuts enregistrés';
 
   @override
   String get settings => 'Paramètres';
@@ -49,7 +52,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get returnDirectlyToWhatsApp => 'Retourner directement sur WhatsApp';
 
   @override
-  String get howToUseStatusly => 'Comment utiliser Statusly';
+  String get howToUseStatusly => 'Comment utiliser StatusMonkey';
 
   @override
   String get learnHowToViewAndSaveStatuses =>
@@ -60,20 +63,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get learnHowStatuslyHandlesInformation =>
-      'Découvrez comment Statusly gère vos informations';
+      'Découvrez comment StatusMonkey gère vos informations';
 
   @override
   String get termsAndConditions => 'Conditions générales';
 
   @override
   String get readTermsForUsingStatusly =>
-      'Lisez les conditions d\'utilisation de Statusly';
+      'Lisez les conditions d\'utilisation de StatusMonkey';
 
   @override
   String get contactSupport => 'Contacter le support';
 
   @override
-  String get getHelpWithStatusly => 'Obtenez de l\'aide avec Statusly';
+  String get getHelpWithStatusly => 'Obtenez de l\'aide avec StatusMonkey';
 
   @override
   String get statusAccessIsConfigured => 'L\'accès aux statuts est configuré';
@@ -122,7 +125,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get installWhatsAppOrBusinessToUseStatusly =>
-      'Installez WhatsApp ou WhatsApp Business pour utiliser Statusly.';
+      'Installez WhatsApp ou WhatsApp Business pour utiliser StatusMonkey.';
 
   @override
   String get noVideosFound => 'Aucune vidéo trouvée';
@@ -132,7 +135,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get videoStatusesWillAppearHere =>
-      'Les statuts vidéo apparaîtront ici.';
+      'Les statuts vidéo apparaîtront ici. Si une vidéo manque, essayez de la regarder du début à la fin dans WhatsApp ou WhatsApp Business. Revenez ensuite ici et actualisez la liste.';
 
   @override
   String get imageStatusesWillAppearHere =>
@@ -161,11 +164,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get openSaveStatusly => 'Ouvrir Save Statusly';
+  String get openSaveStatusly => 'Ouvrir StatusMonkey';
 
   @override
   String get returnToSaveStatuslyAfterViewing =>
-      'Retournez dans Save Statusly après avoir consulté le statut.';
+      'Retournez dans StatusMonkey après avoir consulté le statut.';
 
   @override
   String get saveOrDownloadTheStatus => 'Enregistrer ou télécharger le statut';
@@ -180,7 +183,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get exitStatusly => 'Quitter Statusly ?';
+  String get exitStatusly => 'Quitter StatusMonkey ?';
 
   @override
   String get areYouSureYouWantToCloseTheApp =>
@@ -252,25 +255,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sélectionnez WhatsApp ou WhatsApp Business selon la source de statuts que vous souhaitez utiliser.';
 
   @override
-  String get howToUseStep2Title => 'Autoriser Statusly à accéder aux statuts';
+  String get howToUseStep2Title =>
+      'Autoriser StatusMonkey à accéder aux statuts';
 
   @override
   String get howToUseStep2Description =>
-      'Android vous demandera d\'autoriser Statusly à accéder au dossier de statuts WhatsApp sélectionné. Suivez les instructions d\'Android et confirmez la sélection du dossier.';
+      'Android vous demandera d\'autoriser StatusMonkey à accéder au dossier de statuts WhatsApp sélectionné. Suivez les instructions d\'Android et confirmez la sélection du dossier.';
 
   @override
   String get howToUseStep3Title => 'Afficher les statuts disponibles';
 
   @override
   String get howToUseStep3Description =>
-      'Une fois l\'accès configuré, Statusly affichera les photos et vidéos de statut disponibles dans l\'onglet Statuts.';
+      'Une fois l\'accès configuré, StatusMonkey affichera les photos et vidéos de statut disponibles dans l\'onglet Statuts.';
 
   @override
   String get howToUseStep4Title => 'Ouvrir un statut';
 
   @override
   String get howToUseStep4Description =>
-      'Appuyez sur une photo ou une vidéo pour la regarder. Les vidéos peuvent être lues directement dans Statusly.';
+      'Appuyez sur une photo ou une vidéo pour la regarder. Les vidéos peuvent être lues directement dans StatusMonkey.';
 
   @override
   String get howToUseStep5Title => 'Enregistrer un statut';
@@ -284,7 +288,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get howToUseStep6Description =>
-      'Les photos et vidéos enregistrées sont disponibles dans l\'onglet Enregistrés de Statusly. Elles sont également stockées sur votre appareil.';
+      'Les photos et vidéos enregistrées sont disponibles dans l\'onglet Enregistrés de StatusMonkey. Elles sont également stockées sur votre appareil.';
 
   @override
   String get howToUseStep7Title => 'Partager un statut';
@@ -302,7 +306,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get howToUseTip2 =>
-      'Statusly n\'envoie pas vos photos ou vidéos de statut vers un serveur Statusly. Les fichiers multimédias pris en charge sont traités localement sur votre appareil.';
+      'StatusMonkey n\'envoie pas vos photos ou vidéos de statut vers un serveur StatusMonkey. Les fichiers multimédias pris en charge sont traités localement sur votre appareil.';
 
   @override
   String get howToUseTip3 =>
@@ -317,58 +321,60 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get howToUseHelpDescription =>
-      'Si vous rencontrez un problème lors de l\'utilisation de Statusly, contactez le support depuis l\'écran Paramètres.';
+      'Si vous rencontrez un problème lors de l\'utilisation de StatusMonkey, contactez le support depuis l\'écran Paramètres.';
 
   @override
   String get privacyPolicyTitle => 'Politique de confidentialité';
 
   @override
-  String get privacyPolicyHeading => 'Politique de confidentialité de Statusly';
+  String get privacyPolicyHeading =>
+      'Politique de confidentialité de StatusMonkey';
 
   @override
   String get lastUpdated => 'Dernière mise à jour : 17 novembre 2026';
 
   @override
   String get privacyPolicyIntro =>
-      'Statusly vous aide à consulter, enregistrer, organiser et partager les photos et vidéos de statut de WhatsApp et WhatsApp Business. Les récompenses ne sont pas disponibles dans toutes les versions de l’application. Les sections ci-dessous concernant les récompenses s’appliquent uniquement lorsque ces fonctionnalités sont activées. Les versions dans lesquelles les récompenses sont désactivées n’effectuent aucune inscription aux récompenses, aucune vérification d’éligibilité et aucune transmission de données sur les activités admissibles. Lorsque les récompenses sont activées, leur disponibilité est limitée aux utilisateurs éligibles au Nigeria et le pays approximatif est vérifié à partir de votre adresse IP. La publicité est indépendante de l’éligibilité aux récompenses : les versions avec publicité peuvent afficher des annonces au Nigeria et ailleurs. La langue sélectionnée ne détermine ni votre pays ni votre éligibilité aux récompenses. Les fonctionnalités et le traitement des données dépendent de la version installée de l’application.';
+      'StatusMonkey vous aide à consulter, enregistrer, organiser et partager les photos et vidéos de statut de WhatsApp et WhatsApp Business. Les récompenses ne sont pas disponibles dans toutes les versions de l’application. Les sections ci-dessous concernant les récompenses s’appliquent uniquement lorsque ces fonctionnalités sont activées. Les versions dans lesquelles les récompenses sont désactivées n’effectuent aucune inscription aux récompenses, aucune vérification d’éligibilité et aucune transmission de données sur les activités admissibles. Lorsque les récompenses sont activées, leur disponibilité est limitée aux utilisateurs éligibles au Nigeria et le pays approximatif est vérifié à partir de votre adresse IP. La publicité est indépendante de l’éligibilité aux récompenses : les versions avec publicité peuvent afficher des annonces au Nigeria et ailleurs. La langue sélectionnée ne détermine ni votre pays ni votre éligibilité aux récompenses. Les fonctionnalités et le traitement des données dépendent de la version installée de l’application.';
 
   @override
   String get privacySection1 => '1. Introduction';
 
   @override
   String get privacySection1Paragraph1 =>
-      'Cette Politique de confidentialité explique comment Statusly, proposée par Iszy_Man, traite les informations lorsque vous utilisez l\'application mobile Statusly.';
+      'Cette Politique de confidentialité explique comment StatusMonkey, proposée par Iszy_Man, traite les informations lorsque vous utilisez l\'application mobile StatusMonkey.';
 
   @override
   String get privacySection1Paragraph2 =>
-      'Statusly traite les photos et vidéos de statut localement sur votre appareil et ne nécessite ni nom d\'utilisateur ni mot de passe pour ses fonctionnalités principales. Ses fonctionnalités de récompenses utilisent un profil d\'appareil conservé sur le serveur pour enregistrer la participation, les parrainages, les activités admissibles et les demandes de récompenses. L\'absence de connexion classique ne signifie pas qu\'aucune information n\'est collectée.';
+      'StatusMonkey traite les photos et vidéos de statut localement sur votre appareil et ne nécessite ni nom d\'utilisateur ni mot de passe pour ses fonctionnalités principales. Ses fonctionnalités de récompenses utilisent un profil d\'appareil conservé sur le serveur pour enregistrer la participation, les parrainages, les activités admissibles et les demandes de récompenses. L\'absence de connexion classique ne signifie pas qu\'aucune information n\'est collectée.';
 
   @override
   String get privacySection1Paragraph3 =>
-      'Cette politique explique le traitement local des médias ainsi que les informations traitées par notre API de récompenses, notre infrastructure d\'hébergement et nos prestataires de publicité et de gestion du consentement. Certains traitements liés aux récompenses peuvent commencer automatiquement au démarrage de l\'application dans une région éligible, avant que vous ne rejoigniez une offre. Statusly utilise Google AdMob pour la publicité et la plateforme Google User Messaging Platform (UMP) pour les messages de confidentialité et les choix de consentement applicables.';
+      'Cette politique explique le traitement local des médias ainsi que les informations traitées par notre API de récompenses, notre infrastructure d\'hébergement et nos prestataires de publicité et de gestion du consentement. Certains traitements liés aux récompenses peuvent commencer automatiquement au démarrage de l\'application dans une région éligible, avant que vous ne rejoigniez une offre. StatusMonkey utilise Google AdMob pour la publicité et la plateforme Google User Messaging Platform (UMP) pour les messages de confidentialité et les choix de consentement applicables.';
 
   @override
-  String get privacySection2 => '2. Informations auxquelles Statusly accède';
+  String get privacySection2 =>
+      '2. Informations auxquelles StatusMonkey accède';
 
   @override
   String get privacySection2Paragraph1 =>
-      'Statusly peut accéder aux photos et vidéos stockées dans les emplacements pris en charge des fichiers multimédias de statuts WhatsApp sur votre appareil Android lorsque vous accordez à l\'application les autorisations nécessaires ou sélectionnez le dossier approprié à l\'aide du système Android de sélection de fichiers ou de dossiers.';
+      'StatusMonkey peut accéder aux photos et vidéos stockées dans les emplacements pris en charge des fichiers multimédias de statuts WhatsApp sur votre appareil Android lorsque vous accordez à l\'application les autorisations nécessaires ou sélectionnez le dossier approprié à l\'aide du système Android de sélection de fichiers ou de dossiers.';
 
   @override
   String get privacySection2Paragraph2 =>
-      'Cet accès est nécessaire au fonctionnement principal de Statusly : afficher les fichiers multimédias de statuts WhatsApp disponibles afin que vous puissiez les consulter et les enregistrer sur votre appareil.';
+      'Cet accès est nécessaire au fonctionnement principal de StatusMonkey : afficher les fichiers multimédias de statuts WhatsApp disponibles afin que vous puissiez les consulter et les enregistrer sur votre appareil.';
 
   @override
   String get privacySection2Paragraph3 =>
-      'Selon votre appareil, votre version d\'Android et les applications WhatsApp installées, Statusly peut prendre en charge les dossiers de statuts WhatsApp et WhatsApp Business.';
+      'Selon votre appareil, votre version d\'Android et les applications WhatsApp installées, StatusMonkey peut prendre en charge les dossiers de statuts WhatsApp et WhatsApp Business.';
 
   @override
   String get privacySection3 =>
-      '3. Utilisation des fichiers multimédias accessibles par Statusly';
+      '3. Utilisation des fichiers multimédias accessibles par StatusMonkey';
 
   @override
   String get privacySection3Paragraph1 =>
-      'Statusly utilise les photos et vidéos de statuts auxquelles il accède pour fournir les fonctionnalités de l\'application, notamment :';
+      'StatusMonkey utilise les photos et vidéos de statuts auxquelles il accède pour fournir les fonctionnalités de l\'application, notamment :';
 
   @override
   String get privacyBulletDisplayStatuses =>
@@ -392,7 +398,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection3Paragraph2 =>
-      'Statusly n\'envoie pas vos photos ou vidéos de statut à son serveur de récompenses. Pour vérifier les activités admissibles, l\'application peut transmettre une empreinte de hachage du contenu et des métadonnées relatives à un statut enregistré avec succès. Ces métadonnées sont distinctes de la photo ou de la vidéo.';
+      'StatusMonkey n\'envoie pas vos photos ou vidéos de statut à son serveur de récompenses. Pour vérifier les activités admissibles, l\'application peut transmettre une empreinte de hachage du contenu et des métadonnées relatives à un statut enregistré avec succès. Ces métadonnées sont distinctes de la photo ou de la vidéo.';
 
   @override
   String get privacySection4 =>
@@ -400,7 +406,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection4Paragraph1 =>
-      'Selon votre éligibilité, la version installée et les fonctionnalités utilisées, Statusly traite les informations suivantes pour les récompenses et le support. Les informations liées à la publicité sont décrites séparément à la section 9.';
+      'Selon votre éligibilité, la version installée et les fonctionnalités utilisées, StatusMonkey traite les informations suivantes pour les récompenses et le support. Les informations liées à la publicité sont décrites séparément à la section 9.';
 
   @override
   String get privacyBulletName =>
@@ -440,7 +446,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection4Paragraph2 =>
-      'Statusly ne demande ni votre mot de passe WhatsApp, ni vos messages privés, ni vos contacts, ni vos coordonnées de carte bancaire, ni votre position GPS pour ses fonctionnalités principales et ses récompenses. Un numéro de téléphone est nécessaire pour demander la livraison d\'une récompense en données mobiles. Aucune connexion avec un nom ou une adresse e-mail n\'est requise. L\'identifiant d\'appareil utilisé pour les récompenses est distinct des identifiants pouvant être utilisés par les services publicitaires.';
+      'StatusMonkey ne demande ni votre mot de passe WhatsApp, ni vos messages privés, ni vos contacts, ni vos coordonnées de carte bancaire, ni votre position GPS pour ses fonctionnalités principales et ses récompenses. Un numéro de téléphone est nécessaire pour demander la livraison d\'une récompense en données mobiles. Aucune connexion avec un nom ou une adresse e-mail n\'est requise. L\'identifiant d\'appareil utilisé pour les récompenses est distinct des identifiants pouvant être utilisés par les services publicitaires.';
 
   @override
   String get privacySection5 =>
@@ -448,7 +454,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection5Paragraph1 =>
-      'Statusly conserve sur votre appareil des préférences telles que la langue sélectionnée, l\'état du parcours d\'accueil, la source WhatsApp sélectionnée, l\'organisation des dossiers et d\'autres réglages.';
+      'StatusMonkey conserve sur votre appareil des préférences telles que la langue sélectionnée, l\'état du parcours d\'accueil, la source WhatsApp sélectionnée, l\'organisation des dossiers et d\'autres réglages.';
 
   @override
   String get privacySection5Paragraph2 =>
@@ -463,11 +469,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection6Paragraph1 =>
-      'Lorsque vous choisissez d\'enregistrer une photo ou une vidéo avec Statusly, le fichier résultant est stocké sur votre appareil conformément à la fonctionnalité d\'enregistrement de l\'application et au système de stockage Android.';
+      'Lorsque vous choisissez d\'enregistrer une photo ou une vidéo avec StatusMonkey, le fichier résultant est stocké sur votre appareil conformément à la fonctionnalité d\'enregistrement de l\'application et au système de stockage Android.';
 
   @override
   String get privacySection6Paragraph2 =>
-      'Statusly ne conserve pas de copie sur serveur de vos fichiers multimédias de statuts enregistrés dans le cadre du fonctionnement normal de l\'application.';
+      'StatusMonkey ne conserve pas de copie sur serveur de vos fichiers multimédias de statuts enregistrés dans le cadre du fonctionnement normal de l\'application.';
 
   @override
   String get privacySection6Paragraph3 =>
@@ -493,7 +499,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection8Paragraph1 =>
-      'Statusly utilise des bibliothèques et services tiers pour des fonctions telles que l\'attribution d\'installations et les mises à jour via Google Play, l\'hébergement de l\'API, la livraison des récompenses via VTpass, la publicité via Google AdMob et la gestion du consentement via Google UMP.';
+      'StatusMonkey utilise des bibliothèques et services tiers pour des fonctions telles que l\'attribution d\'installations et les mises à jour via Google Play, l\'hébergement de l\'API, la livraison des récompenses via VTpass, la publicité via Google AdMob et la gestion du consentement via Google UMP.';
 
   @override
   String get privacySection8Paragraph2 =>
@@ -508,11 +514,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection9Paragraph1 =>
-      'Statusly utilise Google AdMob pour afficher des publicités, notamment des bannières, afin de contribuer au financement de l\'application. Le SDK Google Mobile Ads peut collecter et partager des informations pour la diffusion et la mesure des publicités, l\'analyse et la prévention de la fraude. Ces informations peuvent comprendre l\'adresse IP et la localisation approximative qui en est déduite, l\'identifiant publicitaire Android, l\'identifiant d\'ensemble d\'applications ou d\'autres identifiants décrits par Google, les interactions avec l\'application et les publicités, telles que les lancements, les appuis, les impressions ou les vues vidéo, ainsi que des informations de diagnostic et de performance. L\'intégration actuelle des bannières ne nécessite pas d\'autorisation GPS. La publicité est indépendante de l\'éligibilité aux récompenses et peut être disponible au Nigeria comme dans d\'autres pays.';
+      'StatusMonkey utilise Google AdMob pour afficher des publicités, notamment des bannières, afin de contribuer au financement de l\'application. Le SDK Google Mobile Ads peut collecter et partager des informations pour la diffusion et la mesure des publicités, l\'analyse et la prévention de la fraude. Ces informations peuvent comprendre l\'adresse IP et la localisation approximative qui en est déduite, l\'identifiant publicitaire Android, l\'identifiant d\'ensemble d\'applications ou d\'autres identifiants décrits par Google, les interactions avec l\'application et les publicités, telles que les lancements, les appuis, les impressions ou les vues vidéo, ainsi que des informations de diagnostic et de performance. L\'intégration actuelle des bannières ne nécessite pas d\'autorisation GPS. La publicité est indépendante de l\'éligibilité aux récompenses et peut être disponible au Nigeria comme dans d\'autres pays.';
 
   @override
   String get privacySection9Paragraph2 =>
-      'Statusly utilise Google UMP pour demander les choix de confidentialité applicables, notamment dans l\'Espace économique européen, au Royaume-Uni et en Suisse. Selon vos choix, les exigences applicables et la configuration des services, des publicités personnalisées, non personnalisées ou limitées peuvent être diffusées, ou aucune publicité ne peut être affichée. Refuser la personnalisation ne signifie pas nécessairement qu\'aucune publicité ne sera affichée ou qu\'aucune information ne sera traitée. Lorsqu\'elle est requise, une option de confidentialité dans les Paramètres permet de rouvrir le formulaire pour modifier ou retirer votre consentement. Android propose également des contrôles relatifs à l\'identifiant publicitaire. Pour en savoir plus : https://policies.google.com/privacy ; https://policies.google.com/technologies/partner-sites ; https://myadcenter.google.com/. Les fenêtres présentant les campagnes de récompenses Statusly sont distinctes des publicités de tiers. Les tâches de récompense actuelles ne nécessitent pas de regarder une publicité, de cliquer dessus ou d\'interagir avec elle.';
+      'StatusMonkey utilise Google UMP pour demander les choix de confidentialité applicables, notamment dans l\'Espace économique européen, au Royaume-Uni et en Suisse. Selon vos choix, les exigences applicables et la configuration des services, des publicités personnalisées, non personnalisées ou limitées peuvent être diffusées, ou aucune publicité ne peut être affichée. Refuser la personnalisation ne signifie pas nécessairement qu\'aucune publicité ne sera affichée ou qu\'aucune information ne sera traitée. Lorsqu\'elle est requise, une option de confidentialité dans les Paramètres permet de rouvrir le formulaire pour modifier ou retirer votre consentement. Android propose également des contrôles relatifs à l\'identifiant publicitaire. Pour en savoir plus : https://policies.google.com/privacy ; https://policies.google.com/technologies/partner-sites ; https://myadcenter.google.com/. Les fenêtres présentant les campagnes de récompenses StatusMonkey sont distinctes des publicités de tiers. Les tâches de récompense actuelles ne nécessitent pas de regarder une publicité, de cliquer dessus ou d\'interagir avec elle.';
 
   @override
   String get privacySection10 => '10. Sécurité des données';
@@ -523,7 +529,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection10Paragraph2 =>
-      'Les photos et vidéos de statut sont traitées localement et ne sont pas envoyées à l\'API de récompenses. L\'API hébergée de Statusly utilise HTTPS pour les communications avec l\'application. Les services publicitaires de Google utilisent également des connexions chiffrées pour transmettre les données du SDK. Les configurations de développement et de test sont distinctes du service public.';
+      'Les photos et vidéos de statut sont traitées localement et ne sont pas envoyées à l\'API de récompenses. L\'API hébergée de StatusMonkey utilise HTTPS pour les communications avec l\'application. Les services publicitaires de Google utilisent également des connexions chiffrées pour transmettre les données du SDK. Les configurations de développement et de test sont distinctes du service public.';
 
   @override
   String get privacySection10Paragraph3 =>
@@ -535,26 +541,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection11Paragraph1 =>
-      'Bien que Statusly ne nécessite ni nom d\'utilisateur ni mot de passe, des profils d\'appareil pour les récompenses et des enregistrements de participation sont conservés sur le serveur. Ils permettent de gérer la progression, les parrainages, la livraison des récompenses, le support et la prévention de la fraude, et sont conservés tant qu\'ils sont nécessaires à ces fins.';
+      'Bien que StatusMonkey ne nécessite ni nom d\'utilisateur ni mot de passe, des profils d\'appareil pour les récompenses et des enregistrements de participation sont conservés sur le serveur. Ils permettent de gérer la progression, les parrainages, la livraison des récompenses, le support et la prévention de la fraude, et sont conservés tant qu\'ils sont nécessaires à ces fins.';
 
   @override
   String get privacySection11Paragraph2 =>
-      'La désinstallation de Statusly ou l\'effacement de ses données peut supprimer les préférences locales et les informations d\'authentification, selon Android et les paramètres de sauvegarde. Cela ne supprime pas automatiquement les enregistrements de récompenses du serveur et ne rend pas un appareil déjà reconnu à nouveau éligible comme nouveau filleul.';
+      'La désinstallation de StatusMonkey ou l\'effacement de ses données peut supprimer les préférences locales et les informations d\'authentification, selon Android et les paramètres de sauvegarde. Cela ne supprime pas automatiquement les enregistrements de récompenses du serveur et ne rend pas un appareil déjà reconnu à nouveau éligible comme nouveau filleul.';
 
   @override
   String get privacySection11Paragraph3 =>
-      'Les photos et vidéos enregistrées restent sur votre appareil jusqu\'à leur suppression avec Statusly, votre galerie ou un gestionnaire de fichiers. Selon la législation applicable, vous pouvez demander l\'accès, la rectification ou la suppression des informations vous concernant conservées pour les récompenses et les transactions en écrivant à iszifyaws@gmail.com. Nous pouvons avoir besoin d\'informations limitées pour vérifier que la demande concerne votre appareil ou vos transactions. N\'envoyez ni mots de passe ni jetons d\'authentification.';
+      'Les photos et vidéos enregistrées restent sur votre appareil jusqu\'à leur suppression avec StatusMonkey, votre galerie ou un gestionnaire de fichiers. Selon la législation applicable, vous pouvez demander l\'accès, la rectification ou la suppression des informations vous concernant conservées pour les récompenses et les transactions en écrivant à iszifyaws@gmail.com. Nous pouvons avoir besoin d\'informations limitées pour vérifier que la demande concerne votre appareil ou vos transactions. N\'envoyez ni mots de passe ni jetons d\'authentification.';
 
   @override
   String get privacySection11Paragraph4 =>
-      'Certains enregistrements de transactions, identifiants d\'appareil ou réservations de numéros de téléphone peuvent devoir être conservés pour gérer les demandes, prévenir la fraude, résoudre des litiges ou respecter des obligations légales applicables. Lorsque cette conservation est nécessaire, nous expliquerons le motif concerné en répondant à votre demande. Les informations ne doivent pas être conservées plus longtemps que nécessaire pour leur finalité. Google et d\'autres prestataires peuvent conserver leurs propres enregistrements conformément à leurs politiques ; une demande adressée à Statusly ne supprime pas automatiquement les informations détenues indépendamment par ces prestataires. Consultez leurs politiques et leurs contrôles de confidentialité. Modifier ou retirer un consentement ne supprime pas automatiquement les informations déjà traitées.';
+      'Certains enregistrements de transactions, identifiants d\'appareil ou réservations de numéros de téléphone peuvent devoir être conservés pour gérer les demandes, prévenir la fraude, résoudre des litiges ou respecter des obligations légales applicables. Lorsque cette conservation est nécessaire, nous expliquerons le motif concerné en répondant à votre demande. Les informations ne doivent pas être conservées plus longtemps que nécessaire pour leur finalité. Google et d\'autres prestataires peuvent conserver leurs propres enregistrements conformément à leurs politiques ; une demande adressée à StatusMonkey ne supprime pas automatiquement les informations détenues indépendamment par ces prestataires. Consultez leurs politiques et leurs contrôles de confidentialité. Modifier ou retirer un consentement ne supprime pas automatiquement les informations déjà traitées.';
 
   @override
   String get privacySection12 => '12. Protection de la vie privée des enfants';
 
   @override
   String get privacySection12Paragraph1 =>
-      'Statusly n\'est pas spécialement conçu pour les enfants.';
+      'StatusMonkey n\'est pas spécialement conçu pour les enfants.';
 
   @override
   String get privacySection12Paragraph2 =>
@@ -565,7 +571,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection13Paragraph1 =>
-      'Statusly est une application indépendante et n\'est pas affiliée à WhatsApp ou Meta Platforms, Inc., ni approuvée, parrainée ou officiellement liée à ces sociétés.';
+      'StatusMonkey est une application indépendante et n\'est pas affiliée à WhatsApp ou Meta Platforms, Inc., ni approuvée, parrainée ou officiellement liée à ces sociétés.';
 
   @override
   String get privacySection13Paragraph2 =>
@@ -573,7 +579,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection13Paragraph3 =>
-      'Statusly est un outil tiers destiné à aider les utilisateurs à gérer et à enregistrer les fichiers multimédias de statuts auxquels ils sont autorisés à accéder et qu\'ils sont autorisés à enregistrer.';
+      'StatusMonkey est un outil tiers destiné à aider les utilisateurs à gérer et à enregistrer les fichiers multimédias de statuts auxquels ils sont autorisés à accéder et qu\'ils sont autorisés à enregistrer.';
 
   @override
   String get privacySection14 =>
@@ -581,7 +587,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection14Paragraph1 =>
-      'Statusly fournit des outils permettant d\'enregistrer les fichiers multimédias auxquels vous avez accès sur votre appareil.';
+      'StatusMonkey fournit des outils permettant d\'enregistrer les fichiers multimédias auxquels vous avez accès sur votre appareil.';
 
   @override
   String get privacySection14Paragraph2 =>
@@ -597,7 +603,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection15Paragraph1 =>
-      'Cette politique peut être mise à jour pour refléter les modifications de Statusly, de ses services, des pratiques de traitement des données ou des exigences applicables.';
+      'Cette politique peut être mise à jour pour refléter les modifications de StatusMonkey, de ses services, des pratiques de traitement des données ou des exigences applicables.';
 
   @override
   String get privacySection15Paragraph2 =>
@@ -612,20 +618,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySection16Paragraph1 =>
-      'Pour toute question, préoccupation ou demande concernant cette politique, vos droits relatifs aux données ou les pratiques de confidentialité de Statusly, contactez Iszy_Man, développeur de Statusly, à iszifyaws@gmail.com.';
+      'Pour toute question, préoccupation ou demande concernant cette politique, vos droits relatifs aux données ou les pratiques de confidentialité de StatusMonkey, contactez Iszy_Man, développeur de StatusMonkey, à iszifyaws@gmail.com.';
 
   @override
   String get privacyCopyright => '© 2026 Iszy_Man. Tous droits réservés.';
 
   @override
   String get privacyDisclaimer =>
-      'Statusly est une application indépendante et n\'est pas affiliée à WhatsApp ni à Meta Platforms, Inc.';
+      'StatusMonkey est une application indépendante et n\'est pas affiliée à WhatsApp ni à Meta Platforms, Inc.';
 
   @override
   String get termsConditionsTitle => 'Conditions générales';
 
   @override
-  String get termsConditionsDocumentTitle => 'Conditions générales de Statusly';
+  String get termsConditionsDocumentTitle =>
+      'Conditions générales de StatusMonkey';
 
   @override
   String get termsConditionsLastUpdated =>
@@ -633,7 +640,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsIntro =>
-      'Veuillez lire ces Conditions générales avant d’utiliser Statusly. Elles couvrent l’enregistrement des statuts, leur organisation en dossiers, le partage, la republication et la publicité. Le programme de récompenses Statusly n’est pas disponible dans toutes les versions de l’application. Les sections relatives aux récompenses s’appliquent uniquement lorsque ces fonctionnalités sont activées et qu’une offre applicable est disponible. Les versions dans lesquelles les récompenses sont désactivées n’effectuent aucune inscription aux récompenses, aucune vérification d’éligibilité et aucune transmission de données sur les activités admissibles. Enregistrer ou partager des statuts lorsque les récompenses sont désactivées ne permet ni de gagner des récompenses ni d’accumuler une progression pour de futures offres. Lorsque les récompenses sont disponibles, chaque offre possède ses propres exigences, échéances et détails de récompense affichés dans l’application. La participation aux récompenses est facultative.';
+      'Veuillez lire ces Conditions générales avant d’utiliser StatusMonkey. Elles couvrent l’enregistrement des statuts, leur organisation en dossiers, le partage, la republication et la publicité. Le programme de récompenses StatusMonkey n’est pas disponible dans toutes les versions de l’application. Les sections relatives aux récompenses s’appliquent uniquement lorsque ces fonctionnalités sont activées et qu’une offre applicable est disponible. Les versions dans lesquelles les récompenses sont désactivées n’effectuent aucune inscription aux récompenses, aucune vérification d’éligibilité et aucune transmission de données sur les activités admissibles. Enregistrer ou partager des statuts lorsque les récompenses sont désactivées ne permet ni de gagner des récompenses ni d’accumuler une progression pour de futures offres. Lorsque les récompenses sont disponibles, chaque offre possède ses propres exigences, échéances et détails de récompense affichés dans l’application. La participation aux récompenses est facultative.';
 
   @override
   String get termsConditionsSection1Title =>
@@ -641,7 +648,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection1Paragraph1 =>
-      'Les présentes Conditions générales (« Conditions ») régissent votre utilisation de l\'application mobile Statusly, proposée par Iszy_Man (« Statusly », « l\'application » ou « nous »).';
+      'Les présentes Conditions générales (« Conditions ») régissent votre utilisation de l\'application mobile StatusMonkey, proposée par Iszy_Man (« StatusMonkey », « l\'application » ou « nous »).';
 
   @override
   String get termsConditionsSection1Paragraph2 =>
@@ -656,11 +663,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection2Paragraph1 =>
-      'Statusly vous aide à consulter, enregistrer, organiser et partager les photos et vidéos de statuts WhatsApp et WhatsApp Business compatibles accessibles sur votre appareil Android. Le Programme de récompenses Statusly permet également aux utilisateurs éligibles d\'obtenir des récompenses en données mobiles en remplissant les conditions des offres disponibles.';
+      'StatusMonkey vous aide à consulter, enregistrer, organiser et partager les photos et vidéos de statuts WhatsApp et WhatsApp Business compatibles accessibles sur votre appareil Android. Le Programme de récompenses StatusMonkey permet également aux utilisateurs éligibles d\'obtenir des récompenses en données mobiles en remplissant les conditions des offres disponibles.';
 
   @override
   String get termsConditionsSection2Paragraph2 =>
-      'Statusly ne fournit ni comptes WhatsApp, ni services de messagerie, ni gestion de comptes WhatsApp. Installer l\'application, partager un lien de parrainage ou consulter une offre ne donne pas automatiquement droit à une récompense. Le service de récompenses doit vérifier les conditions applicables.';
+      'StatusMonkey ne fournit ni comptes WhatsApp, ni services de messagerie, ni gestion de comptes WhatsApp. Installer l\'application, partager un lien de parrainage ou consulter une offre ne donne pas automatiquement droit à une récompense. Le service de récompenses doit vérifier les conditions applicables.';
 
   @override
   String get termsConditionsSection3Title =>
@@ -668,7 +675,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection3Paragraph1 =>
-      'Il vous appartient de vérifier que votre utilisation de Statusly est autorisée par les lois applicables. Lorsque les fonctionnalités de récompenses sont activées, les offres de récompenses en données mobiles sont limitées aux utilisateurs éligibles au Nigeria. Les versions avec récompenses activées vérifient le pays approximatif à partir de l’adresse IP pour déterminer la disponibilité régionale. La langue sélectionnée ne détermine ni votre pays ni votre éligibilité. La publicité est indépendante de l’éligibilité aux récompenses et peut être disponible en dehors du Nigeria.';
+      'Il vous appartient de vérifier que votre utilisation de StatusMonkey est autorisée par les lois applicables. Lorsque les fonctionnalités de récompenses sont activées, les offres de récompenses en données mobiles sont limitées aux utilisateurs éligibles au Nigeria. Les versions avec récompenses activées vérifient le pays approximatif à partir de l’adresse IP pour déterminer la disponibilité régionale. La langue sélectionnée ne détermine ni votre pays ni votre éligibilité. La publicité est indépendante de l’éligibilité aux récompenses et peut être disponible en dehors du Nigeria.';
 
   @override
   String get termsConditionsSection3Paragraph2 =>
@@ -680,7 +687,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection4Paragraph1 =>
-      'Utilisez Statusly uniquement à des fins légales, conformément aux présentes Conditions et aux exigences de chaque offre. Effectuez des activités authentiques et fournissez des informations exactes pour la livraison des récompenses.';
+      'Utilisez StatusMonkey uniquement à des fins légales, conformément aux présentes Conditions et aux exigences de chaque offre. Effectuez des activités authentiques et fournissez des informations exactes pour la livraison des récompenses.';
 
   @override
   String get termsConditionsSection4Paragraph2 => 'Vous ne devez pas :';
@@ -715,11 +722,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection5Paragraph1 =>
-      'Statusly ne détermine pas si vous êtes autorisé à enregistrer, copier, partager, publier ou utiliser autrement une photo ou une vidéo particulière.';
+      'StatusMonkey ne détermine pas si vous êtes autorisé à enregistrer, copier, partager, publier ou utiliser autrement une photo ou une vidéo particulière.';
 
   @override
   String get termsConditionsSection5Paragraph2 =>
-      'Vous devez obtenir les droits ou autorisations nécessaires pour utiliser le contenu accessible via Statusly. L\'existence d\'une tâche de récompense ne vous autorise pas à utiliser le contenu d\'autrui.';
+      'Vous devez obtenir les droits ou autorisations nécessaires pour utiliser le contenu accessible via StatusMonkey. L\'existence d\'une tâche de récompense ne vous autorise pas à utiliser le contenu d\'autrui.';
 
   @override
   String get termsConditionsSection5Paragraph3 =>
@@ -734,11 +741,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection6Paragraph1 =>
-      'Statusly est une application indépendante développée par un tiers.';
+      'StatusMonkey est une application indépendante développée par un tiers.';
 
   @override
   String get termsConditionsSection6Paragraph2 =>
-      'Statusly et ses offres de récompenses ne sont ni affiliés à WhatsApp ou Meta Platforms, Inc., ni approuvés, parrainés ou officiellement liés à ces sociétés.';
+      'StatusMonkey et ses offres de récompenses ne sont ni affiliés à WhatsApp ou Meta Platforms, Inc., ni approuvés, parrainés ou officiellement liés à ces sociétés.';
 
   @override
   String get termsConditionsSection6Paragraph3 =>
@@ -746,7 +753,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection6Paragraph4 =>
-      'Statusly ne revendique aucun droit de propriété sur les marques ou la propriété intellectuelle de WhatsApp ou de Meta.';
+      'StatusMonkey ne revendique aucun droit de propriété sur les marques ou la propriété intellectuelle de WhatsApp ou de Meta.';
 
   @override
   String get termsConditionsSection7Title =>
@@ -758,14 +765,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection7Paragraph2 =>
-      'Statusly ne nécessite pas de nom d’utilisateur ni de mot de passe classiques. Dans les versions avec récompenses activées, les récompenses reposent sur des enregistrements d’appareils conservés sur le serveur, et l’inscription peut commencer automatiquement pour les utilisateurs éligibles avant leur participation à une offre. Les versions dans lesquelles les récompenses sont désactivées n’effectuent aucune inscription aux récompenses. Si des enregistrements ont été créés lors d’une utilisation antérieure de versions avec récompenses activées, désactiver les récompenses ou désinstaller l’application ne supprime pas automatiquement ces enregistrements et ne rend pas un appareil déjà reconnu éligible comme nouveau filleul. Consultez la Politique de confidentialité pour connaître les modalités de conservation des données et de demande de suppression.';
+      'StatusMonkey ne nécessite pas de nom d’utilisateur ni de mot de passe classiques. Dans les versions avec récompenses activées, les récompenses reposent sur des enregistrements d’appareils conservés sur le serveur, et l’inscription peut commencer automatiquement pour les utilisateurs éligibles avant leur participation à une offre. Les versions dans lesquelles les récompenses sont désactivées n’effectuent aucune inscription aux récompenses. Si des enregistrements ont été créés lors d’une utilisation antérieure de versions avec récompenses activées, désactiver les récompenses ou désinstaller l’application ne supprime pas automatiquement ces enregistrements et ne rend pas un appareil déjà reconnu éligible comme nouveau filleul. Consultez la Politique de confidentialité pour connaître les modalités de conservation des données et de demande de suppression.';
 
   @override
   String get termsConditionsSection8Title => 'Autorisations et connexion';
 
   @override
   String get termsConditionsSection8Paragraph1 =>
-      'Statusly demande l\'accès aux fichiers ou dossiers nécessaire pour afficher et enregistrer les statuts compatibles. Vous contrôlez ces autorisations via Android.';
+      'StatusMonkey demande l\'accès aux fichiers ou dossiers nécessaire pour afficher et enregistrer les statuts compatibles. Vous contrôlez ces autorisations via Android.';
 
   @override
   String get termsConditionsSection8Paragraph2 =>
@@ -780,7 +787,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection9Paragraph1 =>
-      'Les photos et vidéos enregistrées via Statusly sont stockées sur votre appareil. Le service de récompenses utilise des métadonnées d\'enregistrement plutôt qu\'une copie de vos médias.';
+      'Les photos et vidéos enregistrées via StatusMonkey sont stockées sur votre appareil. Le service de récompenses utilise des métadonnées d\'enregistrement plutôt qu\'une copie de vos médias.';
 
   @override
   String get termsConditionsSection9Paragraph2 =>
@@ -792,11 +799,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection10Title =>
-      'Programme de récompenses Statusly';
+      'Programme de récompenses StatusMonkey';
 
   @override
   String get termsConditionsSection10Paragraph1 =>
-      'Le Programme de récompenses Statusly permet aux utilisateurs éligibles au Nigeria de gagner des données mobiles en accomplissant les tâches disponibles. Ces tâches peuvent consister à enregistrer un nombre défini de statuts uniques ou à inviter de nouveaux utilisateurs qui remplissent les critères de qualification affichés. Rejoignez l\'offre lorsqu\'une inscription est nécessaire et remplissez ses conditions dans le délai indiqué. Le nombre d\'enregistrements, les types de médias, les sources acceptées et les forfaits de récompense dépendent de chaque offre. Les empreintes de contenu identiques ne comptent pas comme des enregistrements uniques supplémentaires. Une récompense est obtenue uniquement après vérification des exigences par le serveur. Les tâches de récompense actuelles ne nécessitent pas de regarder une publicité, de cliquer dessus ou d\'interagir avec elle.';
+      'Le Programme de récompenses StatusMonkey permet aux utilisateurs éligibles au Nigeria de gagner des données mobiles en accomplissant les tâches disponibles. Ces tâches peuvent consister à enregistrer un nombre défini de statuts uniques ou à inviter de nouveaux utilisateurs qui remplissent les critères de qualification affichés. Rejoignez l\'offre lorsqu\'une inscription est nécessaire et remplissez ses conditions dans le délai indiqué. Le nombre d\'enregistrements, les types de médias, les sources acceptées et les forfaits de récompense dépendent de chaque offre. Les empreintes de contenu identiques ne comptent pas comme des enregistrements uniques supplémentaires. Une récompense est obtenue uniquement après vérification des exigences par le serveur. Les tâches de récompense actuelles ne nécessitent pas de regarder une publicité, de cliquer dessus ou d\'interagir avec elle.';
 
   @override
   String get termsConditionsSection10Paragraph2 =>
@@ -819,18 +826,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection12Paragraph1 =>
-      'Statusly utilise ou interagit avec Android, Google Play, des hébergeurs, VTpass, les opérateurs mobiles concernés, Google AdMob et Google UMP. Des publicités peuvent être affichées dans différents pays, indépendamment de la disponibilité des récompenses et sous réserve des choix de confidentialité et des exigences applicables. Les forfaits de récompense peuvent varier selon le réseau, et les prestataires peuvent appliquer des restrictions de validité, de destination ou de compatibilité.';
+      'StatusMonkey utilise ou interagit avec Android, Google Play, des hébergeurs, VTpass, les opérateurs mobiles concernés, Google AdMob et Google UMP. Des publicités peuvent être affichées dans différents pays, indépendamment de la disponibilité des récompenses et sous réserve des choix de confidentialité et des exigences applicables. Les forfaits de récompense peuvent varier selon le réseau, et les prestataires peuvent appliquer des restrictions de validité, de destination ou de compatibilité.';
 
   @override
   String get termsConditionsSection12Paragraph2 =>
-      'L\'affichage d\'une publicité ne constitue pas une approbation du produit, du service ou de l\'annonceur par Statusly. Les destinations publicitaires et autres services tiers ont leurs propres conditions et politiques de confidentialité ; consultez-les avant de communiquer des informations ou d\'effectuer un achat. Leurs interruptions ou restrictions peuvent affecter la disponibilité ou la livraison. Contactez le support de Statusly pour toute demande de récompense non résolue. L\'intervention de tiers ne supprime pas les obligations ni les droits des consommateurs qui ne peuvent être légalement exclus.';
+      'L\'affichage d\'une publicité ne constitue pas une approbation du produit, du service ou de l\'annonceur par StatusMonkey. Les destinations publicitaires et autres services tiers ont leurs propres conditions et politiques de confidentialité ; consultez-les avant de communiquer des informations ou d\'effectuer un achat. Leurs interruptions ou restrictions peuvent affecter la disponibilité ou la livraison. Contactez le support de StatusMonkey pour toute demande de récompense non résolue. L\'intervention de tiers ne supprime pas les obligations ni les droits des consommateurs qui ne peuvent être légalement exclus.';
 
   @override
   String get termsConditionsSection13Title => 'Propriété intellectuelle';
 
   @override
   String get termsConditionsSection13Paragraph1 =>
-      'Sauf indication contraire, les logiciels, designs, marques, interfaces, graphiques, textes et autres éléments originaux de Statusly sont protégés par la législation applicable en matière de propriété intellectuelle.';
+      'Sauf indication contraire, les logiciels, designs, marques, interfaces, graphiques, textes et autres éléments originaux de StatusMonkey sont protégés par la législation applicable en matière de propriété intellectuelle.';
 
   @override
   String get termsConditionsSection13Paragraph2 =>
@@ -842,7 +849,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection14Paragraph1 =>
-      'Dans la mesure permise par la législation applicable, Statusly est fournie « telle quelle » et « selon sa disponibilité ». Des interruptions, erreurs, retards ou problèmes de compatibilité peuvent survenir.';
+      'Dans la mesure permise par la législation applicable, StatusMonkey est fournie « telle quelle » et « selon sa disponibilité ». Des interruptions, erreurs, retards ou problèmes de compatibilité peuvent survenir.';
 
   @override
   String get termsConditionsSection14Paragraph2 =>
@@ -857,7 +864,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection15Paragraph1 =>
-      'Dans la mesure permise par la législation applicable, nous ne sommes pas responsables des pertes indirectes, accessoires, spéciales ou consécutives résultant de l\'utilisation de Statusly.';
+      'Dans la mesure permise par la législation applicable, nous ne sommes pas responsables des pertes indirectes, accessoires, spéciales ou consécutives résultant de l\'utilisation de StatusMonkey.';
 
   @override
   String get termsConditionsSection15Paragraph2 =>
@@ -873,7 +880,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsSection16Paragraph1 =>
-      'Vous pouvez arrêter d\'utiliser Statusly à tout moment. La désinstallation ne supprime pas automatiquement les enregistrements du serveur, n\'annule pas une transaction envoyée et ne réinitialise pas l\'éligibilité au parrainage. Contactez le support au sujet des demandes existantes ou de la suppression des données.';
+      'Vous pouvez arrêter d\'utiliser StatusMonkey à tout moment. La désinstallation ne supprime pas automatiquement les enregistrements du serveur, n\'annule pas une transaction envoyée et ne réinitialise pas l\'éligibilité au parrainage. Contactez le support au sujet des demandes existantes ou de la suppression des données.';
 
   @override
   String get termsConditionsSection16Paragraph2 =>
@@ -927,7 +934,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsConditionsFooterDisclaimer =>
-      'Statusly est une application indépendante. Ses services et offres de récompenses ne sont pas affiliés à WhatsApp ni à Meta Platforms, Inc.';
+      'StatusMonkey est une application indépendante. Ses services et offres de récompenses ne sont pas affiliés à WhatsApp ni à Meta Platforms, Inc.';
 
   @override
   String get status => 'Statut';
@@ -1132,19 +1139,143 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shareApp => 'Partager l’application';
 
   @override
-  String get shareAppSubtitle => 'Faites découvrir Statusly à vos amis';
+  String get shareAppSubtitle => 'Faites découvrir StatusMonkey à vos amis';
 
   @override
-  String get shareAppTitle => 'Partager Statusly';
+  String get shareAppTitle => 'Partager StatusMonkey';
 
   @override
-  String get shareAppSubject => 'Essayez Statusly';
+  String get shareAppSubject => 'Essayez StatusMonkey';
 
   @override
   String get shareAppMessage =>
-      'Enregistrez, organisez et partagez les photos et vidéos des statuts WhatsApp avec Statusly. Compatible avec WhatsApp et WhatsApp Business.\n\nTéléchargez l’application sur Google Play :';
+      'Enregistrez, organisez et partagez les photos et vidéos des statuts WhatsApp avec StatusMonkey. Compatible avec WhatsApp et WhatsApp Business.\n\nTéléchargez l’application sur Google Play :';
 
   @override
   String get shareAppError =>
       'Impossible d’ouvrir les options de partage. Veuillez réessayer.';
+
+  @override
+  String get videoEditor => 'Éditeur';
+
+  @override
+  String get videoEditorTitle => 'Éditeur vidéo';
+
+  @override
+  String get videoEditorTrim => 'Rogner';
+
+  @override
+  String get videoEditorPause => 'Mettre l’aperçu en pause';
+
+  @override
+  String get videoEditorPreview => 'Lire la sélection';
+
+  @override
+  String get videoEditorSave => 'Enregistrer la vidéo';
+
+  @override
+  String get videoEditorError =>
+      'Impossible de traiter cette vidéo. Veuillez réessayer.';
+
+  @override
+  String get videoEditorFilters => 'Filtres';
+
+  @override
+  String get videoEditorText => 'Texte';
+
+  @override
+  String get videoEditorAddText => 'Ajouter du texte';
+
+  @override
+  String get videoEditorOriginal => 'Original';
+
+  @override
+  String get videoEditorWarm => 'Chaud';
+
+  @override
+  String get videoEditorMonochrome => 'N&B';
+
+  @override
+  String get videoEditorFont => 'Police';
+
+  @override
+  String get videoEditorColor => 'Couleur';
+
+  @override
+  String get videoEditorClassic => 'Classique';
+
+  @override
+  String get videoEditorSerif => 'Serif';
+
+  @override
+  String get videoEditorMono => 'Mono';
+
+  @override
+  String get videoEditorWhite => 'Blanc';
+
+  @override
+  String get videoEditorMint => 'Vert menthe';
+
+  @override
+  String get videoEditorYellow => 'Jaune';
+
+  @override
+  String get videoEditorCoral => 'Corail';
+
+  @override
+  String get videoEditorBlue => 'Bleu';
+
+  @override
+  String get videoEditorShareOptions => 'Options de partage';
+
+  @override
+  String get videoEditorPreparing => 'Préparation de la vidéo…';
+
+  @override
+  String get videoEditorBold => 'Gras';
+
+  @override
+  String get videoEditorDragText => 'Fais glisser le texte pour le déplacer';
+
+  @override
+  String get videoEditorCaptionHint => 'Ajouter du texte ou des emojis';
+
+  @override
+  String get videoEditorSize => 'Taille';
+
+  @override
+  String get videoEditorMoreFonts => 'Plus de polices';
+
+  @override
+  String get videoEditorMoreColors => 'Plus de couleurs';
+
+  @override
+  String get videoEditorCondensed => 'Condensée';
+
+  @override
+  String get videoEditorLight => 'Fine';
+
+  @override
+  String get videoEditorScript => 'Manuscrite';
+
+  @override
+  String get videoEditorMute => 'Couper le son';
+
+  @override
+  String get videoEditorUnmute => 'Rétablir le son';
+
+  @override
+  String get videoEditorMuted => 'Son coupé';
+
+  @override
+  String get videoEditorSoundRestored => 'Son rétabli';
+
+  @override
+  String get videoEditorFilterCool => 'Froid';
+
+  @override
+  String get videoEditorFilterRose => 'Rose';
+
+  @override
+  String get videoEditorFilterDusk => 'Crépuscule';
 }

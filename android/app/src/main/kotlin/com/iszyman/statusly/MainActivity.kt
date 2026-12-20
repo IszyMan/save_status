@@ -63,6 +63,11 @@ class MainActivity : FlutterActivity() {
     }
 
 
+    private val statusTrimExporter by lazy {
+        StatusTrimExporter(applicationContext)
+    }
+
+
     // =============================================================
     // FLUTTER METHOD CHANNEL
     // =============================================================
@@ -149,6 +154,18 @@ class MainActivity : FlutterActivity() {
                     )
 
                     result.success(true)
+                }
+
+                "getAppActivityDeviceInfo" -> {
+                    val packageInfo = packageManager.getPackageInfo(packageName, 0)
+
+                    result.success(
+                        mapOf(
+                            "device_name" to Build.MANUFACTURER,
+                            "device_model" to Build.MODEL,
+                            "app_version" to packageInfo.versionName
+                        )
+                    )
                 }
 
                 // =====================================================
@@ -706,6 +723,59 @@ class MainActivity : FlutterActivity() {
                                 )
                             }
                         }
+                    }
+                }
+
+                //====================================================
+                // VIDEO EDITOR
+                //====================================================
+                "exportStatusTrim" -> {
+                    statusTrimExporter.export(
+                        path = call.argument<String>("filePath"),
+                        startMs = call.argument<Number>("startMs")?.toLong(),
+                        endMs = call.argument<Number>("endMs")?.toLong(),
+                        filter = call.argument<String>("filter").orEmpty(),
+                        caption = call.argument<String>("caption").orEmpty(),
+                        captionFont = call.argument<String>("captionFont").orEmpty(),
+                        captionColor = call.argument<Number>("captionColor")?.toInt() ?: -1,
+                        captionBold = call.argument<Boolean>("captionBold") ?: false,
+                        captionSize = call.argument<Number>("captionSize")?.toFloat() ?: 22f,
+                        captionX = call.argument<Number>("captionX")?.toFloat() ?: 0f,
+                        captionY = call.argument<Number>("captionY")?.toFloat() ?: 0f,
+                        muted = call.argument<Boolean>("muted") ?: false,
+                        result = result
+                    )
+                }
+
+                "getStatusEditorFrame" -> {
+                    val path = call.argument<String>("filePath")
+                    val positionMs = call.argument<Number>("positionMs")?.toLong() ?: 0L
+                    val exporter = statusTrimExporter
+
+                    if (path.isNullOrBlank()) {
+                        result.success(null)
+                    } else {
+                        backgroundExecutor.execute {
+                            val frame = try {
+                                exporter.thumbnail(path, positionMs)
+                            } catch (error: Exception) {
+                                Log.w("STATUS_DEBUG", "Editor thumbnail unavailable", error)
+                                null
+                            }
+
+                            mainHandler.post {
+                                result.success(frame)
+                            }
+                        }
+                    }
+                }
+
+                "getStatusEditUri" -> {
+                    try {
+                        val path = requireNotNull(call.argument<String>("filePath"))
+                        result.success(statusTrimExporter.contentUri(path))
+                    } catch (error: Exception) {
+                        result.error("INVALID_EDIT_URI", error.message, null)
                     }
                 }
 
@@ -2955,6 +3025,8 @@ class MainActivity : FlutterActivity() {
         installReferrerReader.close()
 
         backgroundExecutor.shutdown()
+
+        statusTrimExporter.dispose()
 
         super.onDestroy()
     }

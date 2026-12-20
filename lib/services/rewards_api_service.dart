@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import '../config/app_features.dart';
+import 'app_activity_service.dart';
 
 class RewardsApiService {
   // Existing USB-connected Laravel API configuration.
@@ -425,7 +426,13 @@ class RewardsApiService {
           .timeout(_requestTimeout),
     );
 
-    return _decodeResponse(response);
+    final result = _decodeResponse(response);
+
+    AppActivityService.instance.recordRewardsActivity(
+      'rewards_campaign_joined',
+    );
+
+    return result;
   }
 
   /// Records a successfully saved status for rewards progress.
@@ -495,7 +502,13 @@ class RewardsApiService {
           .timeout(_redemptionTimeout),
     );
 
-    return _decodeResponse(response);
+    final result = _decodeResponse(response);
+
+    AppActivityService.instance.recordRewardsActivity(
+      'rewards_redemption_response',
+    );
+
+    return result;
   }
 
   /// Checks the status of an existing reward redemption.
