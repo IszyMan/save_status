@@ -14,6 +14,9 @@ import 'package:share_plus/share_plus.dart';
 import '../../services/rewards_api_service.dart';
 import '../../services/ads_service.dart';
 import '../../config/app_features.dart';
+import '../widgets/reward_count_badge.dart';
+import '../services/reward_notification_service.dart';
+
 
 class SettingsScreen extends StatelessWidget {
   final StatusService statusService;
@@ -666,7 +669,13 @@ class _CountryRewardsEntryState
 
     if (!mounted) return;
 
+    // Preserve existing country eligibility refresh.
     _refresh();
+
+    // Refresh the redeemable reward count after
+    // returning from the rewards section.
+    RewardNotificationService.instance
+        .requestRewardRefresh();
   }
 
   @override
@@ -690,25 +699,36 @@ class _CountryRewardsEntryState
           padding: const EdgeInsets.only(bottom: 16),
           child: Card(
             child: ListTile(
-              leading: Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [
-                      Color(0xFFD4F58F),
-                      Color(0xFFB6E752),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+              leading: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [
+                          Color(0xFFD4F58F),
+                          Color(0xFFB6E752),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: const Icon(
+                      Icons.card_giftcard_rounded,
+                      color: Color(0xFF0B5945),
+                      size: 27,
+                    ),
                   ),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: const Icon(
-                  Icons.card_giftcard_rounded,
-                  color: Color(0xFF0B5945),
-                  size: 27,
-                ),
+
+                  const Positioned(
+                    top: -6,
+                    right: -6,
+                    child: RewardCountBadge.standalone(),
+                  ),
+                ],
               ),
               title: const Text(
                 'Rewards',

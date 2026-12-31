@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import '../config/app_features.dart';
 import 'app_activity_service.dart';
+import 'reward_notification_service.dart';
 
 class RewardsApiService {
   // Existing USB-connected Laravel API configuration.
@@ -376,12 +377,23 @@ class RewardsApiService {
     if (!await isRewardsAvailable()) {
       return {
         'campaigns': <Map<String, dynamic>>[],
+
+        // Preserve existing campaign announcements.
         'saved_announcements': <Map<String, dynamic>>[],
+        'campaign_announcements': <Map<String, dynamic>>[],
+
+        // Automatic reward notifications.
+        'automatic_popups': <String, dynamic>{},
+        'reward_notifications': <Map<String, dynamic>>[],
+        'redeemable_rewards_count': 0,
+
+        // Existing pagination and availability.
         'current_page': 1,
         'last_page': 1,
         'rewards_available': false,
       };
     }
+
     final response = await _authenticatedRequest(
           (token) => http
           .get(
@@ -445,6 +457,7 @@ class RewardsApiService {
     required String source,
     required int sizeBytes,
   }) async {
+    // Preserve the existing rewards availability check.
     if (!await isRewardsAvailable()) {
       return {
         'accepted': false,
@@ -455,6 +468,8 @@ class RewardsApiService {
         'earned_rewards': <dynamic>[],
       };
     }
+
+    // Preserve authenticated status save reporting.
     final response = await _authenticatedRequest(
           (token) => http
           .post(
@@ -473,7 +488,22 @@ class RewardsApiService {
           .timeout(_saveTimeout),
     );
 
-    return _decodeResponse(response);
+    final result = _decodeResponse(response);
+
+    // Inform the notification service of newly earned
+    // rewards and the latest redeemable reward count.
+    //
+    // A notification failure must never invalidate a
+    // successfully recorded status save.
+    try {
+      RewardNotificationService.instance
+          .handleSaveResponse(result);
+    } catch (_) {
+      // The next reward synchronization can recover
+      // the latest reward information from Laravel.
+    }
+
+    return result;
   }
 
   /// Submits a reward redemption request.

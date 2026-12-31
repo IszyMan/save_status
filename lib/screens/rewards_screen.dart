@@ -369,35 +369,50 @@ class _RewardsScreenState extends State<RewardsScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            if (hasCampaignInProgress) ...[
-                              _sectionTitle('In progress'),
-                              const SizedBox(height: 10),
-                              for (final item in inProgress)
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 12),
-                                  child: _buildProgressCard(
-                                    item.enrolment,
-                                    item.tasks,
-                                  ),
-                                ),
-                            ],
+
+                            // ======================================================
+                            // AVAILABLE CAMPAIGNS
+                            // ======================================================
+
                             if (offers.isNotEmpty || !hasCampaignInProgress) ...[
-                              if (hasCampaignInProgress)
-                                const SizedBox(height: 12),
-                              _sectionTitle(
-                                hasCampaignInProgress
-                                    ? 'More ways to earn'
-                                    : 'Available offers',
-                              ),
+                              _sectionTitle('Available campaigns'),
+
                               const SizedBox(height: 10),
+
                               if (offers.isEmpty)
                                 _buildEmptyCard()
                               else
                                 for (final campaign in offers)
                                   Padding(
-                                    padding: const EdgeInsets.only(bottom: 12),
+                                    padding: const EdgeInsets.only(
+                                      bottom: 12,
+                                    ),
                                     child: _buildOfferCard(campaign),
                                   ),
+                            ],
+
+                            // ======================================================
+                            // CAMPAIGNS IN PROGRESS
+                            // ======================================================
+
+                            if (hasCampaignInProgress) ...[
+                              if (offers.isNotEmpty)
+                                const SizedBox(height: 12),
+
+                              _sectionTitle('In progress'),
+
+                              const SizedBox(height: 10),
+
+                              for (final item in inProgress)
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    bottom: 12,
+                                  ),
+                                  child: _buildProgressCard(
+                                    item.enrolment,
+                                    item.tasks,
+                                  ),
+                                ),
                             ],
                           ],
                         ),
@@ -437,14 +452,24 @@ class _RewardsScreenState extends State<RewardsScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: hasEarnedRewards
+                  ? CrossAxisAlignment.end
+                  : CrossAxisAlignment.start,
               children: [
-                const Icon(
-                  Icons.card_giftcard_rounded,
-                  color: Colors.white,
-                  size: 38,
+                // Gift icon positioned closer to the reward count.
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: hasEarnedRewards ? 10 : 0,
+                  ),
+                  child: const Icon(
+                    Icons.card_giftcard_rounded,
+                    color: Colors.white,
+                    size: 38,
+                  ),
                 ),
+
                 const SizedBox(width: 14),
+
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -457,9 +482,13 @@ class _RewardsScreenState extends State<RewardsScreen> {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
+
                       const SizedBox(height: 5),
+
                       Text(
-                        hasEarnedRewards ? 'Congrats!' : 'No reward to redeem yet',
+                        hasEarnedRewards
+                            ? 'Congrats!'
+                            : 'No reward to redeem yet',
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 24,
@@ -467,56 +496,39 @@ class _RewardsScreenState extends State<RewardsScreen> {
                           fontWeight: FontWeight.w900,
                         ),
                       ),
+
                       if (hasEarnedRewards) ...[
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 16),
+
                         Semantics(
-                          label: '$earnedCount $rewardLabel ready to redeem',
+                          label:
+                          '$earnedCount $rewardLabel ready to redeem',
                           excludeSemantics: true,
-                          child: Wrap(
-                            spacing: 9,
-                            runSpacing: 6,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              DecoratedBox(
-                                decoration: const ShapeDecoration(
-                                  color: _lime,
-                                  shape: StadiumBorder(),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 11,
-                                    vertical: 5,
-                                  ),
-                                  child: Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: '$earnedCount',
-                                          style: const TextStyle(
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.w900,
-                                          ),
-                                        ),
-                                        TextSpan(text: ' $rewardLabel'),
-                                      ],
-                                    ),
-                                    style: const TextStyle(
-                                      color: _forest,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w700,
-                                    ),
+                          child: Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: '$earnedCount $rewardLabel',
+                                  style: const TextStyle(
+                                    color: _lime,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
                                   ),
                                 ),
-                              ),
-                              const Text(
-                                'ready to redeem',
-                                style: TextStyle(
-                                  color: _mint,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
+
+                                const TextSpan(
+                                  text: '  ready to redeem',
+                                  style: TextStyle(
+                                    color: _mint,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
+                            style: const TextStyle(
+                              height: 1.3,
+                            ),
                           ),
                         ),
                       ],
@@ -525,8 +537,10 @@ class _RewardsScreenState extends State<RewardsScreen> {
                 ),
               ],
             ),
+
             if (hasEarnedRewards || hasTasksBelow) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
+
               FilledButton(
                 onPressed: hasEarnedRewards
                     ? _openEarnedRewards
@@ -542,7 +556,9 @@ class _RewardsScreenState extends State<RewardsScreen> {
                       ? 'View earned rewards'
                       : 'Complete tasks below',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
             ],

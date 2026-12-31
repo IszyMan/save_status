@@ -27,6 +27,12 @@ class MediaFilterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    final selectedIndex = selectedFilter == 'folders' && showFolders
+        ? 2
+        : selectedFilter == 'videos'
+        ? 1
+        : 0;
+
     final chips = <Widget>[
       _MediaFilterChip(
         icon: Icons.photo_rounded,
@@ -37,6 +43,7 @@ class MediaFilterBar extends StatelessWidget {
         onSelected: onChanged,
         compact: showFolders,
       ),
+
       _MediaFilterChip(
         icon: Icons.videocam_rounded,
         label: l10n.videos,
@@ -46,6 +53,7 @@ class MediaFilterBar extends StatelessWidget {
         onSelected: onChanged,
         compact: showFolders,
       ),
+
       if (showFolders)
         _MediaFilterChip(
           icon: Icons.folder_rounded,
@@ -58,42 +66,104 @@ class MediaFilterBar extends StatelessWidget {
         ),
     ];
 
-    // Saved: three equal-width tabs, without horizontal scrolling.
-    if (showFolders) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 12,
-        ),
-        child: Row(
-          children: [
-            for (var index = 0; index < chips.length; index++) ...[
-              if (index > 0)
-                const SizedBox(width: 6),
-              Expanded(
-                child: chips[index],
-              ),
-            ],
-          ],
-        ),
-      );
-    }
+    return Material(
+      color: AppColors.surface,
 
-    // Statuses: preserve the existing two-chip layout.
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16,
-      ),
-      child: Row(
+      child: Stack(
         children: [
-          chips[0],
-          const SizedBox(width: 8),
-          chips[1],
+
+          // ================================================
+          // MEDIA TABS
+          // ================================================
+
+          Row(
+            children: [
+              for (final chip in chips)
+                Expanded(
+                  child: chip,
+                ),
+            ],
+          ),
+
+          // ================================================
+          // VERTICAL DIVIDERS
+          // ================================================
+
+          for (var i = 1; i < chips.length; i++)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: Align(
+                  alignment: Alignment(
+                    (2 * i / chips.length) - 1,
+                    0,
+                  ),
+
+                  child: Container(
+                    width: 1,
+                    height: 22,
+                    color: AppColors.divider,
+                  ),
+                ),
+              ),
+            ),
+
+          // ================================================
+          // BOTTOM BORDER
+          // ================================================
+
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+
+            child: Container(
+              height: 1,
+              color: AppColors.divider,
+            ),
+          ),
+
+          // ================================================
+          // ANIMATED ACTIVE TAB INDICATOR
+          // ================================================
+
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+
+            child: IgnorePointer(
+              child: AnimatedAlign(
+                duration: const Duration(
+                  milliseconds: 220,
+                ),
+
+                curve: Curves.easeOutCubic,
+
+                alignment: AlignmentDirectional(
+                  (2 * selectedIndex / (chips.length - 1)) - 1,
+                  0,
+                ),
+
+                child: FractionallySizedBox(
+                  widthFactor: 1 / chips.length,
+
+                  child: Container(
+                    height: 3,
+                    color: AppColors.primaryDark,
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 }
+
+// ==========================================================
+// INDIVIDUAL MEDIA FILTER TAB
+// ==========================================================
 
 class _MediaFilterChip extends StatelessWidget {
   final IconData icon;
@@ -117,74 +187,126 @@ class _MediaFilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final contentColor = selected
-        ? Colors.white
-        : AppColors.primaryDark;
+        ? AppColors.primaryDark
+        : const Color(0xFF6B7280);
 
-    final labelContent = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          icon,
-          size: compact ? 18 : 20,
-          color: contentColor,
+    final badgeColor = selected
+        ? const Color(0xFFCBF8DE)
+        : const Color(0xFFEEF1F0);
+
+    return Semantics(
+      selected: selected,
+      button: true,
+
+      child: InkWell(
+        onTap: () => onSelected(value),
+
+        splashColor: AppColors.primary.withValues(
+          alpha: 0.10,
         ),
-        SizedBox(width: compact ? 4 : 6),
-        Text(label),
-        SizedBox(width: compact ? 4 : 6),
-        Container(
-          constraints: const BoxConstraints(
-            minWidth: 20,
-          ),
+
+        highlightColor: AppColors.primary.withValues(
+          alpha: 0.05,
+        ),
+
+        child: Container(
+          height: 54,
+
+          alignment: Alignment.center,
+
           padding: EdgeInsets.symmetric(
-            horizontal: compact ? 4 : 6,
-            vertical: 2,
+            horizontal: compact ? 5 : 10,
           ),
-          decoration: BoxDecoration(
-            color: selected
-                ? Colors.white.withValues(alpha: 0.20)
-                : AppColors.primary.withValues(alpha: 0.10),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Text(
-            count.toString(),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: contentColor,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
+
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+
+              children: [
+
+                // ==========================================
+                // TAB ICON
+                // ==========================================
+
+                Icon(
+                  icon,
+                  size: compact ? 18 : 21,
+                  color: contentColor,
+                ),
+
+                SizedBox(
+                  width: compact ? 4 : 7,
+                ),
+
+                // ==========================================
+                // TAB LABEL
+                // ==========================================
+
+                Text(
+                  label,
+
+                  maxLines: 1,
+
+                  style: TextStyle(
+                    color: contentColor,
+
+                    fontSize: compact ? 13 : 15,
+
+                    fontWeight: selected
+                        ? FontWeight.w700
+                        : FontWeight.w600,
+                  ),
+                ),
+
+                SizedBox(
+                  width: compact ? 5 : 8,
+                ),
+
+                // ==========================================
+                // MEDIA COUNT BADGE
+                // ==========================================
+
+                AnimatedContainer(
+                  duration: const Duration(
+                    milliseconds: 200,
+                  ),
+
+                  constraints: BoxConstraints(
+                    minWidth: compact ? 21 : 24,
+                  ),
+
+                  padding: EdgeInsets.symmetric(
+                    horizontal: compact ? 6 : 7,
+                    vertical: 3,
+                  ),
+
+                  decoration: BoxDecoration(
+                    color: badgeColor,
+
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+
+                  child: Text(
+                    count.toString(),
+
+                    textAlign: TextAlign.center,
+
+                    style: TextStyle(
+                      color: contentColor,
+
+                      fontSize: compact ? 11 : 12,
+
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
-      ],
-    );
-
-    return ChoiceChip(
-      label: compact
-          ? FittedBox(
-        fit: BoxFit.scaleDown,
-        child: labelContent,
-      )
-          : labelContent,
-      labelPadding: EdgeInsets.symmetric(
-        horizontal: compact ? 4 : 8,
       ),
-      selected: selected,
-      onSelected: (_) => onSelected(value),
-      selectedColor: AppColors.primary,
-      backgroundColor: AppColors.surface,
-      labelStyle: TextStyle(
-        color: selected
-            ? Colors.white
-            : AppColors.textPrimary,
-        fontSize: compact ? 13 : 14,
-        fontWeight: FontWeight.w600,
-      ),
-      side: BorderSide(
-        color: selected
-            ? AppColors.primary
-            : AppColors.divider,
-      ),
-      showCheckmark: false,
     );
   }
 }

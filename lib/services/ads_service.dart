@@ -53,6 +53,13 @@ class AdsService extends ChangeNotifier {
   bool get privacyOptionsRequired => _privacyOptionsRequired;
   bool get busy => _busy;
 
+  bool get navigationAdReady =>
+      _canShowAds &&
+          !_busy &&
+          !_navigationAdShownThisSession &&
+          _navigationAd != null &&
+          _navigationAdLoadedAt != null;
+
   bool get _supported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
@@ -233,6 +240,7 @@ class AdsService extends ChangeNotifier {
 
             _navigationAd = ad;
             _navigationAdLoadedAt = DateTime.now();
+            notifyListeners();
           },
           onAdFailedToLoad: (error) {
             if (generation != _navigationAdGeneration) return;

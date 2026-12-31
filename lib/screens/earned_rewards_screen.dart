@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/rewards_api_service.dart';
 import 'reward_history_screen.dart';
 import 'reward_redemption_screen.dart';
+import '../services/reward_notification_service.dart';
 
 class EarnedRewardsScreen extends StatefulWidget {
   const EarnedRewardsScreen({super.key});
@@ -143,6 +144,14 @@ class _EarnedRewardsScreenState extends State<EarnedRewardsScreen> {
       final response = await _api.getEnrolments();
       final rewards = _collectEarnedRewards(
         _asMapList(response['enrolments']),
+      );
+
+      // Synchronize the shared reward notification count
+      // with the current server response.
+      RewardNotificationService.instance
+          .updateRedeemableCount(
+        response['redeemable_rewards_count'] ??
+            rewards.length,
       );
 
       if (!mounted) return;
@@ -298,7 +307,7 @@ class _EarnedRewardsScreenState extends State<EarnedRewardsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Good job! You have $count ${count == 1 ? 'reward' : 'rewards'} to claim',
+                  'Good job! You have $count ${count == 1 ? 'reward' : 'rewards'} ready to redeem',
                   style: const TextStyle(
                     color: _ink,
                     fontSize: 25,
@@ -387,7 +396,7 @@ class _EarnedRewardsScreenState extends State<EarnedRewardsScreen> {
               ),
               textStyle: const TextStyle(fontWeight: FontWeight.w800),
             ),
-            child: const Text('Claim data'),
+            child: const Text('Select network'),
           ),
           if (bundles.isEmpty) ...[
             const SizedBox(height: 8),
@@ -439,7 +448,7 @@ class _EarnedRewardsScreenState extends State<EarnedRewardsScreen> {
           _giftBadge(large: true),
           const SizedBox(height: 16),
           const Text(
-            'No rewards to claim yet',
+            'No rewards to redeem yet',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: _ink,

@@ -1,7 +1,7 @@
 name: status_saver
 description: "WhatsApp Status saver with video edit, create saved folders. Works with Business WhatsApp too"
 publish_to: 'none'
-version: 1.0.0+12
+version: 1.0.0+15
 
 environment:
   sdk: ^3.11.5
@@ -34,6 +34,7 @@ flutter:
 
   assets:
     - assets/images/statusmonkey_icon.png
+    - assets/images/statusmonkey_white.png
     - assets/images/appbar_monkey.png
 
 flutter_launcher_icons:

@@ -18,7 +18,8 @@ class CampaignProgressScreen extends StatefulWidget {
   final String? referralCode;
 
   @override
-  State<CampaignProgressScreen> createState() => _CampaignProgressScreenState();
+  State<CampaignProgressScreen> createState() =>
+      _CampaignProgressScreenState();
 }
 
 class _CampaignProgressScreenState extends State<CampaignProgressScreen>
@@ -34,26 +35,44 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
   static const _border = Color(0xFFE2EAE4);
 
   final _api = RewardsApiService();
+
   late Map<String, dynamic> _enrolment;
+
   Timer? _cooldownTimer;
+
   DateTime _now = DateTime.now();
+
   bool _refreshing = false;
   bool _referralLinkShared = false;
+
+  // ==========================================================
+  // INITIALIZATION
+  // ==========================================================
 
   @override
   void initState() {
     super.initState();
+
     _enrolment = Map<String, dynamic>.from(widget.enrolment);
+
     WidgetsBinding.instance.addObserver(this);
-    _cooldownTimer = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (mounted) setState(() => _now = DateTime.now());
-    });
+
+    _cooldownTimer = Timer.periodic(
+      const Duration(seconds: 30),
+          (_) {
+        if (mounted) {
+          setState(() => _now = DateTime.now());
+        }
+      },
+    );
   }
 
   @override
   void dispose() {
     _cooldownTimer?.cancel();
+
     WidgetsBinding.instance.removeObserver(this);
+
     super.dispose();
   }
 
@@ -64,23 +83,35 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
     }
   }
 
+  // ==========================================================
+  // DATA HELPERS
+  // ==========================================================
+
   List<Map<String, dynamic>> _maps(dynamic value) {
     if (value is! List) return [];
-    return value.whereType<Map>().map(Map<String, dynamic>.from).toList();
+
+    return value
+        .whereType<Map>()
+        .map(Map<String, dynamic>.from)
+        .toList();
   }
 
   Map<String, dynamic> _map(dynamic value) {
     return value is Map ? Map<String, dynamic>.from(value) : {};
   }
 
-  String _text(dynamic value) => value?.toString().trim() ?? '';
+  String _text(dynamic value) =>
+      value?.toString().trim() ?? '';
 
   int _int(dynamic value) {
-    return value is num ? value.toInt() : int.tryParse(_text(value)) ?? 0;
+    return value is num
+        ? value.toInt()
+        : int.tryParse(_text(value)) ?? 0;
   }
 
   DateTime? _parseApiDate(dynamic value) {
     final date = _text(value).replaceFirst(' ', 'T');
+
     if (date.isEmpty) return null;
 
     // Timezone-less API timestamps use Africa/Lagos.
@@ -89,13 +120,21 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
       caseSensitive: false,
     ).hasMatch(date);
 
-    return DateTime.tryParse(hasZone ? date : '$date+01:00')?.toLocal();
+    return DateTime.tryParse(
+      hasZone ? date : '$date+01:00',
+    )?.toLocal();
   }
 
   String _remainingText(DateTime availableAt) {
     final remaining = availableAt.difference(_now);
-    if (remaining <= Duration.zero) return 'Available now';
-    if (remaining < const Duration(hours: 1)) return 'Less than 1 hour left';
+
+    if (remaining <= Duration.zero) {
+      return 'Available now';
+    }
+
+    if (remaining < const Duration(hours: 1)) {
+      return 'Less than 1 hour left';
+    }
 
     final hours = (remaining.inMicroseconds /
         const Duration(hours: 1).inMicroseconds)
@@ -104,8 +143,14 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
     return '$hours ${hours == 1 ? 'hour' : 'hours'} left';
   }
 
+  // ==========================================================
+  // REFERRAL LINK
+  // ==========================================================
+
   String get _referralLink {
-    final code = Uri.encodeComponent(_text(widget.referralCode));
+    final code = Uri.encodeComponent(
+      _text(widget.referralCode),
+    );
 
     return 'https://play.google.com/store/apps/details'
         '?id=com.iszyman.statusly&referrer=referral_code%3D$code';
@@ -113,17 +158,31 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
 
   void _showMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
+      SnackBar(
+        content: Text(message),
+      ),
     );
   }
+
+  // ==========================================================
+  // COPY REFERRAL LINK
+  // ==========================================================
 
   Future<void> _copyReferralLink() async {
     if (_text(widget.referralCode).isEmpty) return;
 
-    await Clipboard.setData(ClipboardData(text: _referralLink));
+    await Clipboard.setData(
+      ClipboardData(text: _referralLink),
+    );
 
-    if (mounted) _showMessage('Referral link copied.');
+    if (mounted) {
+      _showMessage('Referral link copied.');
+    }
   }
+
+  // ==========================================================
+  // SHARE REFERRAL LINK
+  // ==========================================================
 
   Future<void> _shareReferralLink(int requiredSaves) async {
     if (_text(widget.referralCode).isEmpty) return;
@@ -136,12 +195,12 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
 
     final result = await SharePlus.instance.share(
       ShareParams(
-        title: 'Join me on Statusly',
-        text: 'Save WhatsApp statuses with Statusly!\n\n'
+        title: 'Join me on StatusMonkey',
+        text: 'Save WhatsApp statuses with StatusMonkey!\n\n'
             'Download the app using my referral link:\n'
             '$_referralLink\n\n'
             'Note: After installing, please $saveRequirement '
-            'in Statusly before your referral counts.',
+            'using StatusMonkey before your referral counts.',
       ),
     );
 
@@ -149,6 +208,10 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
       setState(() => _referralLinkShared = true);
     }
   }
+
+  // ==========================================================
+  // REWARD REDEMPTION
+  // ==========================================================
 
   Future<void> _openRedemption(
       Map<String, dynamic> reward,
@@ -163,8 +226,14 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
       ),
     );
 
-    if (mounted) await _refreshEnrolment();
+    if (mounted) {
+      await _refreshEnrolment();
+    }
   }
+
+  // ==========================================================
+  // REFRESH CAMPAIGN ENROLMENT
+  // ==========================================================
 
   Future<void> _refreshEnrolment() async {
     if (!mounted || _refreshing) return;
@@ -176,13 +245,17 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
 
     try {
       final response = await _api.getEnrolments();
+
       if (!mounted) return;
 
-      final campaignCode = _text(_enrolment['campaign_code']);
+      final campaignCode = _text(
+        _enrolment['campaign_code'],
+      );
 
       for (final enrolment in _maps(response['enrolments'])) {
         if (_text(enrolment['campaign_code']) == campaignCode) {
           setState(() => _enrolment = enrolment);
+
           return;
         }
       }
@@ -207,30 +280,51 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
     }
   }
 
+  // ==========================================================
+  // MAIN SCREEN
+  // ==========================================================
+
   @override
   Widget build(BuildContext context) {
-    final campaignName = _text(_enrolment['campaign_name']);
-    final status = _text(_enrolment['campaign_status']).toLowerCase();
-    final campaignStatus = status.isEmpty ? 'active' : status;
+    final campaignName = _text(
+      _enrolment['campaign_name'],
+    );
+
+    final status = _text(
+      _enrolment['campaign_status'],
+    ).toLowerCase();
+
+    final campaignStatus = status.isEmpty
+        ? 'active'
+        : status;
+
     final tasks = _maps(_enrolment['tasks']);
 
     return Scaffold(
       backgroundColor: _background,
+
       appBar: AppBar(
         backgroundColor: _background,
         foregroundColor: _ink,
         surfaceTintColor: Colors.transparent,
+
         leading: BackButton(
           onPressed: () => Navigator.of(context).maybePop(),
         ),
+
         title: const Text(
           'Your progress',
-          style: TextStyle(fontWeight: FontWeight.w800),
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+          ),
         ),
+
         actions: [
           IconButton(
             tooltip: 'Refresh progress',
-            onPressed: _refreshing ? null : _refreshEnrolment,
+            onPressed: _refreshing
+                ? null
+                : _refreshEnrolment,
             icon: _refreshing
                 ? const SizedBox.square(
               dimension: 20,
@@ -241,40 +335,63 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
             )
                 : const Icon(Icons.refresh_rounded),
           ),
+
           const SizedBox(width: 8),
         ],
+
         bottom: const PreferredSize(
           preferredSize: Size.fromHeight(1),
-          child: Divider(height: 1, color: _border),
+          child: Divider(
+            height: 1,
+            color: _border,
+          ),
         ),
       ),
+
       body: SafeArea(
         top: false,
         child: RefreshIndicator(
           color: _green,
           onRefresh: _refreshEnrolment,
+
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 48),
+            padding: const EdgeInsets.fromLTRB(
+              16,
+              16,
+              16,
+              48,
+            ),
+
             children: [
               if (tasks.isEmpty)
                 _panel(
                   Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment:
+                    CrossAxisAlignment.start,
                     children: [
                       if (campaignName.isNotEmpty) ...[
                         _heading(campaignName),
                         const SizedBox(height: 8),
                       ],
-                      const Text('No task progress is available yet.'),
+
+                      const Text(
+                        'No task progress is available yet.',
+                      ),
                     ],
                   ),
                 )
               else
                 for (final progress in tasks)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 20),
-                    child: _buildTask(progress, campaignName, campaignStatus),
+                    padding: const EdgeInsets.only(
+                      bottom: 20,
+                    ),
+                    child: _buildTask(
+                      progress,
+                      campaignName,
+                      campaignStatus,
+                    ),
                   ),
             ],
           ),
@@ -283,14 +400,22 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
     );
   }
 
+  // ==========================================================
+  // BUILD CAMPAIGN TASK
+  // ==========================================================
+
   Widget _buildTask(
       Map<String, dynamic> progress,
       String campaignName,
       String campaignStatus,
       ) {
     final task = _map(progress['task']);
+
     final frequencyDays = int.tryParse(
-      _text(progress['frequency_days'] ?? task['frequency_days']),
+      _text(
+        progress['frequency_days'] ??
+            task['frequency_days'],
+      ),
     );
 
     final frequencyLabel = switch (frequencyDays) {
@@ -300,24 +425,48 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
       7 => 'Weekly',
       _ => null,
     };
+
     final title = _text(task['title']);
-    final type = _text(task['type']).toLowerCase();
+
+    final type = _text(
+      task['type'],
+    ).toLowerCase();
+
     final isReferral = type == 'referrals';
     final isSave = type == 'save_media';
+
     final target = _int(task['target_count']);
+
+    // Dynamic referral qualification requirement from Laravel.
     final requiredSaves = _int(
-      _map(task['qualification_rules'])['required_unique_saves'],
+      _map(
+        task['qualification_rules'],
+      )['required_unique_saves'],
     );
 
-    final hasCycle = progress['cycle_number'] != null ||
-        progress['cycle_progress_count'] != null;
+    final hasCycle =
+        progress['cycle_number'] != null ||
+            progress['cycle_progress_count'] != null;
+
     final rawCount = _int(
-      progress['cycle_progress_count'] ?? progress['progress_count'],
+      progress['cycle_progress_count'] ??
+          progress['progress_count'],
     );
-    final cycleStatus = _text(progress['cycle_status']).toLowerCase();
-    final nextAvailable = _parseApiDate(progress['next_available_at']);
-    final coolingDown = nextAvailable != null && nextAvailable.isAfter(_now);
-    final reachedTarget = target > 0 && rawCount >= target;
+
+    final cycleStatus = _text(
+      progress['cycle_status'],
+    ).toLowerCase();
+
+    final nextAvailable = _parseApiDate(
+      progress['next_available_at'],
+    );
+
+    final coolingDown =
+        nextAvailable != null &&
+            nextAvailable.isAfter(_now);
+
+    final reachedTarget =
+        target > 0 && rawCount >= target;
 
     final completed = hasCycle
         ? cycleStatus == 'completed' ||
@@ -325,22 +474,37 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
         (cycleStatus == 'cooldown' &&
             coolingDown &&
             progress['completed_at'] != null)
-        : progress['completed_at'] != null || reachedTarget;
+        : progress['completed_at'] != null ||
+        reachedTarget;
 
     final goalMet = completed || reachedTarget;
+
     final count = target > 0
-        ? (completed ? target : rawCount.clamp(0, target).toInt())
+        ? (completed
+        ? target
+        : rawCount.clamp(0, target).toInt())
         : (rawCount < 0 ? 0 : rawCount);
 
     final rewards = _maps(progress['rewards']);
+
     final earned = rewards.where((reward) {
-      return _text(reward['status']).toLowerCase() == 'earned';
+      return _text(
+        reward['status'],
+      ).toLowerCase() ==
+          'earned';
     }).toList();
+
     final bundles = _maps(progress['bundles']);
 
-    final cycleNumber = _text(progress['cycle_number']);
+    final cycleNumber = _text(
+      progress['cycle_number'],
+    );
+
     final currentRewards = rewards.where((reward) {
-      final rewardCycle = _text(reward['cycle_number']);
+      final rewardCycle = _text(
+        reward['cycle_number'],
+      );
+
       return cycleNumber.isEmpty ||
           rewardCycle.isEmpty ||
           rewardCycle == cycleNumber;
@@ -348,17 +512,24 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
 
     final claimReady = goalMet &&
         currentRewards.any(
-              (reward) => _text(reward['status']).toLowerCase() == 'earned',
+              (reward) =>
+          _text(reward['status']).toLowerCase() ==
+              'earned',
         );
+
     final delivered = goalMet &&
         !claimReady &&
         currentRewards.any(
-              (reward) => _text(reward['status']).toLowerCase() == 'delivered',
+              (reward) =>
+          _text(reward['status']).toLowerCase() ==
+              'delivered',
         );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+
       children: [
+        // Campaign overview and progress.
         _progressCard(
           campaignName: campaignName,
           taskTitle: title,
@@ -367,11 +538,17 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
           count: count,
           target: target,
         ),
+
+        // Referral link and qualification requirements.
         if (isReferral) ...[
           const SizedBox(height: 14),
+
           _referralCard(requiredSaves),
         ],
+
         const SizedBox(height: 14),
+
+        // Existing campaign task timeline.
         _timeline(
           isReferral: isReferral,
           isSave: isSave,
@@ -382,36 +559,52 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
           delivered: delivered,
           description: _text(task['description']),
         ),
+
+        // Preserve all previously earned rewards.
         for (final reward in earned) ...[
           const SizedBox(height: 12),
+
           _panel(
             Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment:
+              CrossAxisAlignment.stretch,
               children: [
                 const Text(
                   'Data reward earned',
-                  style: TextStyle(fontWeight: FontWeight.w800),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
+
                 const SizedBox(height: 10),
+
                 FilledButton(
                   style: _filledStyle(),
                   onPressed: bundles.isEmpty
                       ? null
-                      : () => _openRedemption(reward, bundles),
-                  child: const Text('Claim data'),
+                      : () => _openRedemption(
+                    reward,
+                    bundles,
+                  ),
+                  child: const Text('Select network'),
                 ),
               ],
             ),
           ),
         ],
+
+        // Existing cooldown information.
         if (nextAvailable != null && coolingDown) ...[
           const SizedBox(height: 12),
+
           _notice(
             Icons.schedule_rounded,
             'Next task available: ${_remainingText(nextAvailable)}',
           ),
-        ] else if (nextAvailable != null && cycleStatus == 'cooldown') ...[
+        ] else if (nextAvailable != null &&
+            cycleStatus == 'cooldown') ...[
           const SizedBox(height: 12),
+
           _notice(
             Icons.check_circle_outline_rounded,
             'You can qualify again. Refresh to update your progress.',
@@ -420,6 +613,10 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
       ],
     );
   }
+
+  // ==========================================================
+  // CAMPAIGN PROGRESS CARD
+  // ==========================================================
 
   Widget _progressCard({
     required String campaignName,
@@ -432,23 +629,32 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
     final heading = campaignName.isNotEmpty
         ? campaignName
         : (taskTitle.isNotEmpty ? taskTitle : 'Task');
-    final showTaskTitle =
-        taskTitle.isNotEmpty && taskTitle.toLowerCase() != heading.toLowerCase();
+
+    final showTaskTitle = taskTitle.isNotEmpty &&
+        taskTitle.toLowerCase() != heading.toLowerCase();
+
     final readableStatus = status.replaceAll('_', ' ');
-    final statusLabel = '${readableStatus[0].toUpperCase()}'
+
+    final statusLabel =
+        '${readableStatus[0].toUpperCase()}'
         '${readableStatus.substring(1)} campaign';
-    final countLabel =
-    target > 0 ? '$count of $target completed' : '$count completed';
+
+    final countLabel = target > 0
+        ? '$count of $target completed'
+        : '$count completed';
 
     return _panel(
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+
         children: [
           Wrap(
             spacing: 8,
             runSpacing: 6,
             crossAxisAlignment: WrapCrossAlignment.center,
+
             children: [
+              // Campaign status badge.
               DecoratedBox(
                 decoration: const ShapeDecoration(
                   color: Color(0xFFE1F2B8),
@@ -469,12 +675,16 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
                   ),
                 ),
               ),
+
+              // Campaign frequency badge.
               if (frequencyLabel != null)
                 DecoratedBox(
                   decoration: const ShapeDecoration(
                     color: Color(0xFFF6FBE8),
                     shape: StadiumBorder(
-                      side: BorderSide(color: _lemonBorder),
+                      side: BorderSide(
+                        color: _lemonBorder,
+                      ),
                     ),
                   ),
                   child: Padding(
@@ -490,7 +700,9 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
                           size: 13,
                           color: _olive,
                         ),
+
                         const SizedBox(width: 4),
+
                         Flexible(
                           child: Text(
                             frequencyLabel,
@@ -507,28 +719,24 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
                 ),
             ],
           ),
+
           const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  heading,
-                  style: const TextStyle(
-                    color: _ink,
-                    fontSize: 25,
-                    height: 1.2,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              _arrow(),
-            ],
+
+          Text(
+            heading,
+            style: const TextStyle(
+              color: _ink,
+              fontSize: 25,
+              height: 1.2,
+              fontWeight: FontWeight.w800,
+            ),
           ),
+
           if (showTaskTitle) ...[
             const SizedBox(height: 12),
+
             Text(
-              "Target: $taskTitle",
+              'Target: $taskTitle',
               style: const TextStyle(
                 color: _ink,
                 fontSize: 16,
@@ -537,7 +745,9 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
               ),
             ),
           ],
+
           const SizedBox(height: 10),
+
           Text(
             countLabel,
             style: const TextStyle(
@@ -546,8 +756,10 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
               fontWeight: FontWeight.w800,
             ),
           ),
+
           if (target > 0) ...[
             const SizedBox(height: 16),
+
             ExcludeSemantics(
               child: Container(
                 width: double.infinity,
@@ -556,10 +768,12 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
                   color: const Color(0xFFDAE7CE),
                   borderRadius: BorderRadius.circular(10),
                 ),
+
                 child: FractionallySizedBox(
                   alignment: Alignment.centerLeft,
                   widthFactor: count / target,
                   heightFactor: 1,
+
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: _lemon,
@@ -572,152 +786,287 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
           ],
         ],
       ),
+
       color: _lemonSurface,
       border: _lemonBorder,
     );
   }
 
-  Widget _arrow() {
-    return ExcludeSemantics(
-      child: Container(
-        width: 68,
-        height: 68,
-        alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          color: Color(0xFFEBF7CA),
-          boxShadow: [
-            BoxShadow(
-              color: Color(0x29729040),
-              blurRadius: 16,
-              offset: Offset(0, 4),
-            ),
-          ],
-        ),
-        child: const CircleAvatar(
-          radius: 27,
-          backgroundColor: Color(0xFFE2F2B3),
-          child: CircleAvatar(
-            radius: 19,
-            backgroundColor: _lemon,
-            child: Icon(Icons.north_east_rounded, color: _olive, size: 22),
-          ),
-        ),
-      ),
-    );
-  }
+  // ==========================================================
+  // CAMPAIGN CARD ARROW
+  // ==========================================================
+
+
+
+  // ==========================================================
+  // REDESIGNED REFERRAL CARD
+  // ==========================================================
 
   Widget _referralCard(int requiredSaves) {
-    final code = _text(widget.referralCode);
-    final saveRequirement = requiredSaves == 1
-        ? 'save 1 status'
-        : 'save $requiredSaves different statuses';
-    final qualification = requiredSaves > 0
-        ? 'Each friend must install through your link and $saveRequirement '
-        'before their referral counts.'
-        : 'Each friend must install through your link and meet the campaign '
-        'requirements before their referral counts.';
+    final hasLink = _text(
+      widget.referralCode,
+    ).isNotEmpty;
+
+    // Read the actual qualification requirement
+    // configured for this campaign in Laravel.
+    final requirement = switch (requiredSaves) {
+      1 => '1 status',
+      > 1 => '$requiredSaves different statuses',
+      _ => 'the campaign requirements',
+    };
 
     return _panel(
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+
         children: [
           _heading('Invite a friend'),
+
           const SizedBox(height: 12),
-          if (code.isEmpty)
+
+          // ==================================================
+          // PERSONALIZED REFERRAL LINK
+          // ==================================================
+
+          if (!hasLink)
             const Text(
-              'Your referral code is not available yet.',
-              style: TextStyle(color: _muted),
+              'Your referral link is not available yet.',
+              style: TextStyle(
+                color: _muted,
+              ),
             )
-          else ...[
+          else
             Container(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.fromLTRB(
+                12,
+                8,
+                4,
+                8,
+              ),
+
               decoration: BoxDecoration(
                 color: const Color(0xFFF6FBE8),
-                border: Border.all(color: _lemonBorder),
-                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: _lemonBorder,
+                ),
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 10,
-                runSpacing: 4,
+
+              child: Row(
                 children: [
-                  const Text(
-                    'Your referral code',
-                    style: TextStyle(
-                      color: _olive,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment:
+                      CrossAxisAlignment.start,
+
+                      children: [
+                        const Text(
+                          'Your referral link',
+                          style: TextStyle(
+                            color: _ink,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+
+                        const SizedBox(height: 4),
+
+                        // Only shorten the displayed link.
+                        // Copy and Share use the complete link.
+                        Text(
+                          _referralLink,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textDirection: TextDirection.ltr,
+                          style: const TextStyle(
+                            color: _green,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  SelectableText(
-                    code,
-                    style: const TextStyle(
-                      color: _olive,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: _green,
-                      side: const BorderSide(color: Color(0xFF92B4A4)),
-                      minimumSize: const Size(0, 46),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+
+                  // Copy complete referral link.
+                  IconButton(
+                    tooltip: 'Copy referral link',
+                    icon: const Icon(
+                      Icons.copy_rounded,
+                      color: _green,
                     ),
                     onPressed: _copyReferralLink,
-                    child: const Text('Copy link', textAlign: TextAlign.center),
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: FilledButton(
-                    style: _filledStyle(),
-                    onPressed: () => _shareReferralLink(requiredSaves),
-                    child: const Text('Share link', textAlign: TextAlign.center),
-                  ),
-                ),
-              ],
-            ),
-          ],
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF6FBE8),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  const TextSpan(
-                    text: 'Note: ',
-                    style: TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                  TextSpan(text: qualification),
                 ],
               ),
-              style: const TextStyle(
-                color: _olive,
-                fontSize: 13,
-                height: 1.4,
+            ),
+
+          const SizedBox(height: 12),
+
+          // ==================================================
+          // IMPORTANT REFERRAL QUALIFICATION NOTICE
+          // ==================================================
+
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+
+            child: Container(
+              padding: const EdgeInsets.all(12),
+
+              decoration: const BoxDecoration(
+                color: Color(0xFFFFF1CE),
+
+                border: Border(
+                  left: BorderSide(
+                    color: Color(0xFFF59E0B),
+                    width: 5,
+                  ),
+                ),
+              ),
+
+              child: Column(
+                crossAxisAlignment:
+                CrossAxisAlignment.start,
+
+                children: [
+                  const Row(
+                    children: [
+                      Icon(
+                        Icons.error_rounded,
+                        color: Color(0xFFAB5300),
+                        size: 21,
+                      ),
+
+                      SizedBox(width: 7),
+
+                      Expanded(
+                        child: Text(
+                          'When does a referral count?',
+                          style: TextStyle(
+                            color: Color(0xFF4B2508),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 6),
+
+                  const Text(
+                    'Each new friend must complete both steps.',
+                    style: TextStyle(
+                      color: Color(0xFF57320F),
+                      height: 1.35,
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // Step 1 - Install through the referral link.
+                  _referralStep(
+                    1,
+                    'Install the app ',
+                    'using your link',
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // Step 2 - Meet the campaign-specific
+                  // save requirement.
+                  _referralStep(
+                    2,
+                    requiredSaves > 0 ? 'Save ' : 'Meet ',
+                    requirement,
+                  ),
+                ],
               ),
             ),
           ),
+
+          // ==================================================
+          // FULL-WIDTH SHARE BUTTON
+          // ==================================================
+
+          if (hasLink) ...[
+            const SizedBox(height: 14),
+
+            FilledButton.icon(
+              style: _filledStyle(),
+              onPressed: () =>
+                  _shareReferralLink(requiredSaves),
+
+              icon: const Icon(
+                Icons.share_rounded,
+                size: 20,
+              ),
+
+              label: const Text('Share link'),
+            ),
+          ],
         ],
       ),
     );
   }
+
+  // ==========================================================
+  // REFERRAL REQUIREMENT NUMBERED STEPS
+  // ==========================================================
+
+  Widget _referralStep(
+      int number,
+      String action,
+      String emphasis,
+      ) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+
+      children: [
+        CircleAvatar(
+          radius: 11,
+          backgroundColor: const Color(0xFFFFB020),
+
+          child: Text(
+            '$number',
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w800,
+              color: Color(0xFF412000),
+            ),
+          ),
+        ),
+
+        const SizedBox(width: 9),
+
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              text: action,
+
+              children: [
+                TextSpan(
+                  text: emphasis,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+
+            style: const TextStyle(
+              color: Color(0xFF4B2508),
+              fontSize: 14,
+              height: 1.45,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ==========================================================
+  // TASK PROGRESS TIMELINE
+  // ==========================================================
 
   Widget _timeline({
     required bool isReferral,
@@ -729,11 +1078,15 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
     required bool delivered,
     required String description,
   }) {
-    final firstDone = goalMet || count > 0 || (isReferral && _referralLinkShared);
+    final firstDone = goalMet ||
+        count > 0 ||
+        (isReferral && _referralLinkShared);
+
     final remaining = target - count;
 
-    final referralDetail =
-    count == 1 ? '1 friend qualified.' : '$count friends qualified.';
+    final referralDetail = count == 1
+        ? '1 friend qualified.'
+        : '$count friends qualified.';
 
     final secondTitle = isReferral
         ? (goalMet
@@ -754,36 +1107,53 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
     return _panel(
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+
         children: [
           _heading('Task progress'),
+
           if (description.isNotEmpty) ...[
             const SizedBox(height: 8),
+
             Text(
               description,
-              style: const TextStyle(color: _muted, height: 1.4),
+              style: const TextStyle(
+                color: _muted,
+                height: 1.4,
+              ),
             ),
           ],
+
           const SizedBox(height: 16),
+
+          // First task step.
           _step(
             number: 1,
+
             title: isReferral
                 ? 'Share your link'
                 : isSave
-                ? (firstDone ? 'First status saved' : 'Save your first status')
+                ? (firstDone
+                ? 'First status saved'
+                : 'Save your first status')
                 : 'Start the task',
+
             detail: isReferral
-                ? 'Invite friends who are new to Statusly.'
+                ? 'Invite friends who are new to StatusMonkey.'
                 : isSave
                 ? (firstDone
                 ? 'Your first unique status counted.'
-                : 'Save a WhatsApp status in Statusly.')
+                : 'Save a WhatsApp status using StatusMonkey.')
                 : 'Complete the campaign requirements.',
+
             done: firstDone,
             current: !firstDone,
           ),
+
+          // Second task step.
           _step(
             number: 2,
             title: secondTitle,
+
             detail: isReferral
                 ? (count > 0
                 ? referralDetail
@@ -791,19 +1161,28 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
                 : isSave
                 ? 'Each unique status you save counts once.'
                 : 'Reach the target to earn your reward.',
+
             done: goalMet,
             current: firstDone && !goalMet,
           ),
+
+          // Final reward step.
+          // Final reward step.
           _step(
             number: 3,
-            title: delivered ? 'Data delivered' : 'Claim data',
+
+            title: delivered
+                ? 'Data delivered'
+                : 'Select network',
+
             detail: delivered
                 ? 'Your data reward has been delivered.'
                 : claimReady
-                ? 'Your data reward is ready to claim.'
+                ? 'Choose your mobile network to redeem your data.'
                 : goalMet
                 ? 'Refresh to check the latest reward status.'
                 : 'Your reward appears once you finish the task.',
+
             done: delivered,
             current: claimReady,
             last: true,
@@ -812,6 +1191,10 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
       ),
     );
   }
+
+  // ==========================================================
+  // INDIVIDUAL TASK TIMELINE STEP
+  // ==========================================================
 
   Widget _step({
     required int number,
@@ -834,12 +1217,23 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
             left: 11,
             top: 12,
             bottom: 0,
-            child: SizedBox(width: 1, child: ColoredBox(color: _border)),
+
+            child: SizedBox(
+              width: 1,
+              child: ColoredBox(
+                color: _border,
+              ),
+            ),
           ),
+
         Padding(
-          padding: EdgeInsets.only(bottom: last ? 0 : 14),
+          padding: EdgeInsets.only(
+            bottom: last ? 0 : 14,
+          ),
+
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
+
             children: [
               Semantics(
                 label: done
@@ -847,13 +1241,21 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
                     : current
                     ? 'Current step $number'
                     : 'Step $number',
+
                 excludeSemantics: true,
+
                 child: CircleAvatar(
                   radius: 12,
                   backgroundColor: markerColor,
-                  foregroundColor: done ? _green : _olive,
+                  foregroundColor: done
+                      ? _green
+                      : _olive,
+
                   child: done
-                      ? const Icon(Icons.check_rounded, size: 15)
+                      ? const Icon(
+                    Icons.check_rounded,
+                    size: 15,
+                  )
                       : Text(
                     '$number',
                     style: const TextStyle(
@@ -863,10 +1265,14 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
                   ),
                 ),
               ),
+
               const SizedBox(width: 10),
+
               Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment:
+                  CrossAxisAlignment.start,
+
                   children: [
                     Text(
                       title,
@@ -875,7 +1281,9 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
                         fontWeight: FontWeight.w800,
                       ),
                     ),
+
                     const SizedBox(height: 4),
+
                     Text(
                       detail,
                       style: const TextStyle(
@@ -894,17 +1302,41 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
     );
   }
 
-  Widget _notice(IconData icon, String message) {
+  // ==========================================================
+  // INFORMATION NOTICE
+  // ==========================================================
+
+  Widget _notice(
+      IconData icon,
+      String message,
+      ) {
     return _panel(
       Row(
         children: [
-          Icon(icon, size: 20, color: _green),
+          Icon(
+            icon,
+            size: 20,
+            color: _green,
+          ),
+
           const SizedBox(width: 8),
-          Expanded(child: Text(message, style: const TextStyle(color: _muted))),
+
+          Expanded(
+            child: Text(
+              message,
+              style: const TextStyle(
+                color: _muted,
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
+
+  // ==========================================================
+  // SECTION HEADING
+  // ==========================================================
 
   Widget _heading(String title) {
     return Text(
@@ -917,6 +1349,10 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
     );
   }
 
+  // ==========================================================
+  // REUSABLE CARD PANEL
+  // ==========================================================
+
   Widget _panel(
       Widget child, {
         Color color = Colors.white,
@@ -924,20 +1360,29 @@ class _CampaignProgressScreenState extends State<CampaignProgressScreen>
       }) {
     return Container(
       padding: const EdgeInsets.all(16),
+
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: border),
+        border: Border.all(
+          color: border,
+        ),
       ),
+
       child: child,
     );
   }
+
+  // ==========================================================
+  // REUSABLE FILLED BUTTON STYLE
+  // ==========================================================
 
   ButtonStyle _filledStyle() {
     return FilledButton.styleFrom(
       backgroundColor: _lemon,
       foregroundColor: _ink,
       minimumSize: const Size(0, 46),
+
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
       ),

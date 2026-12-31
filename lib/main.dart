@@ -17,12 +17,11 @@ void main() {
     ),
   );
 
+  // Preserve application activity reporting.
   AppActivityService.instance.appOpened();
 
-  if (AppFeatures.rewardsEnabled) {
-    unawaited(_initializeRewards());
-  }
-
+  // Initialize rewards once without waiting
+  // for network requests before startup.
   if (AppFeatures.rewardsEnabled) {
     unawaited(_initializeRewards());
   }
